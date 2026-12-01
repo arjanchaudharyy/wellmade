@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Page not found · Docs</title>
+<style>
+  /* System: Geist (sans) with Geist Mono in the search hint only.
+     Neutral gray ramp, one blue accent, 4px spacing scale, 8px radius, 1px borders. */
+  :root {
+    --font-sans: "Geist", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "Geist Mono", "JetBrains Mono", ui-monospace, monospace;
+
+    --bg: #fbfbfa;
+    --surface: #ffffff;
+    --border: #e6e6e3;
+    --border-strong: #d4d4d0;
+    --text: #18181b;
+    --text-2: #52525b;
+    --text-3: #6b6b73;
+    --accent: #2b59c3;
+    --accent-hover: #234aa6;
+    --accent-soft: #eef2fb;
+    --on-accent: #ffffff;
+    --focus: #2b59c3;
+
+    --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px;
+    --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px;
+
+    --t-12: 12px; --t-14: 14px; --t-16: 16px; --t-20: 20px;
+    --t-26: 26px; --t-34: 34px; --t-48: 48px;
+
+    --radius: 8px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f0f11;
+      --surface: #16161a;
+      --border: #26262b;
+      --border-strong: #34343a;
+      --text: #ededef;
+      --text-2: #a7a7b0;
+      --text-3: #8b8b94;
+      --accent: #7c9ff0;
+      --accent-hover: #9ab5f4;
+      --accent-soft: #1a2133;
+      --on-accent: #0f0f11;
+      --focus: #7c9ff0;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: var(--t-16);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+
+  .wrap { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 var(--s6); }
+
+  /* Header */
+  .top { border-bottom: 1px solid var(--border); background: var(--surface); }
+  .top .wrap { height: 64px; display: flex; align-items: center; gap: var(--s6); }
+  .brand { display: flex; align-items: center; gap: var(--s2); font-weight: 600; font-size: var(--t-16); letter-spacing: -0.01em; }
+  .brand svg { display: block; }
+  .nav { display: flex; gap: var(--s5); font-size: var(--t-14); color: var(--text-2); }
+  .nav a:hover { color: var(--text); }
+  .top-right { margin-left: auto; font-size: var(--t-14); color: var(--text-2); }
+  .top-right a:hover { color: var(--text); }
+
+  /* Main */
+  main { flex: 1; display: flex; align-items: center; padding: var(--s8) 0; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: var(--s9); align-items: start; }
+
+  .status { display: inline-flex; align-items: center; gap: var(--s2); font-size: var(--t-14); font-weight: 500; color: var(--text-3); margin: 0 0 var(--s5); }
+  .status .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--border-strong); }
+
+  h1 { font-size: var(--t-48); line-height: 1.05; letter-spacing: -0.025em; font-weight: 600; margin: 0 0 var(--s5); max-width: 15ch; }
+  .lede { font-size: var(--t-20); line-height: 1.5; color: var(--text-2); margin: 0 0 var(--s7); max-width: 34em; }
+
+  /* Search */
+  .search { max-width: 560px; }
+  .search label { display: block; font-size: var(--t-14); font-weight: 500; color: var(--text); margin-bottom: var(--s2); }
+  .field { display: flex; gap: var(--s2); }
+  .input-wrap { position: relative; flex: 1; min-width: 0; }
+  .input-wrap svg { position: absolute; left: var(--s4); top: 50%; transform: translateY(-50%); color: var(--text-3); pointer-events: none; }
+  input[type="search"] {
+    width: 100%; height: 48px;
+    padding: 0 var(--s4) 0 44px;
+    font: inherit; font-size: var(--t-16); color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border-strong); border-radius: var(--radius);
+    -webkit-appearance: none; appearance: none;
+  }
+  input[type="search"]::placeholder { color: var(--text-3); }
+  input[type="search"]:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--s2);
+    height: 48px; padding: 0 var(--s5);
+    font: inherit; font-size: var(--t-16); font-weight: 500;
+    border-radius: var(--radius); border: 1px solid transparent; cursor: pointer; white-space: nowrap;
+    transition: background-color 150ms ease-out, border-color 150ms ease-out;
+  }
+  .btn-primary { background: var(--accent); color: var(--on-accent); }
+  .btn-primary:hover { background: var(--accent-hover); }
+  .hint { margin: var(--s3) 0 0; font-size: var(--t-14); color: var(--text-3); }
+  .hint code { font-family: var(--font-mono); font-size: var(--t-12); padding: 2px 6px; border: 1px solid var(--border); border-radius: 4px; background: var(--surface); color: var(--text-2); }
+
+  .secondary { display: flex; flex-wrap: wrap; gap: var(--s5); margin-top: var(--s7); font-size: var(--t-14); }
+  .link { display: inline-flex; align-items: center; gap: var(--s1); color: var(--accent); font-weight: 500; min-height: 44px; }
+  .link:hover { color: var(--accent-hover); text-decoration: underline; text-underline-offset: 3px; }
+
+  /* Destinations */
+  .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+  .panel h2 { font-size: var(--t-14); font-weight: 600; margin: 0; padding: var(--s4) var(--s5); border-bottom: 1px solid var(--border); }
+  .panel ul { list-style: none; margin: 0; padding: var(--s2); }
+  .panel li a {
+    display: grid; grid-template-columns: 32px minmax(0, 1fr) 16px; gap: var(--s3); align-items: center;
+    padding: var(--s3) var(--s3); border-radius: 6px;
+    transition: background-color 150ms ease-out;
+  }
+  .panel li a:hover { background: var(--bg); }
+  .panel li a:hover .chev { color: var(--text); transform: translateX(2px); }
+  .ico { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 6px; border: 1px solid var(--border); color: var(--text-2); background: var(--bg); }
+  .item-title { display: block; font-size: var(--t-16); font-weight: 500; color: var(--text); line-height: 1.3; }
+  .item-desc { display: block; font-size: var(--t-14); color: var(--text-3); line-height: 1.4; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .chev { color: var(--text-3); transition: transform 150ms ease-out, color 150ms ease-out; }
+
+  /* Footer */
+  .foot { border-top: 1px solid var(--border); }
+  .foot .wrap { height: 56px; display: flex; align-items: center; justify-content: space-between; font-size: var(--t-14); color: var(--text-3); }
+  .foot a:hover { color: var(--text); }
+
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: minmax(0, 1fr); gap: var(--s7); }
+    .nav { display: none; }
+    h1 { font-size: var(--t-34); }
+    .lede { font-size: var(--t-16); }
+  }
+  @media (max-width: 480px) {
+    .wrap { padding: 0 var(--s4); }
+    .field { flex-direction: column; }
+    .foot .wrap { height: auto; padding-top: var(--s4); padding-bottom: var(--s4); flex-direction: column; align-items: flex-start; gap: var(--s2); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Docs home">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="20" height="20" rx="5" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M7 7.5h8M7 11h8M7 14.5h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        Docs
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="/quickstart">Quickstart</a>
+        <a href="/guides">Guides</a>
+        <a href="/api">API reference</a>
+        <a href="/changelog">Changelog</a>
+      </nav>
+      <div class="top-right"><a href="/status">System status</a></div>
+    </div>
+  </header>
+
+  <main id="content">
+    <div class="wrap grid">
+      <section aria-labelledby="title">
+        <p class="status"><span class="dot" aria-hidden="true"></span>404 · Page not found</p>
+        <h1 id="title">This page moved, or it never existed.</h1>
+        <p class="lede">We reorganize the docs between releases, and old links stop working. The content you want is almost always still here. Search for it, or start from a section on the right.</p>
+
+        <form class="search" action="/search" method="get" role="search">
+          <label for="q">Search the docs</label>
+          <div class="field">
+            <div class="input-wrap">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              <input id="q" name="q" type="search" placeholder="Try a function, endpoint, or error message" autocomplete="off" spellcheck="false">
+            </div>
+            <button class="btn btn-primary" type="submit">Search</button>
+          </div>
+          <p class="hint">Tip: paste the last part of the broken URL, like <code>webhooks/retries</code>.</p>
+        </form>
+
+        <div class="secondary">
+          <a class="link" href="/">
+            Go to docs home
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="link" href="/feedback?type=broken-link">
+            Report this broken link
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </section>
+
+      <aside class="panel" aria-labelledby="dest">
+        <h2 id="dest">Where most people are headed</h2>
+        <ul>
+          <li>
+            <a href="/quickstart">
+              <span class="ico" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 3l8 5-8 5V3z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+              </span>
+              <span><span class="item-title">Quickstart</span><span class="item-desc">Install, authenticate, make your first request.</span></span>
+              <svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="/api">
+              <span class="ico" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M5.5 4L2 8l3.5 4M10.5 4L14 8l-3.5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span><span class="item-title">API reference</span><span class="item-desc">Every endpoint, parameter, and response shape.</span></span>
+              <svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="/guides">
+              <span class="ico" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2.5 3.5h4a1.5 1.5 0 011.5 1.5v8a1.5 1.5 0 00-1.5-1.5h-4v-8zM13.5 3.5h-4A1.5 1.5 0 008 5v8a1.5 1.5 0 011.5-1.5h4v-8z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+              </span>
+              <span><span class="item-title">Guides</span><span class="item-desc">Step-by-step walkthroughs for common tasks.</span></span>
+              <svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="/changelog">
+              <span class="ico" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.5"/><path d="M8 5v3l2 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span><span class="item-title">Changelog</span><span class="item-desc">What moved, what was renamed, and when.</span></span>
+              <svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>Still stuck? <a href="/support">Contact support</a></span>
+      <span>Older versions live in the <a href="/versions">version archive</a>.</span>
+    </div>
+  </footer>
+</body>
+</html>

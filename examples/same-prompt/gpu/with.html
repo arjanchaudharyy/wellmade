@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPU cloud: $100 in free credits</title>
+<style>
+  /* System: Geist sans only (Geist Mono in one place: the balance figure).
+     Neutral warm base, one blue accent, muted green for the $0 outcome.
+     4px spacing scale, one 8px radius, 1px borders, no shadows except the panel. */
+  :root {
+    --font-sans: "Geist", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "Geist Mono", "JetBrains Mono", ui-monospace, monospace;
+
+    --bg: #fafaf8;
+    --surface: #ffffff;
+    --ink: #14141a;
+    --ink-2: #4a4a55;
+    --ink-3: #6b6b76;
+    --line: #e6e5e0;
+    --line-2: #efeee9;
+    --accent: #2b4fd8;
+    --accent-ink: #ffffff;
+    --accent-hover: #2341b8;
+    --accent-soft: #e9edfc;
+    --success: #1f7a4d;
+
+    --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px;
+    --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px;
+
+    --t-12: 12px; --t-14: 14px; --t-16: 16px; --t-20: 20px;
+    --t-26: 26px; --t-34: 34px; --t-48: 48px; --t-64: 64px;
+
+    --radius: 8px;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .hero {
+    min-height: 680px;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid var(--line);
+  }
+  .wrap {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--s8) var(--s5);
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: var(--s9);
+    align-items: center;
+  }
+
+  /* Copy */
+  .offer {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s2);
+    margin: 0 0 var(--s5);
+    font-size: var(--t-14);
+    font-weight: 500;
+    color: var(--ink-2);
+  }
+  .offer svg { flex: none; }
+
+  h1 {
+    margin: 0;
+    font-size: var(--t-64);
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    font-weight: 600;
+    max-width: 12ch;
+  }
+  .sub {
+    margin: var(--s5) 0 0;
+    font-size: var(--t-20);
+    line-height: 1.5;
+    color: var(--ink-2);
+    max-width: 34em;
+  }
+
+  .actions {
+    margin-top: var(--s7);
+    display: flex;
+    align-items: center;
+    gap: var(--s5);
+    flex-wrap: wrap;
+  }
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s2);
+    min-height: 48px;
+    padding: 0 var(--s5);
+    border-radius: var(--radius);
+    background: var(--accent);
+    color: var(--accent-ink);
+    font: 500 var(--t-16)/1 var(--font-sans);
+    text-decoration: none;
+    transition: background-color 150ms ease-out;
+  }
+  .cta:hover { background: var(--accent-hover); }
+  .cta:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .cta svg { transition: transform 150ms ease-out; }
+  .cta:hover svg { transform: translateX(2px); }
+
+  .trust {
+    display: flex;
+    align-items: center;
+    gap: var(--s2);
+    margin: 0;
+    font-size: var(--t-14);
+    line-height: 1.4;
+    color: var(--ink-3);
+  }
+  .trust svg { flex: none; color: var(--success); }
+
+  /* Account panel */
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: 0 1px 2px rgba(20, 20, 26, 0.04), 0 12px 32px -16px rgba(20, 20, 26, 0.12);
+  }
+  .panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--s4) var(--s5);
+    border-bottom: 1px solid var(--line-2);
+    font-size: var(--t-14);
+    font-weight: 500;
+    color: var(--ink-2);
+  }
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s2);
+    font-size: var(--t-12);
+    color: var(--success);
+  }
+  .status::before {
+    content: "";
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--success);
+  }
+  .panel-body { padding: var(--s6) var(--s5) var(--s5); }
+  .label {
+    margin: 0;
+    font-size: var(--t-14);
+    color: var(--ink-3);
+  }
+  .balance {
+    margin: var(--s2) 0 0;
+    font-family: var(--font-mono);
+    font-size: var(--t-48);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+  .meter {
+    margin-top: var(--s5);
+    height: 8px;
+    border-radius: 4px;
+    background: var(--accent-soft);
+    overflow: hidden;
+  }
+  .meter span {
+    display: block;
+    height: 100%;
+    width: 100%;
+    background: var(--accent);
+  }
+  .meter-legend {
+    display: flex;
+    justify-content: space-between;
+    margin-top: var(--s2);
+    font-size: var(--t-12);
+    color: var(--ink-3);
+  }
+  .rows {
+    list-style: none;
+    margin: var(--s6) 0 0;
+    padding: 0;
+    border-top: 1px solid var(--line-2);
+  }
+  .rows li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--s4);
+    padding: var(--s3) 0;
+    border-bottom: 1px solid var(--line-2);
+    font-size: var(--t-14);
+    color: var(--ink-2);
+  }
+  .rows li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .rows b { font-weight: 500; color: var(--ink); }
+  .rows .ok { color: var(--success); }
+
+  @media (max-width: 960px) {
+    .hero { min-height: 0; }
+    .wrap {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s7);
+      padding: var(--s7) var(--s4);
+    }
+    h1 { font-size: var(--t-48); }
+    .sub { font-size: var(--t-16); }
+  }
+  @media (max-width: 420px) {
+    h1 { font-size: var(--t-34); }
+    .balance { font-size: var(--t-34); }
+    .cta { width: 100%; justify-content: center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cta, .cta svg { transition: none; }
+  }
+</style>
+</head>
+<body>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div>
+        <p class="offer">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <rect x="3.5" y="3.5" width="9" height="9" rx="1.5" stroke="currentColor" stroke-width="1.25"/>
+            <rect x="6" y="6" width="4" height="4" rx="0.5" fill="currentColor"/>
+            <path d="M6 1.5v2M10 1.5v2M6 12.5v2M10 12.5v2M1.5 6h2M1.5 10h2M12.5 6h2M12.5 10h2" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+          </svg>
+          GPU cloud for training and inference
+        </p>
+
+        <h1 id="hero-title">Your first $100 of GPU time is on us.</h1>
+
+        <p class="sub">Every new account gets $100 in compute credits. Train, fine-tune, or serve your models. No credit card to sign up.</p>
+
+        <div class="actions">
+          <a class="cta" href="#signup">
+            Claim $100 in credits
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <p class="trust">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 1.75 2.75 3.75v4c0 3.1 2.2 5.4 5.25 6.5 3.05-1.1 5.25-3.4 5.25-6.5v-4L8 1.75Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+              <path d="m5.75 8 1.6 1.6 2.9-3.1" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            No card on file, so no surprise bill.
+          </p>
+        </div>
+      </div>
+
+      <div class="panel" role="img" aria-label="Example new account: $100.00 in credits, no card on file, $0.00 charged.">
+        <div class="panel-head">
+          <span>New account</span>
+          <span class="status">Ready</span>
+        </div>
+        <div class="panel-body">
+          <p class="label">Compute credits</p>
+          <p class="balance">$100.00</p>
+          <div class="meter"><span></span></div>
+          <div class="meter-legend"><span>$0</span><span>$100</span></div>
+          <ul class="rows">
+            <li><span>Card on file</span><b>None</b></li>
+            <li><span>Charged so far</span><b class="ok">$0.00</b></li>
+            <li><span>Use for</span><b>Training, fine-tuning, inference</b></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>Overview · Fernhill Goods</title>
+<style>
+  :root {
+    --bg: #F6F7F5;
+    --surface: #FFFFFF;
+    --ink: #16201C;
+    --ink-2: #4A5651;
+    --ink-3: #7C8783;
+    --line: #E6E9E6;
+    --line-2: #EFF1EF;
+    --accent: #0F6E56;
+    --accent-soft: #E3F1EC;
+    --up: #0F7A4F;
+    --up-bg: #E4F4EC;
+    --down: #B4412F;
+    --down-bg: #FBEAE6;
+    --prev: #A9B2AE;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+  .num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+  .app { display: grid; grid-template-columns: 232px 1fr; min-height: 900px; }
+
+  /* Sidebar */
+  .side {
+    background: var(--surface);
+    border-right: 1px solid var(--line);
+    padding: 20px 14px;
+    display: flex; flex-direction: column;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; padding: 4px 8px 22px; }
+  .brand-mark {
+    width: 30px; height: 30px; border-radius: 8px; background: var(--accent);
+    display: grid; place-items: center;
+  }
+  .brand-name { font-weight: 650; font-size: 15px; letter-spacing: -0.01em; }
+  .brand-sub { font-size: 12px; color: var(--ink-3); margin-top: -2px; }
+  .nav-label { font-size: 11px; font-weight: 600; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.06em; padding: 14px 10px 6px; }
+  .nav a {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 10px; border-radius: 7px;
+    color: var(--ink-2); text-decoration: none; font-weight: 500;
+  }
+  .nav a svg { width: 17px; height: 17px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .nav a:hover { background: var(--line-2); }
+  .nav a.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  .nav .count { margin-left: auto; font-size: 12px; color: var(--ink-3); font-weight: 500; }
+  .side-foot { margin-top: auto; border-top: 1px solid var(--line); padding: 14px 8px 0; display: flex; align-items: center; gap: 10px; }
+  .avatar { width: 30px; height: 30px; border-radius: 50%; background: #D9E6E0; color: var(--accent); font-weight: 650; font-size: 12px; display: grid; place-items: center; }
+  .who { font-size: 13px; font-weight: 600; }
+  .who small { display: block; font-weight: 400; color: var(--ink-3); font-size: 12px; }
+
+  /* Main */
+  .main { padding: 26px 32px 28px; min-width: 0; }
+  .head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 22px; }
+  .eyebrow { font-size: 13px; color: var(--ink-3); margin-bottom: 4px; }
+  h1 { margin: 0; font-size: 24px; font-weight: 650; letter-spacing: -0.02em; }
+  .head-right { display: flex; align-items: center; gap: 10px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    height: 36px; padding: 0 12px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+    font-size: 13px; font-weight: 500; color: var(--ink);
+  }
+  .pill svg { width: 15px; height: 15px; stroke: var(--ink-2); fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .pill .muted { color: var(--ink-3); font-weight: 400; }
+  .btn-primary { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .btn-primary svg { stroke: #fff; }
+
+  .yesterday {
+    display: flex; align-items: center; gap: 22px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+    padding: 11px 16px; margin-bottom: 18px; font-size: 13px; color: var(--ink-2);
+  }
+  .yesterday strong { color: var(--ink); font-weight: 600; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); display: inline-block; margin-right: 8px; vertical-align: middle; }
+  .sep { width: 1px; height: 16px; background: var(--line); }
+  .yesterday .link { margin-left: auto; color: var(--accent); font-weight: 600; text-decoration: none; }
+
+  /* KPIs */
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 18px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+  .kpi { padding: 16px 18px 15px; }
+  .kpi-top { display: flex; align-items: center; justify-content: space-between; }
+  .kpi-label { font-size: 13px; color: var(--ink-2); font-weight: 500; }
+  .delta { display: inline-flex; align-items: center; gap: 3px; font-size: 12px; font-weight: 600; padding: 2px 7px; border-radius: 999px; }
+  .delta svg { width: 10px; height: 10px; }
+  .delta.up { color: var(--up); background: var(--up-bg); }
+  .delta.down { color: var(--down); background: var(--down-bg); }
+  .kpi-value { font-size: 28px; font-weight: 650; letter-spacing: -0.025em; margin: 8px 0 4px; }
+  .kpi-value small { font-size: 18px; font-weight: 600; color: var(--ink-2); }
+  .kpi-prev { font-size: 12.5px; color: var(--ink-3); }
+  .kpi-prev b { font-weight: 500; color: var(--ink-2); }
+
+  /* Lower */
+  .lower { display: grid; grid-template-columns: 1fr 392px; gap: 16px; }
+  .card-head { display: flex; align-items: flex-start; justify-content: space-between; padding: 18px 20px 4px; }
+  .card-title { font-size: 15px; font-weight: 600; margin: 0; }
+  .card-sub { font-size: 12.5px; color: var(--ink-3); margin-top: 2px; }
+  .legend { display: flex; gap: 16px; font-size: 12.5px; color: var(--ink-2); padding-top: 2px; }
+  .legend span { display: inline-flex; align-items: center; gap: 7px; }
+  .sw { width: 14px; height: 0; border-top: 2.5px solid var(--accent); border-radius: 2px; }
+  .sw.prev { border-top: 2px dashed var(--prev); }
+  .chart-total { display: flex; align-items: baseline; gap: 10px; padding: 8px 20px 0; }
+  .chart-total .big { font-size: 22px; font-weight: 650; letter-spacing: -0.02em; }
+  .chart-total .small { font-size: 12.5px; color: var(--ink-3); }
+  .chart { padding: 6px 14px 12px 8px; }
+  .chart svg { display: block; width: 100%; height: auto; }
+  .axis { font-size: 11px; fill: #8A948F; font-family: "Inter", system-ui, sans-serif; }
+
+  /* Products */
+  .products { display: flex; flex-direction: column; }
+  .prod-list { list-style: none; margin: 0; padding: 6px 20px 6px; }
+  .prod { display: grid; grid-template-columns: 40px 1fr auto; gap: 12px; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--line-2); }
+  .prod:last-child { border-bottom: 0; }
+  .thumb { width: 40px; height: 40px; border-radius: 8px; display: grid; place-items: center; }
+  .thumb svg { width: 22px; height: 22px; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .prod-name { font-size: 13.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .prod-meta { font-size: 12px; color: var(--ink-3); margin-top: 1px; }
+  .bar { height: 4px; background: var(--line-2); border-radius: 2px; margin-top: 7px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--accent); border-radius: 2px; opacity: .85; }
+  .prod-rev { text-align: right; font-size: 13.5px; font-weight: 600; }
+  .prod-rev small { display: block; font-size: 12px; font-weight: 500; margin-top: 1px; }
+  .prod-rev .up { color: var(--up); }
+  .prod-rev .down { color: var(--down); }
+  .card-foot { margin-top: auto; border-top: 1px solid var(--line); padding: 12px 20px; display: flex; justify-content: space-between; font-size: 12.5px; color: var(--ink-3); }
+  .card-foot a { color: var(--accent); font-weight: 600; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <aside class="side">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V10"/><path d="M12 14c-4 0-7-3-7-8 4 0 7 3 7 8z"/><path d="M12 11c0-4 3-7 7-7 0 4-3 7-7 7z"/></svg>
+      </div>
+      <div>
+        <div class="brand-name">Fernhill Goods</div>
+        <div class="brand-sub">fernhillgoods.com</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a href="#" class="active"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Overview</a>
+      <a href="#"><svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>Orders<span class="count num">12</span></a>
+      <a href="#"><svg viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/></svg>Products</a>
+      <a href="#"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M16 4a4 4 0 0 1 0 8"/><path d="M22 21a7 7 0 0 0-4-6.3"/></svg>Customers</a>
+      <a href="#"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg>Analytics</a>
+      <a href="#"><svg viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg>Discounts</a>
+      <div class="nav-label">Channels</div>
+      <a href="#"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/></svg>Online store</a>
+      <a href="#"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H5.2L4 17.2z"/><path d="M8 9h8M8 12h5"/></svg>Email</a>
+      <div class="nav-label">Store</div>
+      <a href="#"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</a>
+    </nav>
+
+    <div class="side-foot">
+      <div class="avatar">MR</div>
+      <div class="who">Maya Reyes<small>Owner</small></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="head">
+      <div>
+        <div class="eyebrow">Wednesday, December 2</div>
+        <h1>Good morning, Maya</h1>
+      </div>
+      <div class="head-right">
+        <span class="pill"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Last 30 days <span class="muted num">Nov 2 – Dec 1</span></span>
+        <span class="pill"><svg viewBox="0 0 24 24"><path d="M7 7h10M7 7l3-3M7 7l3 3"/><path d="M17 17H7m10 0-3-3m3 3-3 3"/></svg>vs previous 30 days</span>
+        <span class="pill btn-primary"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Export</span>
+      </div>
+    </header>
+
+    <div class="yesterday">
+      <span><span class="dot"></span>Yesterday: <strong class="num">$4,870</strong> revenue from <strong class="num">61</strong> orders</span>
+      <span class="sep"></span>
+      <span><strong class="num">12</strong> orders waiting to ship</span>
+      <span class="sep"></span>
+      <span><strong class="num">3</strong> products low on stock</span>
+      <a href="#" class="link">Review →</a>
+    </div>
+
+    <section class="kpis">
+      <div class="card kpi">
+        <div class="kpi-top">
+          <span class="kpi-label">Revenue</span>
+          <span class="delta up num"><svg viewBox="0 0 10 10"><path d="M5 1.5 8.5 6h-7z" fill="currentColor"/></svg>12.5%</span>
+        </div>
+        <div class="kpi-value num">$128,880</div>
+        <div class="kpi-prev">Previous: <b class="num">$114,590</b></div>
+      </div>
+      <div class="card kpi">
+        <div class="kpi-top">
+          <span class="kpi-label">Orders</span>
+          <span class="delta up num"><svg viewBox="0 0 10 10"><path d="M5 1.5 8.5 6h-7z" fill="currentColor"/></svg>8.2%</span>
+        </div>
+        <div class="kpi-value num">1,642</div>
+        <div class="kpi-prev">Previous: <b class="num">1,518</b></div>
+      </div>
+      <div class="card kpi">
+        <div class="kpi-top">
+          <span class="kpi-label">Conversion rate</span>
+          <span class="delta down num"><svg viewBox="0 0 10 10"><path d="M5 8.5 1.5 4h7z" fill="currentColor"/></svg>0.16 pts</span>
+        </div>
+        <div class="kpi-value num">3.08<small>%</small></div>
+        <div class="kpi-prev">Previous: <b class="num">3.24%</b> · <span class="num">53,312</span> sessions</div>
+      </div>
+      <div class="card kpi">
+        <div class="kpi-top">
+          <span class="kpi-label">Average order value</span>
+          <span class="delta up num"><svg viewBox="0 0 10 10"><path d="M5 1.5 8.5 6h-7z" fill="currentColor"/></svg>4.0%</span>
+        </div>
+        <div class="kpi-value num">$78.49</div>
+        <div class="kpi-prev">Previous: <b class="num">$75.49</b></div>
+      </div>
+    </section>
+
+    <section class="lower">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Revenue</h2>
+            <div class="card-sub">Daily gross sales, Nov 2 – Dec 1</div>
+          </div>
+          <div class="legend">
+            <span><i class="sw"></i>This period</span>
+            <span><i class="sw prev"></i>Previous period</span>
+          </div>
+        </div>
+        <div class="chart-total">
+          <span class="big num">$128,880</span>
+          <span class="small">Best day: Black Friday, <span class="num">$7,240</span></span>
+        </div>
+        <div class="chart">
+          <svg viewBox="0 0 760 240" role="img" aria-label="Daily revenue for the last 30 days compared with the previous 30 days. Revenue peaks on Black Friday at $7,240.">
+            <defs>
+              <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#0F6E56" stop-opacity="0.16"/>
+                <stop offset="1" stop-color="#0F6E56" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <!-- grid -->
+            <g stroke="#EEF0EE" stroke-width="1">
+              <line x1="56" y1="12" x2="744" y2="12"/>
+              <line x1="56" y1="62" x2="744" y2="62"/>
+              <line x1="56" y1="112" x2="744" y2="112"/>
+              <line x1="56" y1="162" x2="744" y2="162"/>
+            </g>
+            <line x1="56" y1="212" x2="744" y2="212" stroke="#D9DEDB" stroke-width="1"/>
+            <g class="axis" text-anchor="end">
+              <text x="46" y="16">$8k</text>
+              <text x="46" y="66">$6k</text>
+              <text x="46" y="116">$4k</text>
+              <text x="46" y="166">$2k</text>
+              <text x="46" y="216">$0</text>
+            </g>
+            <g class="axis" text-anchor="middle">
+              <text x="56" y="232" text-anchor="start">Nov 2</text>
+              <text x="222.1" y="232">Nov 9</text>
+              <text x="388.1" y="232">Nov 16</text>
+              <text x="554.2" y="232">Nov 23</text>
+              <text x="720.3" y="232">Nov 30</text>
+            </g>
+
+            <!-- holiday weekend band -->
+            <rect x="637.3" y="12" width="94.8" height="200" fill="#0F6E56" opacity="0.04"/>
+
+            <!-- previous period -->
+            <path d="M56.0,119.2 L79.7,116.5 L103.4,120.8 L127.2,123.5 L150.9,114.5 L174.6,107.5 L198.3,111.5 L222.1,119.8 L245.8,122.5 L269.5,118.0 L293.2,116.0 L317.0,119.0 L340.7,110.5 L364.4,113.2 L388.1,121.8 L411.9,119.5 L435.6,116.5 L459.3,118.0 L483.0,112.5 L506.8,108.2 L530.5,115.2 L554.2,121.0 L577.9,117.2 L601.7,115.0 L625.4,119.0 L649.1,114.2 L672.8,111.8 L696.6,119.8 L720.3,117.8 L744.0,115.2" fill="none" stroke="#A9B2AE" stroke-width="1.6" stroke-dasharray="4 4" stroke-linejoin="round"/>
+
+            <!-- current period area + line -->
+            <path d="M56.0,121.5 L79.7,125.0 L103.4,119.2 L127.2,122.2 L150.9,115.0 L174.6,109.0 L198.3,113.2 L222.1,123.5 L245.8,120.5 L269.5,116.5 L293.2,119.5 L317.0,113.5 L340.7,105.5 L364.4,110.0 L388.1,119.0 L411.9,115.8 L435.6,112.2 L459.3,115.0 L483.0,108.2 L506.8,102.5 L530.5,106.8 L554.2,113.0 L577.9,107.5 L601.7,101.5 L625.4,110.8 L649.1,31.0 L672.8,57.5 L696.6,73.0 L720.3,39.8 L744.0,90.2 L744,212 L56,212 Z" fill="url(#fill)"/>
+            <path d="M56.0,121.5 L79.7,125.0 L103.4,119.2 L127.2,122.2 L150.9,115.0 L174.6,109.0 L198.3,113.2 L222.1,123.5 L245.8,120.5 L269.5,116.5 L293.2,119.5 L317.0,113.5 L340.7,105.5 L364.4,110.0 L388.1,119.0 L411.9,115.8 L435.6,112.2 L459.3,115.0 L483.0,108.2 L506.8,102.5 L530.5,106.8 L554.2,113.0 L577.9,107.5 L601.7,101.5 L625.4,110.8 L649.1,31.0 L672.8,57.5 L696.6,73.0 L720.3,39.8 L744.0,90.2" fill="none" stroke="#0F6E56" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+
+            <!-- annotations -->
+            <line x1="649.1" y1="31" x2="649.1" y2="212" stroke="#0F6E56" stroke-width="1" stroke-dasharray="2 3" opacity="0.5"/>
+            <circle cx="649.1" cy="31" r="4.5" fill="#fff" stroke="#0F6E56" stroke-width="2"/>
+            <g>
+              <rect x="532" y="20" width="106" height="24" rx="6" fill="#16201C"/>
+              <text x="585" y="36" text-anchor="middle" font-size="11.5" font-weight="600" fill="#fff" font-family="Inter, system-ui, sans-serif">Black Friday · $7,240</text>
+            </g>
+            <circle cx="720.3" cy="39.8" r="3.5" fill="#0F6E56"/>
+            <circle cx="744" cy="90.2" r="4.5" fill="#0F6E56" stroke="#fff" stroke-width="2"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="card products">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Top products</h2>
+            <div class="card-sub">By revenue, last 30 days</div>
+          </div>
+        </div>
+        <ol class="prod-list">
+          <li class="prod">
+            <div class="thumb" style="background:#F3ECE2"><svg viewBox="0 0 24 24" stroke="#9A7B55"><path d="M4 6h16v12H4z"/><path d="M4 10h16M4 14h16"/><path d="M8 18v2M12 18v2M16 18v2"/></svg></div>
+            <div>
+              <div class="prod-name">Linen Throw Blanket, Oat</div>
+              <div class="prod-meta num">152 sold · 11.5% of revenue</div>
+              <div class="bar"><i style="width:100%"></i></div>
+            </div>
+            <div class="prod-rev num">$14,820<small class="up">+18%</small></div>
+          </li>
+          <li class="prod">
+            <div class="thumb" style="background:#E6EEF0"><svg viewBox="0 0 24 24" stroke="#4E7380"><path d="M6 4h12l-3 7H9z"/><path d="M9 11v1a3 3 0 0 0 6 0v-1"/><path d="M5 20h14"/><path d="M8 20c0-3 1.5-5 4-5s4 2 4 5"/></svg></div>
+            <div>
+              <div class="prod-name">Stoneware Pour-Over Set</div>
+              <div class="prod-meta num">178 sold · 8.8% of revenue</div>
+              <div class="bar"><i style="width:76.7%"></i></div>
+            </div>
+            <div class="prod-rev num">$11,360<small class="up">+9%</small></div>
+          </li>
+          <li class="prod">
+            <div class="thumb" style="background:#EDE8F1"><svg viewBox="0 0 24 24" stroke="#6E5E85"><path d="M5 16c0-5 2-10 6-10 3 0 4 3 4 5 2 0 5 1 5 4v1a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M5 15h15"/></svg></div>
+            <div>
+              <div class="prod-name">Merino Wool Slippers</div>
+              <div class="prod-meta num">121 sold · 7.6% of revenue</div>
+              <div class="bar"><i style="width:65.8%"></i></div>
+            </div>
+            <div class="prod-rev num">$9,745<small class="up">+31%</small></div>
+          </li>
+          <li class="prod">
+            <div class="thumb" style="background:#F6EEDC"><svg viewBox="0 0 24 24" stroke="#A07B2E"><rect x="4" y="11" width="4.5" height="9" rx="1"/><rect x="9.75" y="8" width="4.5" height="12" rx="1"/><rect x="15.5" y="12" width="4.5" height="8" rx="1"/><path d="M12 4.5c.8.8.8 2 0 2.5-.8-.5-.8-1.7 0-2.5z"/></svg></div>
+            <div>
+              <div class="prod-name">Beeswax Candle Trio</div>
+              <div class="prod-meta num">285 sold · 6.2% of revenue</div>
+              <div class="bar"><i style="width:53.8%"></i></div>
+            </div>
+            <div class="prod-rev num">$7,980<small class="up">+4%</small></div>
+          </li>
+          <li class="prod">
+            <div class="thumb" style="background:#EFE6DE"><svg viewBox="0 0 24 24" stroke="#80583A"><rect x="3" y="8" width="15" height="9" rx="3"/><path d="M18 12.5h3"/><circle cx="21" cy="12.5" r="0.5"/></svg></div>
+            <div>
+              <div class="prod-name">Walnut Serving Board</div>
+              <div class="prod-meta num">89 sold · 5.0% of revenue</div>
+              <div class="bar"><i style="width:43.3%"></i></div>
+            </div>
+            <div class="prod-rev num">$6,412<small class="down">−6%</small></div>
+          </li>
+        </ol>
+        <div class="card-foot">
+          <span>Top 5 = <span class="num">39.0%</span> of revenue</span>
+          <a href="#">All products →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

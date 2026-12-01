@@ -1,0 +1,17 @@
+{
+ "gpu": {"without": "<i>Invented social proof</i>: \"Trusted by 12,000+ developers at 900+ AI startups\", five stars, avatar initials. Glow button.",
+         "with": "<u>Honest trust signal</u>: \"No card on file, so no surprise bill.\" The card shows the real promise: $100.00 credit, card on file: none."},
+ "pricing": {"without": "Polished, but <i>adds facts that are not in the brief</i>: a \"14-day free trial\" on paid plans and a \"Most popular\" badge. Two font families.",
+             "with": "<u>Uses only the facts it was given</u>. One font. The headline says how pricing works: \"Start free. Pay when your team outgrows it.\""},
+ "signup": {"without": "Strong error state, but <i>an invented testimonial</i> from a named person (\"Priya Raman, PhD candidate\"), and a serif plus sans pairing.",
+            "with": "<u>Clear error with two ways out</u> (\"Sign in instead, or use a different email\"). One font. No invented quote."},
+ "dashboard": {"without": "Close. This one adds a useful status strip, but <i>the chart tooltip is clipped</i> (\"lack Friday · $7,24\").",
+               "with": "<u>A one-line summary in plain words</u> of what changed and why (\"Conversion slipped to 2.84%, so more visitors left without buying\")."},
+ "notfound": {"without": "Genuinely good: it shows the broken path and a \"Did you mean\" link. But <i>it claims \"All systems operational\"</i> and shows a made-up request ID.",
+              "with": "<u>Calm, one font</u>, a search with a hint, and \"Report this broken link\". No status claims it cannot know."},
+ "mobile": {"without": "Rich and app-like, but <i>draws a fake status bar</i>, uses two fonts, a gradient card, and a different color for every icon.",
+            "with": "<u>One font, one accent</u>, and a plain next step: \"Finish today's habits to make it 13.\" Simpler; less decorated."},
+ "email": {"skills": "writing skill and copy bank",
+           "without": "Eight paragraphs. <i>Invents a case study with fake results</i> (\"4% of their free users held 40 or more accounts... 31% of the GPU bill\"), puts a made-up stat in the subject, and asks a stranger for a CSV of user emails and IPs.",
+           "with": "<u>Four short lines, one ask, one link</u>. Specific about the prospect's offer. Claims nothing it cannot back up."}
+}

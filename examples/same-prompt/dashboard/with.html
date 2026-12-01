@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview · Fieldwork Coffee</title>
+<style>
+  /* System: Inter only, 12/14/16/20/26/34 scale, 4px spacing, one blue accent, 8px radius, 1px borders. */
+  :root {
+    --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+    --bg: #F6F6F4;
+    --surface: #FFFFFF;
+    --border: #E6E5E1;
+    --border-strong: #D6D5D0;
+    --text: #17181A;
+    --text-2: #55575C;
+    --text-3: #6E7076;
+    --grid: #EFEEEA;
+
+    --accent: #2F55D4;
+    --accent-soft: #EEF2FD;
+    --accent-ink: #2446B5;
+
+    --up: #1E7148;
+    --up-soft: #E9F4EE;
+    --down: #A93A2A;
+    --down-soft: #FBEDEA;
+
+    --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;
+    --r: 8px;
+
+    --t12: 12px; --t14: 14px; --t16: 16px; --t20: 20px; --t26: 26px; --t34: 34px;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: var(--t14);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+  .num { font-variant-numeric: tabular-nums; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+
+  .app { display: grid; grid-template-columns: 232px 1fr; min-height: 100vh; }
+
+  /* Sidebar */
+  .side {
+    border-right: 1px solid var(--border);
+    background: var(--surface);
+    padding: var(--s5) var(--s4);
+    display: flex; flex-direction: column; gap: var(--s5);
+  }
+  .store { display: flex; align-items: center; gap: var(--s3); padding: 0 var(--s2); }
+  .store-mark {
+    width: 32px; height: 32px; border-radius: var(--r);
+    background: var(--text); display: grid; place-items: center; flex: none;
+  }
+  .store-name { font-weight: 600; font-size: var(--t14); line-height: 1.2; }
+  .store-url { font-size: var(--t12); color: var(--text-3); line-height: 1.3; }
+
+  .nav { display: flex; flex-direction: column; gap: 2px; }
+  .nav-label { font-size: var(--t12); color: var(--text-3); font-weight: 500; padding: var(--s3) var(--s3) var(--s1); }
+  .nav a {
+    display: flex; align-items: center; gap: var(--s3);
+    height: 36px; padding: 0 var(--s3); border-radius: var(--r);
+    color: var(--text-2); font-weight: 500;
+  }
+  .nav a:hover { background: var(--bg); color: var(--text); }
+  .nav a[aria-current="page"] { background: var(--accent-soft); color: var(--accent-ink); }
+  .nav svg { width: 18px; height: 18px; flex: none; }
+  .nav .count { margin-left: auto; font-size: var(--t12); color: var(--text-3); }
+
+  .side-foot { margin-top: auto; border-top: 1px solid var(--border); padding: var(--s4) var(--s2) 0; display: flex; align-items: center; gap: var(--s3); }
+  .avatar { width: 28px; height: 28px; border-radius: 50%; background: #E3E1DA; color: var(--text-2); display: grid; place-items: center; font-size: var(--t12); font-weight: 600; flex: none; }
+  .who { font-size: var(--t14); font-weight: 500; line-height: 1.2; }
+  .who small { display: block; font-size: var(--t12); color: var(--text-3); font-weight: 400; }
+
+  /* Main */
+  .main { padding: var(--s6) var(--s6) var(--s7); min-width: 0; }
+  .head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--s5); margin-bottom: var(--s5); }
+  .eyebrow { font-size: var(--t14); color: var(--text-3); margin: 0 0 var(--s1); }
+  h1 { font-size: var(--t26); line-height: 1.15; letter-spacing: -0.02em; font-weight: 600; margin: 0; }
+  .summary { margin: var(--s2) 0 0; color: var(--text-2); font-size: var(--t14); max-width: 640px; }
+  .summary strong { color: var(--text); font-weight: 600; }
+
+  .range {
+    display: inline-flex; align-items: center; gap: var(--s2);
+    height: 36px; padding: 0 var(--s3);
+    background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--r);
+    font-weight: 500; cursor: pointer; white-space: nowrap;
+  }
+  .range span { color: var(--text-3); font-weight: 400; }
+  .range svg { width: 16px; height: 16px; color: var(--text-3); }
+
+  /* KPIs */
+  .kpis {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--r);
+    margin-bottom: var(--s5);
+  }
+  .kpi { padding: var(--s4) var(--s5) var(--s5); border-left: 1px solid var(--border); min-width: 0; }
+  .kpi:first-child { border-left: 0; }
+  .kpi h2 { margin: 0 0 var(--s2); font-size: var(--t14); font-weight: 500; color: var(--text-2); }
+  .kpi-value { font-size: var(--t34); line-height: 1.05; letter-spacing: -0.025em; font-weight: 600; margin: 0 0 var(--s3); }
+  .kpi-value .unit { font-size: var(--t20); color: var(--text-3); font-weight: 500; letter-spacing: -0.01em; }
+  .kpi-foot { display: flex; align-items: center; gap: var(--s2); flex-wrap: wrap; font-size: var(--t12); color: var(--text-3); }
+  .delta {
+    display: inline-flex; align-items: center; gap: 2px;
+    height: 20px; padding: 0 6px; border-radius: 4px;
+    font-size: var(--t12); font-weight: 600;
+  }
+  .delta svg { width: 12px; height: 12px; }
+  .delta.up { background: var(--up-soft); color: var(--up); }
+  .delta.down { background: var(--down-soft); color: var(--down); }
+
+  /* Grid below */
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) 368px; gap: var(--s5); }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: var(--s5); min-width: 0; }
+  .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--s4); margin-bottom: var(--s4); }
+  .card-head h2 { margin: 0; font-size: var(--t16); font-weight: 600; letter-spacing: -0.01em; }
+  .card-head p { margin: 2px 0 0; font-size: var(--t14); color: var(--text-3); }
+
+  .legend { display: flex; gap: var(--s4); font-size: var(--t12); color: var(--text-2); margin: 0; padding: 0; list-style: none; }
+  .legend li { display: flex; align-items: center; gap: 6px; }
+  .key { width: 16px; height: 0; border-top: 2px solid var(--accent); }
+  .key.prev { border-top: 2px dashed var(--text-3); opacity: .7; }
+
+  .chart { display: block; width: 100%; height: auto; overflow: visible; }
+  .chart text { font-family: var(--font); font-size: 12px; fill: var(--text-3); font-variant-numeric: tabular-nums; }
+
+  /* Products */
+  .products { list-style: none; margin: 0; padding: 0; counter-reset: p; }
+  .product { display: grid; grid-template-columns: 24px 1fr auto; column-gap: var(--s3); row-gap: 6px; padding: var(--s3) 0; border-top: 1px solid var(--border); align-items: baseline; }
+  .product:first-child { border-top: 0; padding-top: 0; }
+  .rank { font-size: var(--t12); color: var(--text-3); font-weight: 500; }
+  .p-name { font-weight: 500; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .p-rev { font-weight: 600; text-align: right; }
+  .p-meta { grid-column: 2; font-size: var(--t12); color: var(--text-3); }
+  .p-share { grid-column: 3; font-size: var(--t12); color: var(--text-3); text-align: right; }
+  .bar { grid-column: 2 / 4; height: 4px; background: var(--grid); border-radius: 2px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--accent); border-radius: 2px; }
+  .card-link { display: inline-flex; align-items: center; gap: 4px; margin-top: var(--s4); font-weight: 500; color: var(--accent-ink); font-size: var(--t14); }
+  .card-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .card-link svg { width: 14px; height: 14px; }
+
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <aside class="side" aria-label="Store navigation">
+    <div class="store">
+      <div class="store-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+          <path d="M9 2.5c-3 2.2-4 4.4-4 6.6 0 2.6 1.8 4.6 4 6.4 2.2-1.8 4-3.8 4-6.4 0-2.2-1-4.4-4-6.6Z" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M9 4.5c-.9 1.8-.9 3.6 0 5.4s.9 3.6 0 5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <div class="store-name">Fieldwork Coffee</div>
+        <div class="store-url">fieldworkcoffee.com</div>
+      </div>
+    </div>
+
+    <nav class="nav" aria-label="Main">
+      <a href="#" aria-current="page">
+        <svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="2.75" y="2.75" width="5" height="6" rx="1.25" stroke="currentColor" stroke-width="1.5"/><rect x="10.25" y="2.75" width="5" height="3.5" rx="1.25" stroke="currentColor" stroke-width="1.5"/><rect x="10.25" y="8.75" width="5" height="6.5" rx="1.25" stroke="currentColor" stroke-width="1.5"/><rect x="2.75" y="11.25" width="5" height="4" rx="1.25" stroke="currentColor" stroke-width="1.5"/></svg>
+        Overview
+      </a>
+      <a href="#">
+        <svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 5.5h12l-1.2 8.2a1.5 1.5 0 0 1-1.5 1.3H5.7a1.5 1.5 0 0 1-1.5-1.3L3 5.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M6.5 7.5V5a2.5 2.5 0 0 1 5 0v2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Orders
+        <span class="count num" aria-label="14 to fulfil">14</span>
+      </a>
+      <a href="#">
+        <svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 2.5 15 5.5v7L9 15.5 3 12.5v-7L9 2.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 5.5 9 8.5l6-3M9 8.5v7" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        Products
+      </a>
+      <a href="#">
+        <svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="6.25" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 15c.6-2.6 2.8-4.25 5.5-4.25S13.9 12.4 14.5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Customers
+      </a>
+      <a href="#">
+        <svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9.6 2.75h4.9a.75.75 0 0 1 .75.75v4.9a1 1 0 0 1-.3.7l-6.4 6.4a1 1 0 0 1-1.4 0L3.5 11.85a1 1 0 0 1 0-1.4l6.4-6.4a1 1 0 0 1 .7-.3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="6" r="1" fill="currentColor"/></svg>
+        Discounts
+      </a>
+
+      <div class="nav-label">Store</div>
+      <a href="#">
+        <svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="2.75" y="3.75" width="12.5" height="10.5" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M2.75 6.75h12.5" stroke="currentColor" stroke-width="1.5"/></svg>
+        Online store
+      </a>
+      <a href="#">
+        <svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="2.25" stroke="currentColor" stroke-width="1.5"/><path d="M9 2.5v1.75M9 13.75v1.75M15.5 9h-1.75M4.25 9H2.5M13.6 4.4l-1.25 1.25M5.65 12.35 4.4 13.6M13.6 13.6l-1.25-1.25M5.65 5.65 4.4 4.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Settings
+      </a>
+    </nav>
+
+    <div class="side-foot">
+      <div class="avatar" aria-hidden="true">MR</div>
+      <div class="who">Maya Reyes<small>Owner</small></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="head">
+      <div>
+        <p class="eyebrow">Wednesday, December 2</p>
+        <h1>Good morning, Maya</h1>
+        <p class="summary">Revenue is up <strong>12.2%</strong> on the previous 30 days. Black Friday was your best day at <strong class="num">$3,447</strong>. Conversion slipped to 2.84%, so more visitors left without buying.</p>
+      </div>
+      <button class="range" type="button" aria-haspopup="listbox">
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2.25" y="3.25" width="11.5" height="10.5" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M2.25 6.5h11.5M5.5 1.75v2.5M10.5 1.75v2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Last 30 days <span class="num">Nov 2 – Dec 1</span>
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4.5 6.5 3.5 3.5 3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </header>
+
+    <section class="kpis" aria-label="Key numbers, last 30 days compared with the 30 days before">
+      <article class="kpi">
+        <h2>Revenue</h2>
+        <p class="kpi-value num">$48,920</p>
+        <div class="kpi-foot">
+          <span class="delta up num"><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 9.5v-7M3 5.5l3-3 3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">Up</span>12.2%</span>
+          <span class="num">from $43,610</span>
+        </div>
+      </article>
+      <article class="kpi">
+        <h2>Orders</h2>
+        <p class="kpi-value num">612</p>
+        <div class="kpi-foot">
+          <span class="delta up num"><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 9.5v-7M3 5.5l3-3 3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">Up</span>7.2%</span>
+          <span class="num">from 571</span>
+        </div>
+      </article>
+      <article class="kpi">
+        <h2>Conversion rate</h2>
+        <p class="kpi-value num">2.84<span class="unit">%</span></p>
+        <div class="kpi-foot">
+          <span class="delta down num"><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 2.5v7M3 6.5l3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">Down</span>0.18 pts</span>
+          <span class="num">from 3.02%</span>
+        </div>
+      </article>
+      <article class="kpi">
+        <h2>Average order value</h2>
+        <p class="kpi-value num">$79.93</p>
+        <div class="kpi-foot">
+          <span class="delta up num"><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 9.5v-7M3 5.5l3-3 3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">Up</span>4.7%</span>
+          <span class="num">from $76.37</span>
+        </div>
+      </article>
+    </section>
+
+    <div class="row">
+      <section class="card" aria-labelledby="rev-title">
+        <div class="card-head">
+          <div>
+            <h2 id="rev-title">Revenue by day</h2>
+            <p>Nov 2 to Dec 1, against Oct 3 to Nov 1</p>
+          </div>
+          <ul class="legend">
+            <li><span class="key" aria-hidden="true"></span>Last 30 days</li>
+            <li><span class="key prev" aria-hidden="true"></span>Previous 30 days</li>
+          </ul>
+        </div>
+
+        <svg class="chart" viewBox="0 0 712 392" role="img" aria-labelledby="chart-desc">
+          <desc id="chart-desc">Daily revenue held between about $1,250 and $1,700 for most of November, close to the previous period. It jumped to $3,447 on Black Friday, November 27, and to $2,883 on Cyber Monday, November 30.</desc>
+          <defs>
+            <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#2F55D4" stop-opacity=".12"/>
+              <stop offset="1" stop-color="#2F55D4" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+
+          <g stroke="#EFEEEA" stroke-width="1">
+            <line x1="48" x2="708" y1="8" y2="8"/>
+            <line x1="48" x2="708" y1="96" y2="96"/>
+            <line x1="48" x2="708" y1="184" y2="184"/>
+            <line x1="48" x2="708" y1="272" y2="272"/>
+          </g>
+          <line x1="48" x2="708" y1="360" y2="360" stroke="#D6D5D0" stroke-width="1"/>
+
+          <g text-anchor="end">
+            <text x="36" y="12">$4k</text>
+            <text x="36" y="100">$3k</text>
+            <text x="36" y="188">$2k</text>
+            <text x="36" y="276">$1k</text>
+            <text x="36" y="364">$0</text>
+          </g>
+          <g text-anchor="middle">
+            <text x="48" y="384" text-anchor="start">Nov 2</text>
+            <text x="207.3" y="384">Nov 9</text>
+            <text x="366.6" y="384">Nov 16</text>
+            <text x="525.9" y="384">Nov 23</text>
+            <text x="708" y="384" text-anchor="end">Dec 1</text>
+          </g>
+
+          <path d="M48.0 232.9 L70.8 223.8 L93.5 237.7 L116.3 230.8 L139.0 230.1 L161.8 258.8 L184.6 248.2 L207.3 215.2 L230.1 232.2 L252.8 241.7 L275.6 219.2 L298.3 234.7 L321.1 236.0 L343.9 234.5 L366.6 221.0 L389.4 235.5 L412.1 229.8 L434.9 223.0 L457.7 233.1 L480.4 238.9 L503.2 228.8 L525.9 238.0 L548.7 217.5 L571.4 231.1 L594.2 239.7 L617.0 247.7 L639.7 235.2 L662.5 234.6 L685.2 218.7 L708.0 214.0" fill="none" stroke="#6E7076" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="4 4" stroke-linejoin="round"/>
+
+          <path d="M48.0 235.6 L70.8 238.6 L93.5 235.5 L116.3 247.1 L139.0 236.9 L161.8 250.4 L184.6 245.8 L207.3 228.0 L230.1 237.3 L252.8 236.4 L275.6 243.5 L298.3 242.5 L321.1 245.4 L343.9 226.1 L366.6 232.4 L389.4 229.8 L412.1 228.7 L434.9 221.4 L457.7 228.7 L480.4 242.3 L503.2 219.3 L525.9 230.4 L548.7 212.9 L571.4 232.0 L594.2 210.0 L617.0 56.7 L639.7 131.6 L662.5 173.4 L685.2 106.3 L708.0 190.0 L708 360 L48 360 Z" fill="url(#fill)"/>
+          <path d="M48.0 235.6 L70.8 238.6 L93.5 235.5 L116.3 247.1 L139.0 236.9 L161.8 250.4 L184.6 245.8 L207.3 228.0 L230.1 237.3 L252.8 236.4 L275.6 243.5 L298.3 242.5 L321.1 245.4 L343.9 226.1 L366.6 232.4 L389.4 229.8 L412.1 228.7 L434.9 221.4 L457.7 228.7 L480.4 242.3 L503.2 219.3 L525.9 230.4 L548.7 212.9 L571.4 232.0 L594.2 210.0 L617.0 56.7 L639.7 131.6 L662.5 173.4 L685.2 106.3 L708.0 190.0" fill="none" stroke="#2F55D4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+
+          <line x1="617" x2="617" y1="56.7" y2="360" stroke="#2F55D4" stroke-opacity=".35" stroke-width="1" stroke-dasharray="2 3"/>
+          <circle cx="617" cy="56.7" r="4" fill="#FFFFFF" stroke="#2F55D4" stroke-width="2"/>
+          <g>
+            <rect x="503" y="41" width="102" height="36" rx="6" fill="#17181A"/>
+            <text x="513" y="56" style="fill:#FFFFFF;font-weight:600">$3,447</text>
+            <text x="513" y="70" style="fill:#C9CACD">Black Friday</text>
+          </g>
+          <circle cx="708" cy="190.0" r="3" fill="#2F55D4"/>
+        </svg>
+      </section>
+
+      <section class="card" aria-labelledby="top-title">
+        <div class="card-head">
+          <div>
+            <h2 id="top-title">Top products</h2>
+            <p>By revenue, last 30 days</p>
+          </div>
+        </div>
+        <ol class="products">
+          <li class="product">
+            <span class="rank num">1</span>
+            <span class="p-name">Holiday Blend, 340 g</span>
+            <span class="p-rev num">$8,240</span>
+            <span class="p-meta num">412 sold</span>
+            <span class="p-share num">16.8%</span>
+            <span class="bar" aria-hidden="true"><i style="width:100%"></i></span>
+          </li>
+          <li class="product">
+            <span class="rank num">2</span>
+            <span class="p-name">Ethiopia Guji, 340 g</span>
+            <span class="p-rev num">$6,258</span>
+            <span class="p-meta num">298 sold</span>
+            <span class="p-share num">12.8%</span>
+            <span class="bar" aria-hidden="true"><i style="width:76%"></i></span>
+          </li>
+          <li class="product">
+            <span class="rank num">3</span>
+            <span class="p-name">Ceramic pour-over set</span>
+            <span class="p-rev num">$4,331</span>
+            <span class="p-meta num">61 sold</span>
+            <span class="p-share num">8.9%</span>
+            <span class="bar" aria-hidden="true"><i style="width:53%"></i></span>
+          </li>
+          <li class="product">
+            <span class="rank num">4</span>
+            <span class="p-name">Gift subscription, 3 months</span>
+            <span class="p-rev num">$3,770</span>
+            <span class="p-meta num">58 sold</span>
+            <span class="p-share num">7.7%</span>
+            <span class="bar" aria-hidden="true"><i style="width:46%"></i></span>
+          </li>
+          <li class="product">
+            <span class="rank num">5</span>
+            <span class="p-name">Colombia Huila Decaf, 340 g</span>
+            <span class="p-rev num">$3,249</span>
+            <span class="p-meta num">171 sold</span>
+            <span class="p-share num">6.6%</span>
+            <span class="bar" aria-hidden="true"><i style="width:39%"></i></span>
+          </li>
+        </ol>
+        <a class="card-link" href="#">See all products
+          <svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </section>
+    </div>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing</title>
+<style>
+  /* System: Geist only, weights 400/500/600. Neutral stone base, one blue accent.
+     4px spacing scale, one 8px radius, 1px borders, no shadows except the focus ring. */
+  :root {
+    --font: "Geist", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+    --bg: #FAFAF9;
+    --surface: #FFFFFF;
+    --ink: #1C1B19;
+    --ink-2: #57554F;
+    --ink-3: #6E6B64;
+    --line: #E6E4DF;
+    --line-strong: #D4D1CA;
+
+    --accent: #2F4FD8;
+    --accent-ink: #FFFFFF;
+    --accent-soft: #EEF1FC;
+
+    --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px;
+    --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px;
+
+    --t-12: 12px; --t-14: 14px; --t-16: 16px; --t-20: 20px;
+    --t-26: 26px; --t-34: 34px; --t-48: 48px;
+
+    --radius: 8px;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: var(--t-16);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .pricing { padding: var(--s9) var(--s5); }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+
+  .head {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--s4);
+    align-items: end;
+    margin-bottom: var(--s7);
+  }
+  .head h2 {
+    margin: 0;
+    font-size: var(--t-34);
+    line-height: 1.1;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    max-width: 16ch;
+  }
+  .head p {
+    margin: 0;
+    color: var(--ink-2);
+    font-size: var(--t-16);
+    max-width: 44ch;
+  }
+
+  .plans {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--s5);
+  }
+
+  .plan {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: var(--s6);
+    min-width: 0;
+  }
+  .plan.is-featured {
+    border-color: var(--accent);
+    box-shadow: inset 0 0 0 1px var(--accent);
+  }
+
+  .plan-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s3);
+  }
+  .plan h3 {
+    margin: 0;
+    font-size: var(--t-20);
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .tag {
+    font-size: var(--t-12);
+    font-weight: 500;
+    line-height: 1;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-radius: var(--radius);
+    padding: var(--s2) var(--s3);
+  }
+  .for {
+    margin: var(--s2) 0 0;
+    color: var(--ink-2);
+    min-height: 48px;
+  }
+
+  .price {
+    display: flex;
+    align-items: baseline;
+    gap: var(--s2);
+    margin: var(--s5) 0 var(--s5);
+  }
+  .amount {
+    font-size: var(--t-48);
+    line-height: 1;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+  .unit {
+    color: var(--ink-3);
+    font-size: var(--t-14);
+    line-height: 1.3;
+  }
+
+  .cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 var(--s4);
+    border-radius: var(--radius);
+    font-family: inherit;
+    font-size: var(--t-16);
+    font-weight: 500;
+    text-decoration: none;
+    border: 1px solid var(--line-strong);
+    color: var(--ink);
+    background: var(--surface);
+    transition: background-color 150ms ease-out, border-color 150ms ease-out;
+  }
+  .cta:hover { background: var(--bg); border-color: var(--ink-3); }
+  .cta.is-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+  .cta.is-primary:hover { background: #2742B8; border-color: #2742B8; }
+  .cta:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .features {
+    list-style: none;
+    margin: var(--s6) 0 0;
+    padding: var(--s5) 0 0;
+    border-top: 1px solid var(--line);
+    display: grid;
+    gap: var(--s3);
+  }
+  .features-label {
+    margin: var(--s6) 0 0;
+    padding-top: var(--s5);
+    border-top: 1px solid var(--line);
+    font-size: var(--t-14);
+    font-weight: 500;
+    color: var(--ink-2);
+  }
+  .features-label + .features {
+    margin-top: var(--s3);
+    padding-top: 0;
+    border-top: 0;
+  }
+  .features li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--s3);
+    overflow-wrap: anywhere;
+  }
+  .check {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    color: var(--accent);
+  }
+
+  .note {
+    margin: var(--s6) 0 0;
+    color: var(--ink-3);
+    font-size: var(--t-14);
+  }
+
+  @media (min-width: 900px) {
+    .head { grid-template-columns: 1fr auto; gap: var(--s6); }
+    .plans { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cta { transition: none; }
+  }
+</style>
+</head>
+<body>
+<section class="pricing" aria-labelledby="pricing-title">
+  <div class="wrap">
+    <header class="head">
+      <h2 id="pricing-title">Start free. Pay when your team outgrows it.</h2>
+      <p>Free covers 3 projects and 5 people. Paid plans are billed per user, per month.</p>
+    </header>
+
+    <ul class="plans" role="list">
+      <li class="plan">
+        <div class="plan-top">
+          <h3>Free</h3>
+        </div>
+        <p class="for">For a small crew trying it on a real project.</p>
+        <p class="price">
+          <span class="amount">$0</span>
+          <span class="unit">for up to<br>5 members</span>
+        </p>
+        <a class="cta" href="#signup-free">Create a free workspace</a>
+        <ul class="features" role="list" aria-label="Free includes">
+          <li><svg class="check" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>Up to 3 projects</li>
+          <li><svg class="check" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>Up to 5 members</li>
+        </ul>
+      </li>
+
+      <li class="plan is-featured">
+        <div class="plan-top">
+          <h3>Team</h3>
+          <span class="tag">Recommended</span>
+        </div>
+        <p class="for">For teams running more than three projects at once.</p>
+        <p class="price">
+          <span class="amount">$12</span>
+          <span class="unit">per user<br>per month</span>
+        </p>
+        <a class="cta is-primary" href="#signup-team">Start on Team</a>
+        <ul class="features" role="list" aria-label="Team includes">
+          <li><svg class="check" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>Unlimited projects</li>
+          <li><svg class="check" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>Timeline view to plan work across weeks</li>
+          <li><svg class="check" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>Integrations</li>
+        </ul>
+      </li>
+
+      <li class="plan">
+        <div class="plan-top">
+          <h3>Business</h3>
+        </div>
+        <p class="for">For companies that need control over who signs in and what changed.</p>
+        <p class="price">
+          <span class="amount">$24</span>
+          <span class="unit">per user<br>per month</span>
+        </p>
+        <a class="cta" href="#signup-business">Start on Business</a>
+        <p class="features-label" id="business-features">Everything in Team, plus:</p>
+        <ul class="features" role="list" aria-labelledby="business-features">
+          <li><svg class="check" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>Single sign-on (SSO)</li>
+          <li><svg class="check" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>Audit logs</li>
+          <li><svg class="check" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>Priority support</li>
+        </ul>
+      </li>
+    </ul>
+
+  </div>
+</section>
+</body>
+</html>

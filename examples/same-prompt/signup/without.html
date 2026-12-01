@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign up · Margin</title>
+<style>
+  :root {
+    --ink: #1b1a17;
+    --ink-2: #4a4740;
+    --ink-3: #807b70;
+    --line: #e4e0d6;
+    --paper: #fbfaf6;
+    --card: #ffffff;
+    --accent: #2f5d50;
+    --accent-ink: #ffffff;
+    --accent-soft: #e6efe9;
+    --error: #b42318;
+    --error-soft: #fef3f2;
+    --error-line: #f1aaa3;
+    --hl: #f6e7a8;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+
+  .page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    min-height: 860px;
+    height: 100vh;
+  }
+
+  /* ---------- Left: form ---------- */
+  .form-side {
+    display: flex;
+    flex-direction: column;
+    padding: 36px 64px 32px;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: "Newsreader", Georgia, serif;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+  }
+  .brand svg { display: block; }
+  .switch {
+    font-size: 14px;
+    color: var(--ink-3);
+  }
+  .switch a {
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: none;
+    margin-left: 6px;
+    padding: 7px 14px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--card);
+  }
+
+  .form-wrap {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .form {
+    width: 100%;
+    max-width: 400px;
+  }
+  h1 {
+    font-family: "Newsreader", Georgia, serif;
+    font-weight: 500;
+    font-size: 40px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin: 0 0 10px;
+  }
+  .sub {
+    margin: 0 0 28px;
+    color: var(--ink-2);
+  }
+
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    height: 46px;
+    border-radius: 10px;
+    font: inherit;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+  }
+  .btn-google {
+    background: var(--card);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    box-shadow: 0 1px 2px rgba(27, 26, 23, 0.05);
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--accent-ink);
+    border: 1px solid var(--accent);
+    margin-top: 22px;
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 22px 0;
+    color: var(--ink-3);
+    font-size: 13px;
+  }
+  .divider::before, .divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+
+  .field { margin-bottom: 16px; }
+  .field label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .control { position: relative; }
+  .input {
+    display: block;
+    width: 100%;
+    height: 46px;
+    padding: 0 44px 0 14px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--card);
+    color: var(--ink);
+    font: inherit;
+    font-size: 15px;
+    outline: none;
+  }
+  .input.is-error {
+    border-color: var(--error);
+    box-shadow: 0 0 0 3px rgba(180, 35, 24, 0.12);
+  }
+  .control .icon {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+  }
+  .error-msg {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    margin-top: 8px;
+    font-size: 13.5px;
+    color: var(--error);
+    line-height: 1.45;
+  }
+  .error-msg a {
+    color: var(--error);
+    font-weight: 600;
+    text-underline-offset: 2px;
+  }
+
+  .pw-toggle {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 0;
+    background: transparent;
+    padding: 6px;
+    border-radius: 6px;
+    color: var(--ink-3);
+    cursor: pointer;
+    display: flex;
+  }
+  .hint {
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--ink-3);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .meter {
+    display: flex;
+    gap: 4px;
+  }
+  .meter span {
+    width: 28px;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--line);
+  }
+  .meter span.on { background: var(--accent); }
+
+  .legal {
+    margin: 18px 0 0;
+    font-size: 13px;
+    color: var(--ink-3);
+    text-align: center;
+    line-height: 1.55;
+  }
+  .legal a {
+    color: var(--ink-2);
+    text-underline-offset: 2px;
+  }
+
+  .foot {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--ink-3);
+  }
+  .foot a { text-decoration: none; margin-left: 18px; }
+
+  /* ---------- Right: visual ---------- */
+  .visual {
+    position: relative;
+    margin: 16px 16px 16px 0;
+    border-radius: 20px;
+    background: var(--accent);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 56px 56px 48px;
+    color: #eef3ef;
+  }
+  .visual::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255,255,255,0.09) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  .visual > * { position: relative; }
+
+  .stack {
+    position: relative;
+    height: 470px;
+    margin-top: 8px;
+  }
+  .note {
+    position: absolute;
+    background: #fffdf7;
+    color: var(--ink);
+    border-radius: 14px;
+    box-shadow: 0 24px 48px -16px rgba(10, 30, 24, 0.45), 0 2px 6px rgba(10, 30, 24, 0.15);
+  }
+  .note-main {
+    left: 0;
+    top: 30px;
+    width: 420px;
+    padding: 26px 28px 24px;
+  }
+  .note-meta {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    font-size: 12px;
+    color: var(--ink-3);
+    margin-bottom: 12px;
+  }
+  .tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 11.5px;
+  }
+  .note h3 {
+    font-family: "Newsreader", Georgia, serif;
+    font-weight: 600;
+    font-size: 24px;
+    letter-spacing: -0.01em;
+    margin: 0 0 12px;
+    line-height: 1.2;
+  }
+  .note p {
+    margin: 0 0 12px;
+    font-size: 14px;
+    color: var(--ink-2);
+    line-height: 1.6;
+  }
+  .note mark {
+    background: var(--hl);
+    color: var(--ink);
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+  .link-chip {
+    color: var(--accent);
+    font-weight: 600;
+    border-bottom: 1px dashed rgba(47, 93, 80, 0.5);
+  }
+  .checks { list-style: none; margin: 4px 0 0; padding: 0; }
+  .checks li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--ink-2);
+    padding: 4px 0;
+  }
+  .box {
+    width: 16px; height: 16px;
+    border-radius: 4px;
+    border: 1.5px solid #c9c4b8;
+    flex: none;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .box.done { background: var(--accent); border-color: var(--accent); }
+  .checks li.done span:last-child { text-decoration: line-through; color: var(--ink-3); }
+
+  .note-side {
+    right: 0;
+    top: 0;
+    width: 230px;
+    padding: 18px 18px 16px;
+    transform: rotate(3deg);
+  }
+  .note-side h4 {
+    margin: 0 0 8px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .backlinks div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--ink-2);
+    padding: 5px 0;
+    border-top: 1px solid #efebe1;
+  }
+  .backlinks div:first-child { border-top: 0; }
+
+  .note-card {
+    right: 24px;
+    bottom: 10px;
+    width: 250px;
+    padding: 16px 18px;
+    transform: rotate(-2deg);
+  }
+  .card-q {
+    font-size: 11.5px;
+    color: var(--ink-3);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .card-text {
+    font-family: "Newsreader", Georgia, serif;
+    font-size: 17px;
+    line-height: 1.35;
+    margin-bottom: 12px;
+  }
+  .card-actions { display: flex; gap: 6px; }
+  .card-actions span {
+    flex: 1;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 0;
+    border-radius: 7px;
+    background: #f3f0e8;
+    color: var(--ink-2);
+  }
+  .card-actions span.pick { background: var(--accent); color: #fff; }
+
+  .quote {
+    max-width: 460px;
+  }
+  .quote p {
+    font-family: "Newsreader", Georgia, serif;
+    font-size: 24px;
+    line-height: 1.35;
+    margin: 0 0 18px;
+    letter-spacing: -0.005em;
+    color: #ffffff;
+  }
+  .who {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+  }
+  .avatar {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: #d9a95b;
+    color: #3a2a10;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .who strong { display: block; color: #fff; font-weight: 600; }
+  .who span { color: rgba(238, 243, 239, 0.72); }
+</style>
+</head>
+<body>
+<main class="page">
+
+  <section class="form-side">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Margin home">
+        <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
+          <rect x="1" y="1" width="28" height="28" rx="8" fill="#2f5d50"/>
+          <rect x="9" y="8" width="2" height="14" rx="1" fill="#f6e7a8"/>
+          <rect x="14" y="9" width="8" height="2" rx="1" fill="#fff"/>
+          <rect x="14" y="14" width="8" height="2" rx="1" fill="#fff" opacity=".75"/>
+          <rect x="14" y="19" width="5" height="2" rx="1" fill="#fff" opacity=".5"/>
+        </svg>
+        Margin
+      </a>
+      <div class="switch">Already have an account?<a href="#">Sign in</a></div>
+    </header>
+
+    <div class="form-wrap">
+      <form class="form" action="#" method="post" novalidate>
+        <h1>Create your account</h1>
+        <p class="sub">Free for personal use. Your notes sync to every device.</p>
+
+        <button type="button" class="btn btn-google">
+          <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+            <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/>
+            <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/>
+            <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/>
+            <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/>
+          </svg>
+          Continue with Google
+        </button>
+
+        <div class="divider">or sign up with email</div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <div class="control">
+            <input class="input is-error" id="email" name="email" type="email" value="maya.chen@university.edu" autocomplete="email" aria-invalid="true" aria-describedby="email-error">
+            <span class="icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.25" fill="none" stroke="#b42318" stroke-width="1.5"/><rect x="9.25" y="5.5" width="1.5" height="6" rx=".75" fill="#b42318"/><circle cx="10" cy="14" r="1" fill="#b42318"/></svg>
+            </span>
+          </div>
+          <div class="error-msg" id="email-error" role="alert">
+            <span>An account with this email already exists. <a href="#">Sign in instead</a> or <a href="#">reset your password</a>.</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="control">
+            <input class="input" id="password" name="password" type="password" value="notebook-river-42" autocomplete="new-password" aria-describedby="pw-hint">
+            <button type="button" class="pw-toggle" aria-label="Show password">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <div class="hint" id="pw-hint">
+            <div class="meter" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span><span></span></div>
+            Strong. Use 8 or more characters.
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Create account</button>
+
+        <p class="legal">By creating an account, you agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.</p>
+      </form>
+    </div>
+
+    <footer class="foot">
+      <span>&copy; 2026 Margin Labs</span>
+      <span><a href="#">Help</a><a href="#">Security</a><a href="#">Status</a></span>
+    </footer>
+  </section>
+
+  <aside class="visual" aria-hidden="true">
+    <div class="stack">
+      <div class="note note-side">
+        <h4>Linked from</h4>
+        <div class="backlinks">
+          <div><svg width="14" height="14" viewBox="0 0 16 16"><rect x="2.5" y="1.5" width="11" height="13" rx="2" fill="none" stroke="#807b70" stroke-width="1.3"/><path d="M5 5.5h6M5 8h6M5 10.5h3.5" stroke="#807b70" stroke-width="1.3" stroke-linecap="round"/></svg>Lecture 7: Memory</div>
+          <div><svg width="14" height="14" viewBox="0 0 16 16"><rect x="2.5" y="1.5" width="11" height="13" rx="2" fill="none" stroke="#807b70" stroke-width="1.3"/><path d="M5 5.5h6M5 8h6M5 10.5h3.5" stroke="#807b70" stroke-width="1.3" stroke-linecap="round"/></svg>Thesis outline</div>
+          <div><svg width="14" height="14" viewBox="0 0 16 16"><rect x="2.5" y="1.5" width="11" height="13" rx="2" fill="none" stroke="#807b70" stroke-width="1.3"/><path d="M5 5.5h6M5 8h6M5 10.5h3.5" stroke="#807b70" stroke-width="1.3" stroke-linecap="round"/></svg>Reading list, spring</div>
+        </div>
+      </div>
+
+      <div class="note note-main">
+        <div class="note-meta"><span class="tag">Psych 210</span><span>Edited 2 min ago</span></div>
+        <h3>Spaced repetition</h3>
+        <p>Reviewing just before you forget makes the memory <mark>last longer with less total study time</mark>. See <span class="link-chip">Ebbinghaus curve</span> and <span class="link-chip">Lecture 7</span>.</p>
+        <ul class="checks">
+          <li class="done"><span class="box done"><svg width="10" height="10" viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3 4.7-5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Summarize chapter 4</span></li>
+          <li><span class="box"></span><span>Make cards from key terms</span></li>
+          <li><span class="box"></span><span>Review again on Friday</span></li>
+        </ul>
+      </div>
+
+      <div class="note note-card">
+        <div class="card-q">Review · 1 of 12</div>
+        <div class="card-text">What does the forgetting curve describe?</div>
+        <div class="card-actions"><span>Again</span><span>Hard</span><span class="pick">Good</span></div>
+      </div>
+    </div>
+
+    <div class="quote">
+      <p>"My lecture notes, reading highlights and study cards finally live in one place. I find what I need in seconds."</p>
+      <div class="who">
+        <div class="avatar">PR</div>
+        <div><strong>Priya Raman</strong><span>PhD candidate, Cognitive Science</span></div>
+      </div>
+    </div>
+  </aside>
+
+</main>
+</body>
+</html>
