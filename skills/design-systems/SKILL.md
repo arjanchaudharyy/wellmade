@@ -59,7 +59,9 @@ Good default families that read as crafted and are free: Geist, Inter, and syste
 
 ## 5. Texture and marks
 
-- Flat is fine. If you add texture, make it quiet: fine grain, a subtle dither, a faint noise layer. Avoid loud dot grids and cursor-following particle fields; they are the tell of a template.
+- Flat is fine. If you add texture, make it quiet: fine grain, a subtle dither, a faint noise layer over a color block adds richness the way print does. Avoid loud dot grids and cursor-following particle fields; they are the tell of a template.
+- A soft radial glow behind a hero element or inside a dark card can add depth. Keep it faint and single-colored. This is not the rainbow gradient fill that marks slop; it is one quiet light source.
+- The one-accent rule has one exception: a semantic second color for outcomes (green for success or "paid", red for danger) is fine, because it carries meaning, not decoration. Use it only where it means something.
 - Icons should come from one coherent set, sized and weighted to match the type. Custom SVG marks beat a generic icon library dropped in unchanged.
 - Never use AI-generated photos of people. They read as fake and cheapen the page.
 

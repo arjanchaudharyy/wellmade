@@ -1,68 +1,77 @@
 ---
 name: writing-that-ships
-description: Write product copy, UI microcopy, docs, and outreach that sound like a person and move the reader to act. Load when writing landing-page copy, button and empty-state text, error messages, onboarding, release notes, README and docs, or cold emails and DMs. Removes the AI tells (hype, filler, em dashes, emoji spam) and makes every line earn its place.
+description: Write product copy, UI microcopy, docs, and outreach that sound like a sharp human wrote them, not a model. Load when writing landing-page copy, button and empty-state text, error messages, onboarding, release notes, README and docs, or cold emails and DMs, and any time a draft reads as generic, hypey, or "AI". Comes with a large reference bank of before and after rewrites in references/copy-bank.md. Read the bank before writing customer-facing copy.
 ---
 
 # Writing that ships
 
-Most AI writing fails because it is longer than it needs to be and sounds like a brochure. Good product writing is short, concrete, and in a human voice. This skill covers interface copy, docs, and outreach.
+Most AI copy fails the same way: it is longer than it needs to be, it reaches for hype, and it sounds like every other brochure. Good copy is short, specific, and has a point of view. This skill makes copy sound like a person with taste wrote it.
 
-## Voice: the rules that kill the AI tell
+**Before you write anything customer-facing, read `references/copy-bank.md`.** It is a swipe file of before and after rewrites for every surface, plus the full list of AI tells to delete. Match its voice.
 
-- One idea per sentence. Short sentences. Cut every word that carries no meaning.
-- Prefer plain words: use, not utilize; help, not facilitate; about, not approximately.
-- Be concrete. Replace "powerful, seamless, cutting-edge" with the specific thing it does.
-- Write in the active voice and the second person ("you"), not the passive corporate voice.
-- No hype adjectives, no "unlock", "supercharge", "revolutionize", "in today's fast-paced world".
-- No em dashes. No "..." ellipses. No emoji unless the brand truly uses them. These read as machine output.
-- Read it aloud. If you would not say it to a person, rewrite it.
+## The test every line must pass
 
-## Interface microcopy
+Would a smart, busy person actually say this out loud to another person? If not, rewrite it. That one test removes most AI copy. "In today's fast-paced world, our platform empowers teams to seamlessly unlock productivity" fails it. "Send an invoice in under a minute" passes it.
 
-- Buttons name the action and its result: "Create project", not "Submit". "Delete 3 files", not "OK".
-- Empty states teach and invite: say what goes here and give the one action to start.
-- Error messages say what happened, why if useful, and what to do next. Never show a raw code or a dead end. Never blame the user.
-- Labels and placeholders are not the same thing. Keep a real label; do not rely on a placeholder that vanishes.
-- Confirmations for destructive actions state exactly what will happen and are not undoable by a stray click.
-- Be consistent: the same thing has the same name everywhere. Pick "project" or "workspace", not both.
+## Voice: the rules
 
-## Landing and marketing copy
+- One idea per sentence. Short sentences beat long ones. Cut every word that carries no meaning.
+- Be specific, not grand. A real number, a real verb, a real noun. "Paid in two days on average" beats "accelerate your cash flow".
+- Active voice, second person. Talk to "you". Say what the product does, plainly.
+- Have a point of view. Flat, neutral, hedge-everything copy is forgettable. Pick an angle and commit. One confident claim beats three soft ones.
+- Lead with the reader, not the product. The first line should make them think "that is my problem" before you say your name.
+- Rhythm matters. Vary sentence length. A short line after two longer ones lands. Read it aloud and fix what makes you stumble.
+- Concrete over clever. A pun that hides the meaning is worse than a plain line that lands.
 
-- Lead with the specific value, not a slogan. The first line should make the reader think "that is me" or "that is the problem".
-- Structure: a sharp headline, a one-line subhead that says what it is in plain words, then proof.
-- Show, do not claim. A real number, a real screenshot, a real quote beats an adjective.
-- Never invent proof. No fake stats, no logos of customers you do not have, no testimonials you did not get. It is a legal and trust risk and it is obvious.
-- Less text. A serious product page is short and confident. Cut a paragraph to a line. Change the visual every couple of scrolls so the page does not read as a wall.
+## The AI tells, delete on sight
 
-## Docs and README
+These scream "a model wrote this". The full list with fixes is in the bank.
 
-- Open with what it is and who it is for, in two lines. Then how to install, then the smallest working example.
-- Write for someone who just arrived. Define a term the first time. Link, do not repeat.
-- Every code block must actually run. Test the quickstart on a clean setup.
-- Keep a changelog in human words: what changed, why it matters, what the reader must do.
-- Structure with headings and short sections. A reader scans before they read.
+- Em dashes. Do not use them. Rewrite the sentence or use a period or a comma.
+- "..." ellipses, and emoji the brand does not actually use.
+- Hype words: unlock, supercharge, elevate, seamless, powerful, robust, cutting-edge, revolutionize, game-changer, effortless, empower, leverage, harness, unleash.
+- Throat-clearing openers: "In today's fast-paced world", "We are thrilled to", "Imagine a world where", "Whether you are X or Y".
+- Empty pairs and triples: "fast, secure, and scalable" with nothing behind them.
+- "Not only X but also Y". "It is worth noting that". "At the end of the day". "That being said".
+- Perfectly balanced, same-length sentences in a row. Real writing has uneven rhythm.
+- Vague value: "powerful features", "world-class", "next-generation", "state-of-the-art".
 
-## Outreach: cold email and DMs
+## Taste
 
-- Short wins. The first touch is two to four sentences, not a letter. Long outreach gets ignored.
-- Line one earns the next line: a specific reason you are writing to this person, not a template opener.
-- One clear ask, one link. Do not stack three calls to action.
-- Personalize with one real detail you actually found. Generic "I love what you are building" is noise.
-- Write to the right person (a founder or owner for a founder-level ask), not a generic support inbox.
-- No dashes, no emoji, no corporate throat-clearing. Sound like a smart person typing fast, not a sequence tool.
-- A/B test subject and first line; keep what gets replies; drop what does not.
+Taste is the part past the rules. It is what makes copy feel like it came from one specific brand, not any brand.
+
+- A voice is a set of choices, held consistently: how formal, how playful, how blunt, how warm. Pick where you sit and stay there across every screen.
+- Restraint reads as confidence. The best product writing underclaims. It states the thing and stops. It trusts the reader.
+- Specific detail signals you actually know the user: the exact job, the exact annoyance, the exact moment. Generic praise signals you do not.
+- A little dry humor or a plain human aside beats forced fun. One honest line ("this is on us, not you") does more than a wall of friendly filler.
+- Lowercase, terse, and spare can be a strong voice when it is deliberate and consistent, not when it is lazy.
+- Name things in the user's words, not your internal jargon. If they say "invoice", do not say "billing artifact".
+
+## By surface (quick rules, full examples in the bank)
+
+- **Headline:** the specific promise or the sharp problem, in plain words. Not a slogan.
+- **Subhead:** say what it literally is in one line. The headline hooks, the subhead explains.
+- **Button:** name the action and its result. "Create invoice", not "Submit". "Delete 3 files", not "OK".
+- **Empty state:** say what goes here and give the one action to start. Teach, do not apologize.
+- **Error:** what happened, and what to do next, in human words. Take the blame when it is yours. Never show a raw code.
+- **Onboarding:** one step at a time, each with a visible payoff. Cut everything optional.
+- **Pricing:** plain names, plain numbers, the one line that says who each tier is for. No "contact us for a quote" theater unless it is true.
+- **Release notes:** what changed, why it matters to the reader, what they must do. In human words.
+- **Docs:** what it is, who it is for, the smallest working example, then depth. Every code block runs.
+- **Cold email / DM:** two to four sentences. One real reason you are writing to this person. One ask, one link. No dashes, no template opener.
 
 ## Process
 
-- Ask who the reader is and what you want them to do before you write a word. Copy with no target reader is why drafts get rejected.
+- Before a word: who is the reader, and what do you want them to do. Copy with no target reader is why drafts get rejected.
 - Draft, then cut 30 percent. The cut draft is almost always better.
-- When editing someone's own words, keep their voice; tighten, do not rewrite into your own tone.
-- If the writer has a known style (lowercase, terse, a specific signature), match it exactly.
+- Editing someone's words: keep their voice, tighten, do not rewrite into your own tone. If they write lowercase and terse, stay lowercase and terse.
+- Never invent proof. No fake stats, no logos you do not have, no testimonials you did not get. It is a trust and legal risk, and it is obvious.
 
 ## Before you hand copy back
 
-- [ ] Could a smart human have said this out loud? If not, rewrite.
+- [ ] Every line passes the say-it-out-loud test.
+- [ ] No em dashes, no "...", no hype words, no throat-clearing, no emoji the brand does not use.
 - [ ] Every claim is true and every number is real.
-- [ ] No em dashes, no "...", no filler adjectives, no emoji the brand does not use.
 - [ ] One clear action for the reader.
-- [ ] Shorter than your first draft.
+- [ ] It is shorter than your first draft and has a point of view.
+- [ ] It matches the voice in `references/copy-bank.md`.
