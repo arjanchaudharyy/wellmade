@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harbor · Get started</title>
+<style>
+  :root{
+    --bg:#F7F7F5; --panel:#FFFFFF; --side:#FBFBFA; --line:#E7E6E2; --line2:#EFEEEA;
+    --ink:#1A1A19; --ink2:#55534E; --ink3:#8B8983; --accent:#2F5BEA; --accent-ink:#FFFFFF;
+    --accent-soft:#EEF2FE; --ok:#1F8A4C; --ok-soft:#E7F4EC;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Inter","Helvetica Neue",Arial,sans-serif;font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased}
+  .app{display:flex;width:1440px;height:900px;overflow:hidden}
+  svg{display:block}
+
+  /* Sidebar */
+  .side{width:240px;flex:none;background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:14px 10px}
+  .ws{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:8px}
+  .ws-logo{width:26px;height:26px;border-radius:7px;background:var(--ink);display:grid;place-items:center}
+  .ws-name{font-weight:600;font-size:14px;letter-spacing:-.01em}
+  .ws-plan{font-size:12px;color:var(--ink3)}
+  .ws .chev{margin-left:auto;color:var(--ink3)}
+  .search{margin:12px 4px 10px;display:flex;align-items:center;gap:8px;height:32px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink3);font-size:13px}
+  .search kbd{margin-left:auto;font-family:inherit;font-size:11px;color:var(--ink3);border:1px solid var(--line);border-radius:4px;padding:0 5px;background:var(--side)}
+  .nav-label{font-size:11px;font-weight:600;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em;padding:14px 10px 6px}
+  .nav a{display:flex;align-items:center;gap:10px;height:32px;padding:0 10px;border-radius:7px;color:var(--ink2);text-decoration:none;font-size:13.5px}
+  .nav a .ct{margin-left:auto;font-size:12px;color:var(--ink3)}
+  .nav a.on{background:#fff;color:var(--ink);font-weight:500;box-shadow:0 0 0 1px var(--line),0 1px 2px rgba(0,0,0,.04)}
+  .nav a.dim{color:var(--ink3)}
+  .nav a.setup{color:var(--accent);font-weight:500}
+  .pill{margin-left:auto;font-size:11px;font-weight:600;background:var(--accent-soft);color:var(--accent);padding:1px 7px;border-radius:999px}
+  .side-foot{margin-top:auto;border-top:1px solid var(--line);padding:12px 6px 2px;display:flex;align-items:center;gap:10px}
+  .avatar{width:28px;height:28px;border-radius:50%;background:#E9DCC9;color:#6B4E2A;display:grid;place-items:center;font-size:12px;font-weight:600}
+  .me{font-size:13px;font-weight:500}
+  .me small{display:block;font-size:12px;color:var(--ink3);font-weight:400}
+
+  /* Main */
+  .main{flex:1;display:flex;flex-direction:column;min-width:0}
+  .top{height:56px;flex:none;display:flex;align-items:center;padding:0 32px;border-bottom:1px solid var(--line);background:var(--panel)}
+  .crumb{font-size:13px;color:var(--ink3)}
+  .crumb b{color:var(--ink);font-weight:500}
+  .top-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+  .btn{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);font:500 13px/1 inherit;font-family:inherit;text-decoration:none;white-space:nowrap}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);box-shadow:0 1px 2px rgba(47,91,234,.25)}
+  .btn.ghost{border-color:transparent;background:transparent;color:var(--ink2)}
+  .btn.lg{height:40px;padding:0 18px;font-size:14px}
+
+  .content{flex:1;overflow:hidden;padding:36px 48px 0;display:grid;grid-template-columns:1fr 360px;gap:32px;align-content:start}
+  .eyebrow{font-size:12.5px;color:var(--ink3);font-weight:500;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+  h1{font-size:28px;line-height:1.2;letter-spacing:-.02em;margin:0 0 8px;font-weight:600}
+  .lede{color:var(--ink2);font-size:15px;margin:0 0 26px;max-width:600px}
+
+  /* Connect card */
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+  .connect{padding:24px}
+  .connect-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:20px}
+  .step-n{width:28px;height:28px;flex:none;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:600}
+  .connect h2{font-size:17px;margin:2px 0 4px;letter-spacing:-.01em;font-weight:600}
+  .connect p{margin:0;color:var(--ink2);font-size:13.5px}
+  .providers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .prov{border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:12px;background:#fff}
+  .prov.rec{border-color:#C9D5FB;box-shadow:0 0 0 3px var(--accent-soft)}
+  .prov-top{display:flex;align-items:center;gap:10px}
+  .prov-ic{width:36px;height:36px;border-radius:9px;border:1px solid var(--line2);display:grid;place-items:center;background:#fff}
+  .prov-name{font-weight:600;font-size:14px}
+  .prov-sub{font-size:12px;color:var(--ink3)}
+  .tag{margin-left:auto;font-size:11px;font-weight:600;color:var(--accent);background:var(--accent-soft);padding:2px 7px;border-radius:999px;align-self:flex-start}
+  .prov .btn{justify-content:center;width:100%}
+  .assure{display:flex;gap:22px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line2);font-size:12.5px;color:var(--ink2)}
+  .assure span{display:flex;align-items:center;gap:7px}
+
+  /* Inbox preview */
+  .preview{margin-top:20px;padding:0;overflow:hidden}
+  .pv-head{display:flex;align-items:center;gap:10px;padding:14px 20px;border-bottom:1px solid var(--line2)}
+  .pv-head b{font-size:13.5px;font-weight:600}
+  .pv-head .muted{font-size:12.5px;color:var(--ink3)}
+  .tabs{margin-left:auto;display:flex;gap:4px}
+  .tabs span{font-size:12px;color:var(--ink3);padding:3px 9px;border-radius:6px}
+  .tabs span.on{background:var(--bg);color:var(--ink);font-weight:500}
+  .pv-body{display:flex;align-items:center;gap:28px;padding:22px 24px}
+  .rows{flex:none;width:250px;display:flex;flex-direction:column;gap:8px}
+  .row{display:flex;align-items:center;gap:10px;padding:9px 10px;border:1px dashed var(--line);border-radius:8px}
+  .row i{width:22px;height:22px;border-radius:50%;background:var(--line2);flex:none}
+  .row .l{flex:1;display:flex;flex-direction:column;gap:5px}
+  .row .l b{height:6px;border-radius:3px;background:var(--line);display:block}
+  .row .l s{height:6px;border-radius:3px;background:var(--line2);display:block;text-decoration:none}
+  .pv-text h3{font-size:15px;margin:0 0 4px;font-weight:600}
+  .pv-text p{margin:0 0 12px;font-size:13px;color:var(--ink2);max-width:360px}
+  .addr{display:inline-flex;align-items:center;gap:8px;font:500 12.5px/1 "JetBrains Mono",ui-monospace,Menlo,monospace;background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:8px 10px;color:var(--ink)}
+  .addr em{font-style:normal;color:var(--ink3);font-family:"Inter",sans-serif;font-size:12px}
+
+  /* Checklist */
+  .check{padding:20px}
+  .check-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px}
+  .check-head b{font-size:14.5px;font-weight:600}
+  .check-head span{font-size:12.5px;color:var(--ink3)}
+  .bar{height:6px;border-radius:99px;background:var(--line2);overflow:hidden;margin-bottom:16px}
+  .bar i{display:block;height:100%;width:20%;background:var(--ok);border-radius:99px}
+  .item{display:flex;gap:12px;padding:12px 4px;border-top:1px solid var(--line2)}
+  .item:first-of-type{border-top:0}
+  .tick{width:20px;height:20px;flex:none;border-radius:50%;border:1.5px solid #CFCDC7;margin-top:1px;display:grid;place-items:center}
+  .tick.done{background:var(--ok);border-color:var(--ok)}
+  .tick.cur{border-color:var(--accent);box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 10px var(--accent)}
+  .item-t{font-size:13.5px;font-weight:500}
+  .item.done .item-t{color:var(--ink3);text-decoration:line-through;text-decoration-color:#C9C7C1}
+  .item-d{font-size:12.5px;color:var(--ink3);margin-top:2px}
+  .item .time{margin-left:auto;font-size:12px;color:var(--ink3);white-space:nowrap;padding-top:1px}
+  .item.locked .item-t{color:var(--ink2)}
+
+  .help{margin-top:16px;padding:18px 20px;display:flex;gap:14px;align-items:flex-start}
+  .help-ic{width:34px;height:34px;border-radius:50%;background:#E3ECE6;display:grid;place-items:center;flex:none;font-size:12px;font-weight:600;color:#2C5E3F}
+  .help b{font-size:13.5px;font-weight:600;display:block;margin-bottom:2px}
+  .help p{margin:0 0 10px;font-size:12.5px;color:var(--ink2)}
+  .link{color:var(--accent);font-size:13px;font-weight:500;text-decoration:none;display:inline-flex;align-items:center;gap:5px}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- Sidebar -->
+  <aside class="side">
+    <div class="ws">
+      <div class="ws-logo">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 9.5c1.6-1.4 3.2-1.4 5 0s3.4 1.4 5 0" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M2 5.5c1.6-1.4 3.2-1.4 5 0s3.4 1.4 5 0" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".55"/></svg>
+      </div>
+      <div>
+        <div class="ws-name">Fernway</div>
+        <div class="ws-plan">Trial · 14 days left</div>
+      </div>
+      <svg class="chev" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M4.5 5.5 7 3l2.5 2.5M4.5 8.5 7 11l2.5-2.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+
+    <div class="search">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="6.2" cy="6.2" r="4.2" stroke="currentColor" stroke-width="1.3"/><path d="m9.3 9.3 3 3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+      Search
+      <kbd>⌘K</kbd>
+    </div>
+
+    <nav class="nav">
+      <a href="#" class="on setup">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.4"/><path d="M8 2a6 6 0 0 1 6 6H8V2Z" fill="currentColor"/></svg>
+        Get started
+        <span class="pill">1/5</span>
+      </a>
+      <a href="#">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 9.5h3.2l1 1.8h3.6l1-1.8H14" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M3.6 3.5h8.8L14 9.5v3a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-3l1.6-6Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        Inbox
+        <span class="ct">0</span>
+      </a>
+      <a href="#" class="dim">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="5.5" r="2.6" stroke="currentColor" stroke-width="1.4"/><path d="M3 13.5c.7-2.4 2.6-3.6 5-3.6s4.3 1.2 5 3.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        Assigned to me
+        <span class="ct">0</span>
+      </a>
+      <a href="#" class="dim">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5.8" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2.2 2"/></svg>
+        Unassigned
+        <span class="ct">0</span>
+      </a>
+      <a href="#" class="dim">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8.5" r="5.2" stroke="currentColor" stroke-width="1.4"/><path d="M8 5.8v2.9l1.8 1.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        Snoozed
+      </a>
+      <a href="#" class="dim">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="m3.5 8.3 2.8 2.8 6.2-6.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Done
+      </a>
+
+      <div class="nav-label">Workspace</div>
+      <a href="#" class="dim">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="6" cy="6" r="2.3" stroke="currentColor" stroke-width="1.4"/><circle cx="11.2" cy="6.8" r="1.8" stroke="currentColor" stroke-width="1.4"/><path d="M1.8 13c.5-2 2.1-3.1 4.2-3.1S9.7 11 10.2 13M10.6 10c1.7 0 3 .9 3.5 2.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        Customers
+      </a>
+      <a href="#" class="dim">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="3" y="2" width="10" height="12" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 5.5h5M5.5 8h5M5.5 10.5h3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        Saved replies
+      </a>
+      <a href="#" class="dim">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2.5 13.5h11" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><rect x="3.5" y="8" width="2.2" height="3.8" rx=".6" stroke="currentColor" stroke-width="1.3"/><rect x="6.9" y="5" width="2.2" height="6.8" rx=".6" stroke="currentColor" stroke-width="1.3"/><rect x="10.3" y="2.5" width="2.2" height="9.3" rx=".6" stroke="currentColor" stroke-width="1.3"/></svg>
+        Reports
+      </a>
+      <a href="#">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="2.2" stroke="currentColor" stroke-width="1.4"/><path d="M8 1.8v1.6M8 12.6v1.6M14.2 8h-1.6M3.4 8H1.8M12.4 3.6l-1.1 1.1M4.7 11.3l-1.1 1.1M12.4 12.4l-1.1-1.1M4.7 4.7 3.6 3.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        Settings
+      </a>
+    </nav>
+
+    <div class="side-foot">
+      <div class="avatar">MO</div>
+      <div class="me">Maya Okafor<small>maya@fernway.co</small></div>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+    <header class="top">
+      <div class="crumb">Fernway / <b>Get started</b></div>
+      <div class="top-right">
+        <a href="#" class="btn ghost">Skip for now</a>
+        <a href="#" class="btn">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="5.5" cy="4.8" r="2.2" stroke="currentColor" stroke-width="1.3"/><path d="M1.6 12c.5-2 2-3.1 3.9-3.1S8.9 10 9.4 12M11 4.5v4M9 6.5h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+          Invite teammates
+        </a>
+      </div>
+    </header>
+
+    <div class="content">
+      <!-- Left column -->
+      <section>
+        <div class="eyebrow">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" fill="#E7F4EC"/><path d="m4.3 7.1 1.8 1.8 3.6-3.7" stroke="#1F8A4C" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Workspace created
+        </div>
+        <h1>Welcome to Harbor, Maya</h1>
+        <p class="lede">Connect the address your customers already write to. Every email lands here as a conversation your team can assign, reply to, and close.</p>
+
+        <div class="card connect">
+          <div class="connect-head">
+            <div class="step-n">2</div>
+            <div>
+              <h2>Connect your support email</h2>
+              <p>Use an address like support@ or help@. You can add more addresses later.</p>
+            </div>
+          </div>
+
+          <div class="providers">
+            <div class="prov rec">
+              <div class="prov-top">
+                <div class="prov-ic">
+                  <svg width="20" height="16" viewBox="0 0 20 16"><path d="M1.4 16h3.2V8.2L0 4.8v9.8c0 .8.6 1.4 1.4 1.4Z" fill="#4285F4"/><path d="M15.4 16h3.2c.8 0 1.4-.6 1.4-1.4V4.8l-4.6 3.4V16Z" fill="#34A853"/><path d="M15.4 2.2v6L20 4.8V3c0-1.7-2-2.7-3.3-1.6l-1.3.8Z" fill="#FBBC04"/><path d="M4.6 8.2v-6L10 6.3l5.4-4.1v6L10 12.3 4.6 8.2Z" fill="#EA4335"/><path d="M0 3v1.8l4.6 3.4v-6L3.3 1.4C2 .3 0 1.3 0 3Z" fill="#C5221F"/></svg>
+                </div>
+                <div>
+                  <div class="prov-name">Google</div>
+                  <div class="prov-sub">Gmail &amp; Workspace</div>
+                </div>
+                <span class="tag">Fastest</span>
+              </div>
+              <a href="#" class="btn primary">Connect Google</a>
+            </div>
+
+            <div class="prov">
+              <div class="prov-top">
+                <div class="prov-ic">
+                  <svg width="18" height="18" viewBox="0 0 18 18"><rect x="0" y="0" width="8.4" height="8.4" fill="#F25022"/><rect x="9.6" y="0" width="8.4" height="8.4" fill="#7FBA00"/><rect x="0" y="9.6" width="8.4" height="8.4" fill="#00A4EF"/><rect x="9.6" y="9.6" width="8.4" height="8.4" fill="#FFB900"/></svg>
+                </div>
+                <div>
+                  <div class="prov-name">Microsoft</div>
+                  <div class="prov-sub">Outlook &amp; Microsoft 365</div>
+                </div>
+              </div>
+              <a href="#" class="btn">Connect Microsoft</a>
+            </div>
+
+            <div class="prov">
+              <div class="prov-top">
+                <div class="prov-ic">
+                  <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="1.5" y="3.5" width="15" height="11" rx="2" stroke="#55534E" stroke-width="1.4"/><path d="m2 4.5 7 5 7-5" stroke="#55534E" stroke-width="1.4" stroke-linejoin="round"/></svg>
+                </div>
+                <div>
+                  <div class="prov-name">Any other provider</div>
+                  <div class="prov-sub">Forwarding or IMAP</div>
+                </div>
+              </div>
+              <a href="#" class="btn">Set up forwarding</a>
+            </div>
+          </div>
+
+          <div class="assure">
+            <span>
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="2.5" y="6" width="9" height="6.5" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M4.5 6V4.5a2.5 2.5 0 0 1 5 0V6" stroke="currentColor" stroke-width="1.3"/></svg>
+              We only read the address you connect
+            </span>
+            <span>
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.3"/><path d="M7 4.2V7l1.9 1.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+              Takes about 2 minutes
+            </span>
+            <span>
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7a4.5 4.5 0 1 1 1.3 3.2M2.5 11V8h3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Disconnect any time
+            </span>
+          </div>
+        </div>
+
+        <div class="card preview">
+          <div class="pv-head">
+            <b>Inbox</b>
+            <span class="muted">No conversations yet</span>
+            <div class="tabs"><span class="on">Open</span><span>Snoozed</span><span>Done</span></div>
+          </div>
+          <div class="pv-body">
+            <div class="rows" aria-hidden="true">
+              <div class="row"><i></i><div class="l"><b style="width:55%"></b><s style="width:85%"></s></div></div>
+              <div class="row"><i></i><div class="l"><b style="width:40%"></b><s style="width:70%"></s></div></div>
+              <div class="row" style="opacity:.55"><i></i><div class="l"><b style="width:48%"></b><s style="width:78%"></s></div></div>
+            </div>
+            <div class="pv-text">
+              <h3>Your inbox is ready and waiting</h3>
+              <p>Want to try it before you connect? Send a test email to your Harbor address and watch it arrive here.</p>
+              <span class="addr">fernway@in.harbor.app <em>Copy</em></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right column -->
+      <aside>
+        <div class="card check">
+          <div class="check-head">
+            <b>Setup checklist</b>
+            <span>1 of 5 done</span>
+          </div>
+          <div class="bar"><i></i></div>
+
+          <div class="item done">
+            <div class="tick done"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="m2.2 5.2 1.8 1.8 3.8-3.9" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><div class="item-t">Create your workspace</div></div>
+          </div>
+          <div class="item">
+            <div class="tick cur"></div>
+            <div>
+              <div class="item-t">Connect your support email</div>
+              <div class="item-d">Bring customer emails into Harbor</div>
+            </div>
+            <span class="time">2 min</span>
+          </div>
+          <div class="item locked">
+            <div class="tick"></div>
+            <div>
+              <div class="item-t">Invite your team</div>
+              <div class="item-d">Share the inbox and assign work</div>
+            </div>
+            <span class="time">1 min</span>
+          </div>
+          <div class="item locked">
+            <div class="tick"></div>
+            <div>
+              <div class="item-t">Set your business hours</div>
+              <div class="item-d">Customers see when to expect a reply</div>
+            </div>
+            <span class="time">1 min</span>
+          </div>
+          <div class="item locked">
+            <div class="tick"></div>
+            <div>
+              <div class="item-t">Write your first saved reply</div>
+              <div class="item-d">Answer common questions in one click</div>
+            </div>
+            <span class="time">3 min</span>
+          </div>
+        </div>
+
+        <div class="card help">
+          <div class="help-ic">DL</div>
+          <div>
+            <b>Need a hand with setup?</b>
+            <p>Dana on our team can connect your email with you on a short call. No charge on any plan.</p>
+            <a href="#" class="link">Book 15 minutes
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 6h6M6.5 3.5 9 6 6.5 8.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+</div>
+</body>
+</html>

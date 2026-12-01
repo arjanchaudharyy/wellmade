@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1200">
+<title>Coupon Redeem Route</title>
+<style>
+  body {
+    margin: 0;
+    background: #f6f5f1;
+    color: #1b1b18;
+    font-family: 'Inter', sans-serif;
+  }
+  main {
+    width: 1080px;
+    margin: 0 auto;
+    padding: 48px 0 64px;
+  }
+  .path {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: #5c5b55;
+    margin: 0 0 12px;
+    letter-spacing: 0.01em;
+  }
+  pre {
+    margin: 0;
+    padding: 28px 32px;
+    background: #ffffff;
+    border: 1px solid #e2e0d8;
+    border-radius: 10px;
+    overflow-x: auto;
+  }
+  code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #1b1b18;
+    white-space: pre;
+  }
+</style>
+</head>
+<body>
+<main>
+<p class="path">app/api/coupons/redeem/route.ts</p>
+<pre><code>import { NextResponse } from "next/server";
+import { db } from "@/lib/db";
+import { getUser } from "@/lib/auth";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
+/*
+ * POST /api/coupons/redeem
+ * Body: { "code": "SPRING-2027" }
+ *
+ * Expected schema:
+ *
+ *   CREATE TABLE coupons (
+ *     id            bigserial PRIMARY KEY,
+ *     code          text        NOT NULL UNIQUE,      -- stored upper-case
+ *     amount_cents  integer     NOT NULL CHECK (amount_cents &gt; 0),
+ *     expires_at    timestamptz NOT NULL,
+ *     redeemed_by   bigint      REFERENCES users(id),
+ *     redeemed_at   timestamptz,
+ *     CHECK ((redeemed_by IS NULL) = (redeemed_at IS NULL))
+ *   );
+ *
+ *   CREATE TABLE credit_transactions (
+ *     id            bigserial PRIMARY KEY,
+ *     user_id       bigint      NOT NULL REFERENCES users(id),
+ *     amount_cents  integer     NOT NULL,
+ *     source        text        NOT NULL,
+ *     coupon_id     bigint      UNIQUE REFERENCES coupons(id),  -- one credit per coupon, ever
+ *     created_at    timestamptz NOT NULL DEFAULT now()
+ *   );
+ *
+ *   users.credit_balance_cents integer NOT NULL DEFAULT 0
+ *
+ * Abuse note: codes can be guessed. Put a per-user and per-IP rate limit
+ * on this path (middleware or edge). This handler does not do it.
+ */
+
+const CODE_PATTERN = /^[A-Z0-9-]{4,64}$/;
+
+type RedeemRow = {
+  coupon_id: string;
+  amount_cents: number;
+  balance_cents: number;
+};
+
+function json(body: unknown, status: number) {
+  return NextResponse.json(body, {
+    status,
+    headers: { "Cache-Control": "no-store" },
+  });
+}
+
+function normalizeCode(input: unknown): string | null {
+  if (typeof input !== "string") return null;
+  const code = input.trim().toUpperCase();
+  return CODE_PATTERN.test(code) ? code : null;
+}
+
+export async function POST(request: Request) {
+  const user = await getUser(request);
+  if (!user) {
+    return json({ error: "Sign in to redeem a coupon." }, 401);
+  }
+
+  let body: unknown;
+  try {
+    body = await request.json();
+  } catch {
+    return json({ error: "Request body must be JSON." }, 400);
+  }
+
+  const code = normalizeCode((body as { code?: unknown } | null)?.code);
+  if (!code) {
+    return json({ error: "Enter a valid coupon code." }, 400);
+  }
+
+  try {
+    await db.query("BEGIN", []);
+
+    // Claim the coupon. The row lock plus the "redeemed_by IS NULL" check
+    // makes this the single point of truth: if two requests race, the
+    // second one waits for the first, re-checks the WHERE clause, and
+    // matches zero rows. Expiry is checked against the database clock.
+    const claimed = await db.query(
+      `UPDATE coupons
+          SET redeemed_by = $2,
+              redeemed_at = now()
+        WHERE code = $1
+          AND redeemed_by IS NULL
+          AND expires_at &gt; now()
+        RETURNING id, amount_cents`,
+      [code, user.id]
+    );
+
+    if (claimed.rows.length === 0) {
+      await db.query("ROLLBACK", []);
+      return await explainFailure(code, user.id);
+    }
+
+    const { id: couponId, amount_cents: amountCents } = claimed.rows[0] as {
+      id: string;
+      amount_cents: number;
+    };
+
+    await db.query(
+      `INSERT INTO credit_transactions (user_id, amount_cents, source, coupon_id)
+       VALUES ($1, $2, 'coupon', $3)`,
+      [user.id, amountCents, couponId]
+    );
+
+    const credited = await db.query(
+      `UPDATE users
+          SET credit_balance_cents = credit_balance_cents + $2
+        WHERE id = $1
+        RETURNING credit_balance_cents`,
+      [user.id, amountCents]
+    );
+
+    if (credited.rows.length !== 1) {
+      throw new Error(`User ${user.id} not found while crediting coupon ${couponId}`);
+    }
+
+    await db.query("COMMIT", []);
+
+    const row: RedeemRow = {
+      coupon_id: couponId,
+      amount_cents: Number(amountCents),
+      balance_cents: Number(credited.rows[0].credit_balance_cents),
+    };
+
+    return json(
+      {
+        redeemed: true,
+        amountCents: row.amount_cents,
+        balanceCents: row.balance_cents,
+      },
+      200
+    );
+  } catch (err) {
+    try {
+      await db.query("ROLLBACK", []);
+    } catch {
+      // The connection may already be gone. The original error matters more.
+    }
+    console.error("coupon redeem failed", { userId: user.id, err });
+    return json({ error: "Could not redeem the coupon. Try again." }, 500);
+  }
+}
+
+/*
+ * Runs only after the claim failed, outside the transaction. It never
+ * changes data, so a stale read here can only affect the error message.
+ */
+async function explainFailure(code: string, userId: string | number) {
+  const { rows } = await db.query(
+    `SELECT redeemed_by, expires_at &lt;= now() AS expired
+       FROM coupons
+      WHERE code = $1`,
+    [code]
+  );
+
+  const coupon = rows[0] as
+    | { redeemed_by: string | number | null; expired: boolean }
+    | undefined;
+
+  if (coupon &amp;&amp; coupon.redeemed_by !== null &amp;&amp; String(coupon.redeemed_by) === String(userId)) {
+    return json({ error: "You already redeemed this coupon." }, 409);
+  }
+
+  if (coupon &amp;&amp; coupon.redeemed_by === null &amp;&amp; coupon.expired) {
+    return json({ error: "This coupon has expired." }, 410);
+  }
+
+  // Unknown code and "used by someone else" get the same answer, so the
+  // endpoint does not confirm which codes exist.
+  return json({ error: "This coupon code is not valid." }, 400);
+}
+</code></pre>
+</main>
+</body>
+</html>

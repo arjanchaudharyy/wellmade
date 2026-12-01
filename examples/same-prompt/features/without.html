@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Features</title>
+<style>
+  :root {
+    --bg: #F7F7F5;
+    --surface: #FFFFFF;
+    --ink: #0E1116;
+    --ink-2: #3D434D;
+    --ink-3: #6B7280;
+    --line: #E6E6E1;
+    --line-2: #EFEFEA;
+    --accent: #E5483A;
+    --accent-soft: #FDECEA;
+    --ok: #16865A;
+    --ok-soft: #E6F4EC;
+    --warn: #B7791F;
+    --code-bg: #0F1217;
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .features {
+    padding: 128px 0 136px;
+  }
+  .wrap {
+    width: 1200px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  .head {
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 64px;
+    align-items: end;
+    margin-bottom: 56px;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 20px;
+  }
+  .eyebrow .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+  }
+  h2 {
+    margin: 0;
+    font-size: 56px;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    font-weight: 600;
+    max-width: 660px;
+  }
+  h2 span { color: var(--ink-3); }
+  .lede {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--ink-2);
+  }
+
+  /* Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 20px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .span-7 { grid-column: span 7; }
+  .span-5 { grid-column: span 5; }
+
+  .copy {
+    padding: 32px 36px 28px;
+  }
+  .label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-3);
+    margin-bottom: 14px;
+  }
+  .label svg { flex: none; }
+  .card h3 {
+    margin: 0 0 10px;
+    font-size: 24px;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+  }
+  .card p {
+    margin: 0;
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: var(--ink-2);
+    max-width: 520px;
+  }
+  .stage {
+    margin-top: auto;
+    padding: 0 36px 36px;
+  }
+  .panel {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #FBFBFA;
+  }
+
+  /* 1. Alerts */
+  .alerts { padding: 8px; display: grid; gap: 8px; }
+  .alert {
+    display: grid;
+    grid-template-columns: 36px 1fr auto;
+    gap: 14px;
+    align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .alert.hot {
+    border-color: #F3C3BE;
+    box-shadow: 0 1px 0 rgba(229,72,58,0.06), 0 8px 24px -12px rgba(229,72,58,0.35);
+  }
+  .alert .ic {
+    width: 36px; height: 36px; border-radius: 9px;
+    display: grid; place-items: center;
+    background: var(--line-2);
+  }
+  .alert.hot .ic { background: var(--accent-soft); }
+  .alert .t {
+    font-size: 14px; font-weight: 600; color: var(--ink);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .alert .m {
+    font-family: var(--mono); font-size: 12px; color: var(--ink-3); margin-top: 3px;
+  }
+  .alert .when {
+    font-family: var(--mono); font-size: 12px; color: var(--ink-3); text-align: right;
+  }
+  .pill {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .pill.ok { background: var(--ok-soft); color: var(--ok); }
+  .pill.mute { background: var(--line-2); color: var(--ink-3); }
+  .routes {
+    display: flex; gap: 8px; padding: 12px 16px 14px; border-top: 1px solid var(--line);
+    font-size: 12.5px; color: var(--ink-3); align-items: center;
+  }
+  .route {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 10px; border-radius: 7px; background: var(--surface);
+    border: 1px solid var(--line); color: var(--ink-2); font-weight: 500;
+  }
+
+  /* 2. Stack trace */
+  .code {
+    background: var(--code-bg);
+    border-radius: 14px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    line-height: 1.75;
+    color: #A9B1BD;
+    overflow: hidden;
+  }
+  .code .bar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px 16px;
+    border-bottom: 1px solid #1F242C;
+    color: #7C8594;
+    font-size: 12px;
+  }
+  .code .err { color: #FF8A7E; }
+  .code .frames { padding: 10px 0 14px; }
+  .code .row { display: grid; grid-template-columns: 44px 1fr; padding: 0 16px 0 0; }
+  .code .ln { text-align: right; padding-right: 14px; color: #4B5361; }
+  .code .row.hl { background: rgba(229,72,58,0.14); box-shadow: inset 2px 0 0 var(--accent); }
+  .code .row.hl .ln { color: #FF8A7E; }
+  .k { color: #C9A2FF; }
+  .s { color: #9BD8A4; }
+  .f { color: #7EC4FF; }
+  .c { color: #5C6573; }
+  .code .meta {
+    display: flex; gap: 16px; padding: 10px 16px; border-top: 1px solid #1F242C;
+    font-size: 11.5px; color: #7C8594;
+  }
+  .code .meta b { color: #D5DAE1; font-weight: 500; }
+
+  /* 3. Session replay */
+  .replay { padding: 14px; }
+  .browser {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .chrome {
+    display: flex; align-items: center; gap: 6px; padding: 9px 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .chrome i { width: 8px; height: 8px; border-radius: 50%; background: #DADAD4; display: block; }
+  .chrome .url {
+    margin-left: 10px; flex: 1; height: 20px; border-radius: 5px; background: var(--line-2);
+    font-family: var(--mono); font-size: 11px; color: var(--ink-3); display: flex; align-items: center; padding: 0 8px;
+  }
+  .screen { position: relative; height: 156px; padding: 16px; }
+  .sk { background: var(--line-2); border-radius: 5px; height: 10px; }
+  .btn-mock {
+    position: absolute; left: 16px; bottom: 18px;
+    width: 128px; height: 32px; border-radius: 8px; background: var(--ink);
+    color: #fff; font-size: 12px; font-weight: 500; display: grid; place-items: center;
+  }
+  .click-ring {
+    position: absolute; left: 112px; bottom: 22px; width: 26px; height: 26px; border-radius: 50%;
+    border: 2px solid var(--accent); background: rgba(229,72,58,0.12);
+  }
+  .cursor { position: absolute; left: 124px; bottom: 6px; }
+  .toast {
+    position: absolute; right: 14px; top: 14px;
+    background: var(--surface); border: 1px solid #F3C3BE; border-radius: 8px;
+    padding: 8px 10px; font-size: 11.5px; color: var(--accent); font-family: var(--mono);
+    box-shadow: 0 6px 18px -10px rgba(0,0,0,0.25);
+  }
+  .scrub { margin-top: 14px; }
+  .track {
+    position: relative; height: 6px; border-radius: 3px; background: var(--line);
+  }
+  .track .done { position: absolute; left: 0; top: 0; bottom: 0; width: 71%; background: var(--ink); border-radius: 3px; }
+  .track .mark { position: absolute; top: -4px; width: 2px; height: 14px; border-radius: 1px; background: var(--ink-3); }
+  .track .mark.e { background: var(--accent); width: 3px; }
+  .track .knob {
+    position: absolute; left: 71%; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px;
+    border-radius: 50%; background: var(--surface); border: 2px solid var(--ink);
+  }
+  .times { display: flex; justify-content: space-between; margin-top: 10px; font-family: var(--mono); font-size: 11.5px; color: var(--ink-3); }
+  .times .e { color: var(--accent); }
+
+  /* 4. Releases */
+  .rel { padding: 20px 22px 18px; }
+  .rel-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 18px; }
+  .rel-head .t { font-size: 13px; font-weight: 600; }
+  .rel-head .legend { display: flex; gap: 16px; font-size: 12px; color: var(--ink-3); }
+  .rel-head .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .sw { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+  .chart { position: relative; }
+  .rel-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
+  .rel-item {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px;
+  }
+  .rel-item .v { font-family: var(--mono); font-size: 13px; font-weight: 500; display: flex; justify-content: space-between; align-items: center; }
+  .rel-item .d { font-size: 12px; color: var(--ink-3); margin-top: 6px; }
+  .rel-item.bad { border-color: #F3C3BE; }
+  .rel-item .n { font-family: var(--mono); font-size: 18px; font-weight: 500; margin-top: 8px; letter-spacing: -0.01em; }
+  .rel-item.bad .n { color: var(--accent); }
+  .rel-item.good .n { color: var(--ok); }
+
+  /* Footer row */
+  .foot {
+    margin-top: 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 32px;
+    border-top: 1px solid var(--line);
+  }
+  .stats { display: flex; gap: 56px; }
+  .stat .n { font-size: 28px; font-weight: 600; letter-spacing: -0.03em; }
+  .stat .l { font-size: 14px; color: var(--ink-3); margin-top: 4px; }
+  .ctas { display: flex; gap: 12px; }
+  .cta {
+    display: inline-flex; align-items: center; gap: 8px;
+    height: 46px; padding: 0 20px; border-radius: 10px;
+    font-size: 15px; font-weight: 500; text-decoration: none;
+  }
+  .cta.primary { background: var(--ink); color: #fff; }
+  .cta.primary:hover { background: #262B33; }
+  .cta.ghost { color: var(--ink); border: 1px solid var(--line); background: var(--surface); }
+  .cta.ghost:hover { border-color: #CFCFC8; }
+  .cta:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<section class="features" id="features" aria-labelledby="features-title">
+  <div class="wrap">
+
+    <header class="head">
+      <div>
+        <div class="eyebrow"><span class="dot"></span>Features</div>
+        <h2 id="features-title">Find the bug before your users report it. <span>Then fix it in one pass.</span></h2>
+      </div>
+      <p class="lede">One SDK gives your team the alert, the exact line of code, what the user did, and the deploy that caused it. Setup takes five minutes.</p>
+    </header>
+
+    <div class="grid">
+
+      <!-- 1. Real-time alerts -->
+      <article class="card span-7">
+        <div class="copy">
+          <div class="label">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E5483A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+            Real-time alerts
+          </div>
+          <h3>Know within seconds, not after the support ticket.</h3>
+          <p>New issues, regressions and error spikes reach the right channel in under 10 seconds. Smart grouping and rate thresholds mean your on-call engineer gets one alert, not 4,000.</p>
+        </div>
+        <div class="stage">
+          <div class="panel">
+            <div class="alerts">
+              <div class="alert hot">
+                <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E5483A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div>
+                <div>
+                  <div class="t">TypeError: Cannot read properties of undefined (reading 'id')</div>
+                  <div class="m">checkout/PaymentForm.tsx &middot; 1,284 events &middot; 312 users</div>
+                </div>
+                <div class="when"><span class="pill">Spike +840%</span><br>8s ago</div>
+              </div>
+              <div class="alert">
+                <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></div>
+                <div>
+                  <div class="t">ChunkLoadError: Loading chunk 412 failed</div>
+                  <div class="m">app/routes/dashboard &middot; regressed in v2.14.0</div>
+                </div>
+                <div class="when"><span class="pill mute">Regression</span><br>4m ago</div>
+              </div>
+            </div>
+            <div class="routes">
+              Routed to
+              <span class="route"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#3D434D" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></svg>payments-oncall</span>
+              <span class="route"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#3D434D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>PagerDuty</span>
+              <span class="route"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#3D434D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>Linear issue</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. Stack traces with source maps -->
+      <article class="card span-5">
+        <div class="copy">
+          <div class="label">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E5483A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg>
+            Stack traces with source maps
+          </div>
+          <h3>Your code, not minified noise.</h3>
+          <p>Upload source maps from CI and every frame resolves to the original file, line and function, with the surrounding code and the commit author.</p>
+        </div>
+        <div class="stage">
+          <div class="code" role="img" aria-label="A stack trace resolved to line 42 of PaymentForm.tsx">
+            <div class="bar"><span class="err">TypeError</span><span>PaymentForm.tsx:42</span></div>
+            <div class="frames">
+              <div class="row"><span class="ln">40</span><span><span class="k">const</span> <span class="f">submit</span> = <span class="k">async</span> () =&gt; {</span></div>
+              <div class="row"><span class="ln">41</span><span>&nbsp;&nbsp;<span class="k">const</span> cart = <span class="f">useCart</span>()</span></div>
+              <div class="row hl"><span class="ln">42</span><span>&nbsp;&nbsp;<span class="k">await</span> <span class="f">charge</span>(cart.customer.id)</span></div>
+              <div class="row"><span class="ln">43</span><span>&nbsp;&nbsp;<span class="f">track</span>(<span class="s">'checkout_done'</span>)</span></div>
+              <div class="row"><span class="ln">44</span><span>}</span></div>
+            </div>
+            <div class="meta"><span>Commit <b>a3f9e12</b></span><span>Author <b>maya</b></span><span>2 days ago</span></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. Session replay -->
+      <article class="card span-5">
+        <div class="copy">
+          <div class="label">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E5483A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m10 9 5 3-5 3z"/></svg>
+            Session replay
+          </div>
+          <h3>See exactly what the user did.</h3>
+          <p>Watch the clicks, network calls and console output that led to the crash. Inputs and text are masked by default, so no personal data leaves the browser.</p>
+        </div>
+        <div class="stage">
+          <div class="panel replay" role="img" aria-label="A replay of a user session paused at the moment of an error">
+            <div class="browser">
+              <div class="chrome"><i></i><i></i><i></i><span class="url">app.acme.io/checkout</span></div>
+              <div class="screen">
+                <div class="sk" style="width:46%;height:12px;background:#E3E3DE"></div>
+                <div class="sk" style="width:72%;margin-top:14px"></div>
+                <div class="sk" style="width:60%;margin-top:8px"></div>
+                <div class="sk" style="width:38%;margin-top:8px"></div>
+                <div class="btn-mock">Pay $249.00</div>
+                <div class="click-ring"></div>
+                <svg class="cursor" width="18" height="22" viewBox="0 0 18 22" aria-hidden="true"><path d="M2 2v15l4-3.6 2.7 6 2.8-1.2-2.7-6H14z" fill="#0E1116" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+                <div class="toast">Uncaught TypeError</div>
+              </div>
+            </div>
+            <div class="scrub">
+              <div class="track">
+                <div class="done"></div>
+                <span class="mark" style="left:14%"></span>
+                <span class="mark" style="left:33%"></span>
+                <span class="mark" style="left:52%"></span>
+                <span class="mark e" style="left:71%"></span>
+                <span class="knob"></span>
+              </div>
+              <div class="times"><span>00:00</span><span class="e">Error at 01:42</span><span>02:24</span></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. Release tracking -->
+      <article class="card span-7">
+        <div class="copy">
+          <div class="label">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E5483A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="12" r="3"/><path d="M6 9v6"/><path d="M9 6h3a3 3 0 0 1 3 3v0"/></svg>
+            Release tracking
+          </div>
+          <h3>Tie every error to the deploy that shipped it.</h3>
+          <p>Compare error rates release by release. Spot the bad deploy in the first minutes, see the suspect commits, and decide to roll back with data, not guesses.</p>
+        </div>
+        <div class="stage">
+          <div class="panel rel">
+            <div class="rel-head">
+              <span class="t">Errors per 1,000 sessions</span>
+              <span class="legend">
+                <span><i class="sw" style="background:#0E1116"></i>Error rate</span>
+                <span><i class="sw" style="background:#E5483A"></i>Deploy</span>
+              </span>
+            </div>
+            <div class="chart">
+              <svg width="100%" height="120" viewBox="0 0 640 120" preserveAspectRatio="none" role="img" aria-label="Error rate rises sharply after release 2.14.0 and falls after 2.14.1">
+                <line x1="0" y1="30" x2="640" y2="30" stroke="#EFEFEA"/>
+                <line x1="0" y1="70" x2="640" y2="70" stroke="#EFEFEA"/>
+                <line x1="0" y1="110" x2="640" y2="110" stroke="#E6E6E1"/>
+                <path d="M0 96 L40 94 L80 97 L120 95 L160 96 L200 93 L240 95 L280 92 L300 60 L330 34 L360 28 L390 31 L420 30 L440 62 L470 90 L510 93 L550 92 L590 94 L640 93 L640 110 L0 110 Z" fill="#E5483A" fill-opacity="0.07"/>
+                <path d="M0 96 L40 94 L80 97 L120 95 L160 96 L200 93 L240 95 L280 92 L300 60 L330 34 L360 28 L390 31 L420 30 L440 62 L470 90 L510 93 L550 92 L590 94 L640 93" fill="none" stroke="#0E1116" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>
+                <line x1="120" y1="6" x2="120" y2="110" stroke="#C9C9C2" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"/>
+                <line x1="282" y1="6" x2="282" y2="110" stroke="#E5483A" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"/>
+                <line x1="432" y1="6" x2="432" y2="110" stroke="#16865A" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"/>
+              </svg>
+            </div>
+            <div class="rel-list">
+              <div class="rel-item">
+                <div class="v">v2.13.4 <span class="pill mute">Stable</span></div>
+                <div class="n">0.8</div>
+                <div class="d">errors / 1k sessions</div>
+              </div>
+              <div class="rel-item bad">
+                <div class="v">v2.14.0 <span class="pill">Rolled back</span></div>
+                <div class="n">6.1</div>
+                <div class="d">3 suspect commits</div>
+              </div>
+              <div class="rel-item good">
+                <div class="v">v2.14.1 <span class="pill ok">Healthy</span></div>
+                <div class="n">0.7</div>
+                <div class="d">99.93% crash-free</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="foot">
+      <div class="stats">
+        <div class="stat"><div class="n">&lt;10s</div><div class="l">From exception to alert</div></div>
+        <div class="stat"><div class="n">5 min</div><div class="l">To install the SDK</div></div>
+        <div class="stat"><div class="n">30+</div><div class="l">Frameworks supported</div></div>
+      </div>
+      <div class="ctas">
+        <a class="cta ghost" href="#docs">Read the docs</a>
+        <a class="cta primary" href="#signup">Start free
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+</body>
+</html>

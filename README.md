@@ -16,11 +16,17 @@ None of that is a missing feature. It is missing craft. `wellmade` is that craft
 
 ## Same prompt, with and without wellmade
 
-Seven briefs. Each one went to the same model (Opus) twice, word for word the same. The only difference was one line telling one agent to read the skills first. Neither output was edited.
+Twelve briefs: eleven pages and pieces of copy, plus one backend API route. Each one went to the same model (Opus) twice, word for word the same. The only difference was one line telling one agent to read the skills first. Neither output was edited.
 
-**What we saw.** The default is often polished. Sometimes it is richer. What changes reliably is honesty: in 5 of 7 runs the default invented something the brief never gave it (a user count and star rating, a free trial, a named testimonial, a system status, a case study with fake results). The wellmade runs did not, and they were quieter: fewer fonts, one accent, plainer copy.
+**What we saw.**
+- The default is often polished. Sometimes it is richer. Two pairs (the launch post, the delete dialog) are near ties.
+- What changes reliably is honesty. In 8 of the 11 page and copy briefs, the default invented something the brief never gave it: a user count and star rating, a free trial, a refund policy, a named testimonial, a named support rep, a system status, product stats, a case study with fake results. The wellmade runs did this once (a "14 days left in your trial" banner).
+- The wellmade runs were quieter: fewer fonts, one accent, buttons that name their outcome, plainer copy.
+- The backend route was a split decision. Wellmade made the redeem atomic in one statement and idempotent on retry, but its 404 for unknown codes lets an attacker enumerate valid codes; the default got that right.
 
-Every prompt, the generated source, the raw renders, and the render scripts are in [`examples/same-prompt/`](examples/same-prompt/). Seven samples are not a benchmark; run your own.
+Every miss above became a rule. After these runs we added "do not invent product facts" to `writing-that-ships` and "do not reveal whether an identifier exists" to `backend-correctness`. The comparisons show the skills as they were before those fixes.
+
+Every prompt, the generated source, the raw renders, and the render scripts are in [`examples/same-prompt/`](examples/same-prompt/). Twelve samples are not a benchmark; run your own.
 
 <details open>
 <summary><b>Cold email</b></summary>
@@ -62,6 +68,36 @@ Every prompt, the generated source, the raw renders, and the render scripts are 
 <summary><b>Mobile app screen</b></summary>
 <br>
 <img src="assets/comparisons/mobile.png" alt="Habit tracker screen. Without wellmade: rich, with a fake status bar and a gradient card. With wellmade: one font, one accent, a plain next step." width="600">
+</details>
+
+<details>
+<summary><b>Features section</b></summary>
+<br>
+<img src="assets/comparisons/features.png" alt="Features section. Without wellmade: invents product stats in a footer. With wellmade: same four features, no invented numbers." width="900">
+</details>
+
+<details>
+<summary><b>Destructive action dialog</b></summary>
+<br>
+<img src="assets/comparisons/danger.png" alt="Delete workspace dialog. Near tie. Without wellmade invents a refund policy. With wellmade the buttons name the outcome." width="900">
+</details>
+
+<details>
+<summary><b>First-run empty screen</b></summary>
+<br>
+<img src="assets/comparisons/onboarding.png" alt="Support inbox onboarding. Both strong. Without wellmade invents a named support person; with wellmade invents a trial banner." width="900">
+</details>
+
+<details>
+<summary><b>Launch post for X</b></summary>
+<br>
+<img src="assets/comparisons/post.png" alt="Launch post for a design tool feature. A near tie." width="900">
+</details>
+
+<details>
+<summary><b>Backend API route (coupon redemption)</b></summary>
+<br>
+<img src="assets/comparisons/coupon.png" alt="Coupon redemption route. Split decision: wellmade is atomic and idempotent; the default resists code enumeration." width="900">
 </details>
 
 ## The system behind it

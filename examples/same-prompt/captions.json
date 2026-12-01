@@ -1,17 +1,53 @@
 {
- "gpu": {"without": "<i>Invented social proof</i>: \"Trusted by 12,000+ developers at 900+ AI startups\", five stars, avatar initials. Glow button.",
-         "with": "<u>Honest trust signal</u>: \"No card on file, so no surprise bill.\" The card shows the real promise: $100.00 credit, card on file: none."},
- "pricing": {"without": "Polished, but <i>adds facts that are not in the brief</i>: a \"14-day free trial\" on paid plans and a \"Most popular\" badge. Two font families.",
-             "with": "<u>Uses only the facts it was given</u>. One font. The headline says how pricing works: \"Start free. Pay when your team outgrows it.\""},
- "signup": {"without": "Strong error state, but <i>an invented testimonial</i> from a named person (\"Priya Raman, PhD candidate\"), and a serif plus sans pairing.",
-            "with": "<u>Clear error with two ways out</u> (\"Sign in instead, or use a different email\"). One font. No invented quote."},
- "dashboard": {"without": "Close. This one adds a useful status strip, but <i>the chart tooltip is clipped</i> (\"lack Friday · $7,24\").",
-               "with": "<u>A one-line summary in plain words</u> of what changed and why (\"Conversion slipped to 2.84%, so more visitors left without buying\")."},
- "notfound": {"without": "Genuinely good: it shows the broken path and a \"Did you mean\" link. But <i>it claims \"All systems operational\"</i> and shows a made-up request ID.",
-              "with": "<u>Calm, one font</u>, a search with a hint, and \"Report this broken link\". No status claims it cannot know."},
- "mobile": {"without": "Rich and app-like, but <i>draws a fake status bar</i>, uses two fonts, a gradient card, and a different color for every icon.",
-            "with": "<u>One font, one accent</u>, and a plain next step: \"Finish today's habits to make it 13.\" Simpler; less decorated."},
- "email": {"skills": "writing skill and copy bank",
-           "without": "Eight paragraphs. <i>Invents a case study with fake results</i> (\"4% of their free users held 40 or more accounts... 31% of the GPU bill\"), puts a made-up stat in the subject, and asks a stranger for a CSV of user emails and IPs.",
-           "with": "<u>Four short lines, one ask, one link</u>. Specific about the prospect's offer. Claims nothing it cannot back up."}
+ "gpu": {
+  "without": "<i>Invented social proof</i>: \"Trusted by 12,000+ developers at 900+ AI startups\", five stars, avatar initials. Glow button.",
+  "with": "<u>Honest trust signal</u>: \"No card on file, so no surprise bill.\" The card shows the real promise: $100.00 credit, card on file: none."
+ },
+ "pricing": {
+  "without": "Polished, but <i>adds facts that are not in the brief</i>: a \"14-day free trial\" on paid plans and a \"Most popular\" badge. Two font families.",
+  "with": "<u>Uses only the facts it was given</u>. One font. The headline says how pricing works: \"Start free. Pay when your team outgrows it.\""
+ },
+ "signup": {
+  "without": "Strong error state, but <i>an invented testimonial</i> from a named person (\"Priya Raman, PhD candidate\"), and a serif plus sans pairing.",
+  "with": "<u>Clear error with two ways out</u> (\"Sign in instead, or use a different email\"). One font. No invented quote."
+ },
+ "dashboard": {
+  "without": "Close. This one adds a useful status strip, but <i>the chart tooltip is clipped</i> (\"lack Friday · $7,24\").",
+  "with": "<u>A one-line summary in plain words</u> of what changed and why (\"Conversion slipped to 2.84%, so more visitors left without buying\")."
+ },
+ "notfound": {
+  "without": "Genuinely good: it shows the broken path and a \"Did you mean\" link. But <i>it claims \"All systems operational\"</i> and shows a made-up request ID.",
+  "with": "<u>Calm, one font</u>, a search with a hint, and \"Report this broken link\". No status claims it cannot know."
+ },
+ "mobile": {
+  "without": "Rich and app-like, but <i>draws a fake status bar</i>, uses two fonts, a gradient card, and a different color for every icon.",
+  "with": "<u>One font, one accent</u>, and a plain next step: \"Finish today's habits to make it 13.\" Simpler; less decorated."
+ },
+ "email": {
+  "skills": "writing skill and copy bank",
+  "without": "Eight paragraphs. <i>Invents a case study with fake results</i> (\"4% of their free users held 40 or more accounts... 31% of the GPU bill\"), puts a made-up stat in the subject, and asks a stranger for a CSV of user emails and IPs.",
+  "with": "<u>Four short lines, one ask, one link</u>. Specific about the prospect's offer. Claims nothing it cannot back up."
+ },
+ "features": {
+  "without": "Strong layout, but <i>invents product stats</i> in a footer (\"&lt;10s from exception to alert\", \"5 min to install\", \"30+ frameworks\") that the brief never gave.",
+  "with": "<u>Same four features, no invented numbers</u>. Each leads with the outcome: \"Read the line you wrote, not the minified one.\""
+ },
+ "danger": {
+  "without": "Very good: clear consequences and type-to-confirm. But <i>it invents billing policy</i> (\"No refund for the current period\", a renewal date) and uses a generic \"Cancel\".",
+  "with": "<u>Buttons name the outcome</u> (\"Keep workspace\", \"Delete Northwind\") and it says when the button turns on. A near tie."
+ },
+ "onboarding": {
+  "without": "Excellent setup flow, but <i>invents a named support person</i> offering free setup calls (\"Dana on our team... No charge on any plan\").",
+  "with": "Clear three-step setup with a labeled example email. <i>It also invents</i> \"14 days left in your trial\". Not a clean win."
+ },
+ "post": {
+  "skills": "writing skill and copy bank",
+  "without": "Tight and specific, with a bullet list and a verified badge. A near tie.",
+  "with": "Plainer, one idea per line: \"Code a developer will keep, not rewrite.\" A near tie."
+ },
+ "coupon": {
+  "skills": "backend-correctness skill",
+  "without": "Race-safe conditional claim, but <i>relies on BEGIN and COMMIT through a helper that may use a different pooled connection per call</i>. Better against guessing: unknown and used codes get the same error, and it asks for a rate limit.",
+  "with": "<u>Claim, credit, and audit in one atomic statement</u>, idempotent retries, documented lock order. But <i>a 404 for unknown codes lets an attacker enumerate valid codes</i>."
+ }
 }

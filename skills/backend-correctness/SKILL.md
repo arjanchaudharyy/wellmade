@@ -42,6 +42,9 @@ Time bugs are silent and data-destroying.
 - Re-check authorization at the layer that does the write, not only at the UI or the route. The store is the last line.
 - Make "missing" fail closed for anything that protects a resource. A missing token, a missing check, a null role should deny, not allow.
 - Record who did what: an audit row for every privileged or destructive action, with actor, time, and scope.
+- Do not reveal whether a secret identifier exists. For guessable values (coupon codes, invite tokens, reset links, account emails at login), return the same response for "does not exist" and "not yours or already used". A distinct 404 turns the endpoint into an oracle for enumerating valid values.
+- Rate-limit every endpoint that accepts a guessable value, per user and per IP, and say in the code where the limit lives if it is not in the handler.
+- Do not depend on `BEGIN` and `COMMIT` sent as separate calls through a pooled helper; each call can land on a different connection. Use one statement, or a transaction object bound to a single connection.
 
 ## Errors and signals
 

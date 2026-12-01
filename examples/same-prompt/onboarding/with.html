@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inbox setup</title>
+<style>
+/* System: Inter only, 12/14/16/20/26/34 scale, weights 400/500/600.
+   Neutral warm-gray base, one ink-blue accent, 4px spacing grid, 8px radius, 1px borders. */
+:root {
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --bg: #f7f7f5;
+  --surface: #ffffff;
+  --sidebar: #f1f1ee;
+  --line: #e4e4df;
+  --line-strong: #d4d4ce;
+  --text: #1b1b19;
+  --text-2: #55554f;
+  --text-3: #6f6f68;
+  --hover: #e8e8e4;
+
+  --accent: #2f4fd1;
+  --accent-hover: #2742b4;
+  --accent-soft: #eef1fc;
+  --accent-text: #2a46ba;
+  --success: #2f7a4f;
+  --success-soft: #eaf4ee;
+  --warn: #8a5a12;
+  --warn-soft: #faf1e2;
+
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px;
+  --r: 8px; --r-sm: 6px;
+
+  --t12: 12px; --t14: 14px; --t16: 16px; --t20: 20px; --t26: 26px; --t34: 34px;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: var(--t14);
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+button { font: inherit; color: inherit; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--r-sm); }
+
+.app { display: grid; grid-template-columns: 248px 1fr; min-height: 100vh; }
+
+/* Sidebar */
+.sidebar {
+  background: var(--sidebar);
+  border-right: 1px solid var(--line);
+  display: flex; flex-direction: column;
+  padding: var(--s4) var(--s3);
+}
+.workspace {
+  display: flex; align-items: center; gap: var(--s2);
+  padding: var(--s2); border-radius: var(--r);
+  background: none; border: 0; width: 100%; text-align: left; cursor: pointer;
+}
+.workspace:hover { background: var(--hover); }
+.mark {
+  width: 28px; height: 28px; border-radius: var(--r-sm);
+  background: var(--text); display: grid; place-items: center; flex: none;
+}
+.ws-name { font-weight: 600; font-size: var(--t14); line-height: 1.2; }
+.ws-plan { font-size: var(--t12); color: var(--text-3); line-height: 1.3; }
+.ws-chev { margin-left: auto; color: var(--text-3); }
+
+.nav { margin-top: var(--s5); display: flex; flex-direction: column; gap: 2px; }
+.nav-label {
+  font-size: var(--t12); font-weight: 500; color: var(--text-3);
+  padding: 0 var(--s2); margin: var(--s5) 0 var(--s1);
+}
+.nav a {
+  display: flex; align-items: center; gap: var(--s3);
+  padding: 6px var(--s2); border-radius: var(--r-sm);
+  text-decoration: none; color: var(--text-2); font-weight: 500;
+}
+.nav a:hover { background: var(--hover); color: var(--text); }
+.nav a[aria-current="page"] { background: var(--surface); color: var(--text); box-shadow: 0 0 0 1px var(--line); }
+.nav svg { flex: none; color: var(--text-3); }
+.nav a[aria-current="page"] svg { color: var(--text); }
+.count { margin-left: auto; font-size: var(--t12); color: var(--text-3); font-variant-numeric: tabular-nums; }
+
+.sidebar-foot { margin-top: auto; display: flex; flex-direction: column; gap: var(--s3); }
+.trial {
+  border: 1px solid var(--line); background: var(--surface);
+  border-radius: var(--r); padding: var(--s3);
+  font-size: var(--t12); color: var(--text-2);
+}
+.trial strong { display: block; color: var(--text); font-weight: 600; font-size: var(--t14); margin-bottom: 2px; }
+.me { display: flex; align-items: center; gap: var(--s2); padding: var(--s2); }
+.avatar {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: #dcdcd6; color: var(--text); font-size: var(--t12); font-weight: 600;
+  display: grid; place-items: center; flex: none;
+}
+.me-name { font-weight: 500; line-height: 1.2; }
+.me-mail { font-size: var(--t12); color: var(--text-3); line-height: 1.3; }
+
+/* Main */
+.main { display: flex; flex-direction: column; min-width: 0; }
+.topbar {
+  height: 56px; flex: none;
+  display: flex; align-items: center; gap: var(--s4);
+  padding: 0 var(--s6);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+.topbar h2 { margin: 0; font-size: var(--t16); font-weight: 600; }
+.tabs { display: flex; gap: var(--s1); margin-left: var(--s4); }
+.tab {
+  font-size: var(--t14); font-weight: 500; color: var(--text-3);
+  padding: 6px var(--s3); border-radius: var(--r-sm); border: 0; background: none; cursor: pointer;
+}
+.tab[aria-selected="true"] { color: var(--text); background: var(--bg); }
+.tab .n { color: var(--text-3); margin-left: 6px; font-variant-numeric: tabular-nums; }
+.search {
+  margin-left: auto; width: 280px; height: 34px;
+  display: flex; align-items: center; gap: var(--s2);
+  border: 1px solid var(--line); border-radius: var(--r-sm);
+  padding: 0 var(--s3); color: var(--text-3); background: var(--surface);
+}
+.search input { border: 0; outline: 0; font: inherit; color: var(--text); background: none; width: 100%; }
+.search input::placeholder { color: var(--text-3); }
+.kbd {
+  font-size: var(--t12); color: var(--text-3);
+  border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; line-height: 18px;
+}
+
+.content {
+  flex: 1;
+  display: grid; grid-template-columns: minmax(0, 640px) 380px;
+  gap: var(--s7);
+  padding: var(--s7) var(--s6) var(--s6) var(--s8);
+  align-content: start;
+}
+
+.eyebrow {
+  display: inline-flex; align-items: center; gap: var(--s2);
+  font-size: var(--t12); font-weight: 500; color: var(--text-2);
+}
+.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--warn); }
+h1 {
+  margin: var(--s3) 0 var(--s3);
+  font-size: var(--t34); line-height: 1.1; letter-spacing: -0.02em; font-weight: 600;
+}
+.lede { margin: 0; font-size: var(--t16); color: var(--text-2); max-width: 54ch; }
+
+.progress {
+  margin: var(--s6) 0 var(--s4);
+  display: flex; align-items: center; gap: var(--s3);
+  font-size: var(--t12); color: var(--text-3); font-weight: 500;
+}
+.bar { flex: 1; height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.bar span { display: block; width: 0%; height: 100%; background: var(--accent); }
+
+.steps { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); }
+.step { display: grid; grid-template-columns: 28px 1fr; gap: var(--s4); padding: var(--s5); }
+.step + .step { border-top: 1px solid var(--line); }
+.num {
+  width: 28px; height: 28px; border-radius: 50%;
+  display: grid; place-items: center;
+  font-size: var(--t12); font-weight: 600;
+  border: 1px solid var(--line-strong); color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+.step.is-current .num { background: var(--accent); border-color: var(--accent); color: #fff; }
+.step h3 { margin: 2px 0 var(--s1); font-size: var(--t16); font-weight: 600; line-height: 1.4; }
+.step p { margin: 0; color: var(--text-2); }
+.step.is-locked h3 { color: var(--text-2); }
+.step.is-locked p { color: var(--text-3); }
+.meta { font-size: var(--t12); color: var(--text-3); margin-top: var(--s1); }
+
+.providers { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s4); }
+.btn {
+  display: inline-flex; align-items: center; gap: var(--s2);
+  height: 40px; padding: 0 var(--s4);
+  border-radius: var(--r-sm); border: 1px solid var(--line-strong);
+  background: var(--surface); font-weight: 500; font-size: var(--t14);
+  cursor: pointer; text-decoration: none; white-space: nowrap;
+}
+.btn:hover { background: var(--bg); }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn[disabled] { cursor: not-allowed; color: var(--text-3); background: var(--bg); border-color: var(--line); }
+.link {
+  display: inline-block; margin-top: var(--s3);
+  font-size: var(--t14); font-weight: 500; color: var(--accent-text); text-decoration: none;
+}
+.link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.step-actions { margin-top: var(--s3); display: flex; align-items: center; gap: var(--s3); }
+
+/* Preview */
+.aside-label { font-size: var(--t12); font-weight: 500; color: var(--text-3); margin: 0 0 var(--s3); }
+.preview {
+  border: 1px solid var(--line); border-radius: var(--r); background: var(--surface);
+  overflow: hidden;
+}
+.pv-head {
+  display: flex; align-items: center; gap: var(--s2);
+  padding: var(--s3) var(--s4); border-bottom: 1px solid var(--line);
+  font-size: var(--t12); color: var(--text-3);
+}
+.tag {
+  display: inline-flex; align-items: center; height: 22px; padding: 0 var(--s2);
+  border-radius: 4px; font-size: var(--t12); font-weight: 500;
+}
+.tag-open { background: var(--accent-soft); color: var(--accent-text); }
+.tag-ex { background: var(--bg); color: var(--text-3); border: 1px solid var(--line); margin-left: auto; }
+.pv-body { padding: var(--s4); }
+.from { display: flex; align-items: center; gap: var(--s3); }
+.from .avatar { background: #e6e1d6; }
+.from-name { font-weight: 600; line-height: 1.3; }
+.from-mail { font-size: var(--t12); color: var(--text-3); line-height: 1.3; }
+.time { margin-left: auto; font-size: var(--t12); color: var(--text-3); align-self: flex-start; }
+.subject { margin: var(--s4) 0 var(--s1); font-weight: 600; }
+.msg { margin: 0; color: var(--text-2); }
+.reply {
+  margin: var(--s4); margin-top: 0;
+  border: 1px solid var(--line); border-radius: var(--r-sm);
+  padding: var(--s3); background: var(--bg);
+}
+.reply-top { display: flex; align-items: center; justify-content: space-between; font-size: var(--t12); color: var(--text-3); margin-bottom: var(--s2); }
+.reply-text { color: var(--text); }
+.pv-foot {
+  display: flex; align-items: center; gap: var(--s2);
+  padding: var(--s3) var(--s4); border-top: 1px solid var(--line);
+  font-size: var(--t12); color: var(--text-2);
+}
+.pv-foot .avatar { width: 20px; height: 20px; font-size: 10px; }
+
+.notes { list-style: none; margin: var(--s5) 0 0; padding: 0; display: flex; flex-direction: column; gap: var(--s3); }
+.notes li { display: grid; grid-template-columns: 16px 1fr; gap: var(--s3); color: var(--text-2); }
+.notes svg { margin-top: 3px; color: var(--success); }
+
+.help {
+  margin-top: var(--s5); padding-top: var(--s4); border-top: 1px solid var(--line);
+  font-size: var(--t14); color: var(--text-2);
+}
+.help a { color: var(--accent-text); font-weight: 500; text-decoration: none; }
+.help a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+@media (max-width: 1100px) {
+  .content { grid-template-columns: 1fr; padding: var(--s6); }
+}
+@media (max-width: 760px) {
+  .app { grid-template-columns: 1fr; }
+  .sidebar { display: none; }
+  .topbar { padding: 0 var(--s4); }
+  .tabs, .search { display: none; }
+  .content { padding: var(--s5) var(--s4); gap: var(--s6); }
+  h1 { font-size: var(--t26); }
+  .step { padding: var(--s4); gap: var(--s3); }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <aside class="sidebar" aria-label="Main navigation">
+    <button class="workspace" type="button" aria-label="Switch workspace, current: Fernway">
+      <span class="mark" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M2.5 4.5 8 8.5l5.5-4" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M2.5 4.5v7h11v-7" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" opacity=".55"/>
+        </svg>
+      </span>
+      <span>
+        <span class="ws-name" style="display:block">Fernway</span>
+        <span class="ws-plan" style="display:block">Free trial</span>
+      </span>
+      <svg class="ws-chev" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m5 6 3-3 3 3M5 10l3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+
+    <nav class="nav">
+      <a href="#" aria-current="page">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 9h3.2l1 2h3.6l1-2H14M2 9l1.7-5.2A1 1 0 0 1 4.6 3h6.8a1 1 0 0 1 .9.8L14 9v3a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V9Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        Inbox <span class="count">0</span>
+      </a>
+      <a href="#">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="5.5" r="2.5" stroke="currentColor" stroke-width="1.4"/><path d="M3 13.5c.6-2.3 2.6-3.5 5-3.5s4.4 1.2 5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        Assigned to me <span class="count">0</span>
+      </a>
+      <a href="#">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2.4 2"/></svg>
+        Unassigned <span class="count">0</span>
+      </a>
+      <a href="#">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Closed
+      </a>
+
+      <div class="nav-label">Workspace</div>
+      <a href="#">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="2.2" stroke="currentColor" stroke-width="1.4"/><path d="M2 13c.4-1.9 2-3 4-3s3.6 1.1 4 3M10.5 3.8a2.2 2.2 0 0 1 0 4.4M12 10.2c1 .4 1.7 1.5 2 2.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        Customers
+      </a>
+      <a href="#">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 2.5h8a.5.5 0 0 1 .5.5v10.6l-4.5-3-4.5 3V3a.5.5 0 0 1 .5-.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        Saved replies
+      </a>
+      <a href="#">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 13V8M8 13V3M13 13v-7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        Reports
+      </a>
+      <a href="#">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="2" stroke="currentColor" stroke-width="1.4"/><path d="M8 1.8v1.6M8 12.6v1.6M14.2 8h-1.6M3.4 8H1.8M12.4 3.6l-1.1 1.1M4.7 11.3l-1.1 1.1M12.4 12.4l-1.1-1.1M4.7 4.7 3.6 3.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        Settings
+      </a>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="trial">
+        <strong>14 days left in your trial</strong>
+        No card on file. Your inbox keeps working while you decide.
+      </div>
+      <div class="me">
+        <span class="avatar" aria-hidden="true">JR</span>
+        <span>
+          <span class="me-name" style="display:block">Jordan Reyes</span>
+          <span class="me-mail" style="display:block">jordan@fernway.co</span>
+        </span>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <h2>Inbox</h2>
+      <div class="tabs" role="tablist" aria-label="Conversation status">
+        <button class="tab" role="tab" aria-selected="true" type="button">Open<span class="n">0</span></button>
+        <button class="tab" role="tab" aria-selected="false" type="button">Snoozed<span class="n">0</span></button>
+        <button class="tab" role="tab" aria-selected="false" type="button">Closed<span class="n">0</span></button>
+      </div>
+      <label class="search">
+        <span class="sr-only">Search conversations</span>
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <input type="search" placeholder="Search conversations">
+        <span class="kbd" aria-hidden="true">/</span>
+      </label>
+    </header>
+
+    <main class="content">
+      <section aria-labelledby="setup-title">
+        <span class="eyebrow"><span class="dot" aria-hidden="true"></span>No email address connected</span>
+        <h1 id="setup-title">Point your support email here.</h1>
+        <p class="lede">Connect the address customers already write to, like support@fernway.co. Their emails arrive in this inbox, and your replies go out from that same address.</p>
+
+        <div class="progress" aria-label="Setup progress: 0 of 3 steps done">
+          <span>0 of 3 done</span>
+          <span class="bar" aria-hidden="true"><span></span></span>
+        </div>
+
+        <ol class="steps">
+          <li class="step is-current">
+            <span class="num" aria-hidden="true">1</span>
+            <div>
+              <h3>Connect your support address</h3>
+              <p>Sign in with the account that owns it. We only read mail sent to that one address.</p>
+              <div class="providers">
+                <button class="btn btn-primary" type="button">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="1.75" y="3.25" width="12.5" height="9.5" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="m2.5 4.5 5.5 4 5.5-4" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+                  Connect Google Workspace
+                </button>
+                <button class="btn" type="button">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="1.75" y="3.25" width="12.5" height="9.5" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="m2.5 4.5 5.5 4 5.5-4" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+                  Connect Microsoft 365
+                </button>
+              </div>
+              <a class="link" href="#">Use another provider? Set up forwarding instead</a>
+            </div>
+          </li>
+
+          <li class="step is-locked">
+            <span class="num" aria-hidden="true">2</span>
+            <div>
+              <h3>Send yourself a test email</h3>
+              <p>Write to your support address from a personal account. It shows up here in a few seconds.</p>
+              <p class="meta">Opens after you connect an address.</p>
+            </div>
+          </li>
+
+          <li class="step">
+            <span class="num" aria-hidden="true">3</span>
+            <div>
+              <h3>Invite whoever else answers customers</h3>
+              <p>Teammates see the same inbox and never send two replies to one customer. Just you? Skip this.</p>
+              <div class="step-actions">
+                <button class="btn" type="button">Invite a teammate</button>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <aside aria-labelledby="preview-title">
+        <p class="aside-label" id="preview-title">What a customer email looks like here</p>
+        <div class="preview">
+          <div class="pv-head">
+            <span class="tag tag-open">Open</span>
+            <span>via support@fernway.co</span>
+            <span class="tag tag-ex">Example</span>
+          </div>
+          <div class="pv-body">
+            <div class="from">
+              <span class="avatar" aria-hidden="true">PN</span>
+              <div>
+                <div class="from-name">Priya Nair</div>
+                <div class="from-mail">priya@harborgoods.com</div>
+              </div>
+              <span class="time">9:42 AM</span>
+            </div>
+            <p class="subject">Charged twice for March</p>
+            <p class="msg">Hi, my card shows two charges of $49 this month. Can you refund one of them?</p>
+          </div>
+          <div class="reply">
+            <div class="reply-top"><span>Your draft</span><span>Only your team sees drafts</span></div>
+            <div class="reply-text">Hi Priya, you're right. I refunded the second charge. It takes 3 to 5 days to show on your card.</div>
+          </div>
+          <div class="pv-foot">
+            <span class="avatar" aria-hidden="true">JR</span>
+            Assigned to you
+          </div>
+        </div>
+
+        <ul class="notes">
+          <li>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Customers see a normal email from your address. Nothing tells them you use a help desk.</span>
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Every conversation has one owner, so none get lost between two people.</span>
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Disconnect anytime. Your mailbox stays exactly as it was.</span>
+          </li>
+        </ul>
+
+        <p class="help">Stuck on DNS or forwarding? <a href="#">Email us</a> and a person replies.</p>
+      </aside>
+    </main>
+  </div>
+</div>
+</body>
+</html>

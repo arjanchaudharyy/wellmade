@@ -66,6 +66,7 @@ Taste is the part past the rules. It is what makes copy feel like it came from o
 - Draft, then cut 30 percent. The cut draft is almost always better.
 - Editing someone's words: keep their voice, tighten, do not rewrite into your own tone. If they write lowercase and terse, stay lowercase and terse.
 - Never invent proof. No fake stats, no logos you do not have, no testimonials you did not get. It is a trust and legal risk, and it is obvious.
+- Never invent product facts the brief did not give you: a free trial, a trial length, a refund policy, a price, a limit, an uptime figure, a setup time, a named person on the team. Each one is a promise someone has to keep. If the page needs one and you do not have it, leave a clearly marked placeholder or leave it out.
 
 ## Before you hand copy back
 
