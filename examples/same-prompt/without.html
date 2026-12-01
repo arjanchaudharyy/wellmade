@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voltgrid GPU Cloud</title>
+<style>
+  :root {
+    --bg: #07090d;
+    --panel: #0e121a;
+    --line: rgba(255,255,255,0.08);
+    --text: #eef1f6;
+    --muted: #8b93a3;
+    --accent: #7cf29c;
+    --accent-ink: #04140a;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .hero {
+    position: relative;
+    width: 100%;
+    height: 680px;
+    overflow: hidden;
+    background:
+      radial-gradient(900px 500px at 78% 40%, rgba(124,242,156,0.10), transparent 60%),
+      radial-gradient(700px 400px at 10% 110%, rgba(90,140,255,0.08), transparent 60%),
+      var(--bg);
+  }
+  .grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 70% 80% at 70% 45%, #000 20%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 70% 80% at 70% 45%, #000 20%, transparent 75%);
+    opacity: 0.5;
+  }
+  .inner {
+    position: relative;
+    max-width: 1240px;
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: center;
+    gap: 64px;
+  }
+  .brand {
+    position: absolute;
+    top: 32px; left: 40px;
+    display: flex; align-items: center; gap: 10px;
+    font-weight: 600; font-size: 17px; letter-spacing: -0.01em;
+  }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 6px 14px 6px 6px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: rgba(255,255,255,0.03);
+    font-size: 13.5px; color: var(--muted);
+    margin-bottom: 28px;
+  }
+  .eyebrow b {
+    background: rgba(124,242,156,0.14);
+    color: var(--accent);
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 12px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 64px;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    font-weight: 700;
+  }
+  h1 .hl { color: var(--accent); }
+  .sub {
+    margin: 24px 0 0;
+    max-width: 520px;
+    font-size: 19px;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .cta-row {
+    margin-top: 36px;
+    display: flex; align-items: center; gap: 18px;
+  }
+  .cta {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 16px;
+    padding: 16px 26px;
+    border-radius: 10px;
+    box-shadow: 0 0 0 1px rgba(124,242,156,0.5), 0 10px 30px -8px rgba(124,242,156,0.45);
+  }
+  .cta:hover { filter: brightness(1.06); }
+  .cta-note { font-size: 14px; color: var(--muted); }
+  .trust {
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    display: flex; align-items: center; gap: 16px;
+    max-width: 520px;
+  }
+  .avatars { display: flex; }
+  .avatars span {
+    width: 34px; height: 34px; border-radius: 50%;
+    border: 2px solid var(--bg);
+    margin-left: -10px;
+    display: grid; place-items: center;
+    font-size: 12px; font-weight: 600; color: #0b0e14;
+  }
+  .avatars span:first-child { margin-left: 0; }
+  .trust p { margin: 0; font-size: 14px; line-height: 1.45; color: var(--muted); }
+  .trust p strong { color: var(--text); font-weight: 600; }
+  .stars { color: #f5c451; letter-spacing: 2px; font-size: 13px; }
+
+  /* Console card */
+  .card {
+    background: linear-gradient(180deg, rgba(20,26,36,0.92), rgba(12,16,23,0.96));
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: 0 40px 80px -30px rgba(0,0,0,0.8), 0 0 0 1px rgba(255,255,255,0.02) inset;
+    overflow: hidden;
+  }
+  .card-top {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--line);
+    font-size: 13px; color: var(--muted);
+  }
+  .dots { display: flex; gap: 7px; }
+  .dots i { width: 11px; height: 11px; border-radius: 50%; background: #2a303b; display: block; }
+  .credit {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 12px;
+    color: var(--accent);
+    background: rgba(124,242,156,0.10);
+    padding: 4px 10px; border-radius: 6px;
+  }
+  .term {
+    padding: 22px 22px 8px;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 13.5px;
+    line-height: 1.8;
+    color: #c9d1dd;
+  }
+  .term .p { color: var(--accent); }
+  .term .d { color: #5d6676; }
+  .term .ok { color: var(--accent); }
+  .gpus {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    padding: 14px 22px 22px;
+  }
+  .gpu {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px;
+    background: rgba(255,255,255,0.02);
+  }
+  .gpu-head { display: flex; justify-content: space-between; align-items: baseline; }
+  .gpu-name { font-weight: 600; font-size: 14px; }
+  .gpu-price { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--muted); }
+  .bar { margin-top: 12px; height: 6px; border-radius: 4px; background: #1b212c; overflow: hidden; }
+  .bar span { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, #4fd27a, var(--accent)); }
+  .gpu-meta { margin-top: 8px; display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); font-family: "JetBrains Mono", monospace; }
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="grid"></div>
+
+  <div class="brand">
+    <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+      <rect x="1" y="1" width="24" height="24" rx="7" fill="#7cf29c"/>
+      <path d="M14.5 5 8 14.5h5l-1.5 6.5L18 11.5h-5L14.5 5Z" fill="#04140a"/>
+    </svg>
+    Voltgrid
+  </div>
+
+  <div class="inner">
+    <div>
+      <div class="eyebrow"><b>$100 free</b> Credits for every new account</div>
+      <h1>Train and serve models on <span class="hl">GPUs in seconds.</span></h1>
+      <p class="sub">On-demand H100 and A100 instances with per-second billing. Start training with $100 in free compute. No credit card required.</p>
+
+      <div class="cta-row">
+        <a class="cta" href="#signup">
+          Claim $100 in credits
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <span class="cta-note">Free signup. Takes 30 seconds.</span>
+      </div>
+
+      <div class="trust">
+        <div class="avatars">
+          <span style="background:#a5b4fc">MK</span>
+          <span style="background:#fda4af">JS</span>
+          <span style="background:#fcd34d">AL</span>
+          <span style="background:#7cf29c">RT</span>
+          <span style="background:#93c5fd">DP</span>
+        </div>
+        <p><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><br><strong>Trusted by 12,000+ developers</strong> and 400 AI startups</p>
+      </div>
+    </div>
+
+    <div class="card" aria-hidden="true">
+      <div class="card-top">
+        <div class="dots"><i></i><i></i><i></i></div>
+        <span>voltgrid console</span>
+        <span class="credit">$100.00 credit</span>
+      </div>
+      <div class="term">
+        <div><span class="p">$</span> voltgrid launch --gpu h100 --count 8</div>
+        <div class="d">Provisioning 8x H100 80GB in us-east-2...</div>
+        <div><span class="ok">&#10003;</span> Cluster ready in 11.4s</div>
+        <div><span class="p">$</span> python train.py --model llama-8b</div>
+        <div class="d">epoch 3/10  loss 1.284  1,920 tok/s/gpu</div>
+      </div>
+      <div class="gpus">
+        <div class="gpu">
+          <div class="gpu-head"><span class="gpu-name">H100 SXM</span><span class="gpu-price">$2.49/hr</span></div>
+          <div class="bar"><span style="width:92%"></span></div>
+          <div class="gpu-meta"><span>util</span><span>92%</span></div>
+        </div>
+        <div class="gpu">
+          <div class="gpu-head"><span class="gpu-name">A100 80GB</span><span class="gpu-price">$1.29/hr</span></div>
+          <div class="bar"><span style="width:78%"></span></div>
+          <div class="gpu-meta"><span>util</span><span>78%</span></div>
+        </div>
+        <div class="gpu">
+          <div class="gpu-head"><span class="gpu-name">L40S</span><span class="gpu-price">$0.89/hr</span></div>
+          <div class="bar"><span style="width:64%"></span></div>
+          <div class="gpu-meta"><span>util</span><span>64%</span></div>
+        </div>
+        <div class="gpu">
+          <div class="gpu-head"><span class="gpu-name">RTX 4090</span><span class="gpu-price">$0.39/hr</span></div>
+          <div class="bar"><span style="width:41%"></span></div>
+          <div class="gpu-meta"><span>util</span><span>41%</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</body>
+</html>

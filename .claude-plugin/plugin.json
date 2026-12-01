@@ -1,7 +1,7 @@
 {
   "name": "wellmade",
   "version": "0.1.0",
-  "description": "Skills that make coding agents build software that looks made, not generated. Covers design, UI engineering, writing, testing, backend correctness, shipping, and how to drive an agent.",
+  "description": "Skills that make coding agents build software that looks made, not generated. Covers design, UI engineering, writing, testing, backend correctness, shipping, launch videos, and how to drive an agent.",
   "author": "arjanchaudharyy",
   "homepage": "https://github.com/arjanchaudharyy/wellmade",
   "license": "MIT",

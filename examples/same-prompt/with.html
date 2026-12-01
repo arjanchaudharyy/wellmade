@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiln GPU Cloud</title>
+<style>
+  /* System: Geist (sans) + Geist Mono in the console card only.
+     Near-black neutral base, one lime accent, 4px spacing scale, 8px radius. */
+  :root {
+    --bg: #0a0a0b;
+    --surface: #111113;
+    --surface-2: #17171a;
+    --border: #232327;
+    --border-strong: #2e2e33;
+    --text: #ededef;
+    --text-muted: #a1a1a9;
+    --text-faint: #8a8a93;
+    --accent: #c6f432;
+    --accent-press: #b4e01f;
+    --on-accent: #0a0a0b;
+    --ok: #7cc49a;
+
+    --font-sans: "Geist", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "Geist Mono", "JetBrains Mono", ui-monospace, Menlo, monospace;
+
+    --fs-12: 12px; --fs-14: 14px; --fs-16: 16px; --fs-20: 20px;
+    --fs-26: 26px; --fs-34: 34px; --fs-48: 48px; --fs-64: 64px;
+
+    --s-4: 4px; --s-8: 8px; --s-12: 12px; --s-16: 16px; --s-24: 24px;
+    --s-32: 32px; --s-48: 48px; --s-64: 64px; --s-96: 96px;
+
+    --radius: 8px;
+  }
+
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .hero {
+    width: 100%;
+    min-height: 680px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 1232px;
+    margin: 0 auto;
+    padding: 0 var(--s-32);
+  }
+
+  /* Brand row */
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: var(--s-12);
+    padding-top: var(--s-32);
+    color: var(--text);
+    text-decoration: none;
+    font-size: var(--fs-20);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    width: max-content;
+  }
+  .brand svg { display: block; }
+
+  /* Main grid */
+  .grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: var(--s-64);
+    align-items: center;
+    padding-top: var(--s-32);
+    padding-bottom: var(--s-96);
+  }
+
+  h1 {
+    margin: 0;
+    font-size: var(--fs-64);
+    line-height: 1.04;
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    max-width: 12ch;
+  }
+  h1 .hl { color: var(--accent); }
+
+  .sub {
+    margin: var(--s-24) 0 0;
+    max-width: 34rem;
+    font-size: var(--fs-20);
+    line-height: 1.5;
+    color: var(--text-muted);
+  }
+
+  .actions {
+    margin-top: var(--s-32);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-24);
+  }
+
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-8);
+    min-height: 48px;
+    padding: 0 var(--s-24);
+    border-radius: var(--radius);
+    background: var(--accent);
+    color: var(--on-accent);
+    font-size: var(--fs-16);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 150ms ease-out;
+  }
+  .cta:hover { background: var(--accent-press); }
+  .cta:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .cta svg { transition: transform 150ms ease-out; }
+  .cta:hover svg { transform: translateX(2px); }
+
+  /* Trust signal */
+  .trust {
+    display: flex;
+    align-items: center;
+    gap: var(--s-8);
+    font-size: var(--fs-14);
+    line-height: 1.4;
+    color: var(--text-muted);
+  }
+  .trust svg { flex: none; color: var(--ok); }
+  .trust strong { color: var(--text); font-weight: 500; }
+
+  /* Console illustration */
+  .console {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .console-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--s-12) var(--s-16);
+    border-bottom: 1px solid var(--border);
+    font-size: var(--fs-14);
+    color: var(--text-faint);
+  }
+  .console-bar .dots { display: flex; gap: var(--s-8); }
+  .console-bar .dots span {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--border-strong);
+  }
+
+  .balance {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--s-16);
+    padding: var(--s-24);
+    border-bottom: 1px solid var(--border);
+  }
+  .balance-label {
+    font-size: var(--fs-14);
+    color: var(--text-muted);
+  }
+  .balance-value {
+    margin-top: var(--s-4);
+    font-size: var(--fs-48);
+    line-height: 1;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-8);
+    padding: var(--s-4) var(--s-12);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    font-size: var(--fs-12);
+    font-weight: 500;
+    color: var(--text);
+    white-space: nowrap;
+  }
+  .badge i {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .term {
+    margin: 0;
+    padding: var(--s-24);
+    font-family: var(--font-mono);
+    font-size: var(--fs-14);
+    line-height: 1.7;
+    color: var(--text-muted);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    background: var(--bg);
+  }
+  .term .p { color: var(--text-faint); }
+  .term .c { color: var(--text); }
+  .term .a { color: var(--accent); }
+
+  .console-foot {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--s-12) var(--s-16);
+    border-top: 1px solid var(--border);
+    font-size: var(--fs-12);
+    color: var(--text-faint);
+  }
+
+  /* Smaller screens: stack, shrink type a step */
+  @media (max-width: 960px) {
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s-48);
+      padding-top: var(--s-32);
+      padding-bottom: var(--s-64);
+    }
+    h1 { font-size: var(--fs-48); }
+  }
+  @media (max-width: 480px) {
+    .container { padding: 0 var(--s-16); }
+    h1 { font-size: var(--fs-34); }
+    .sub { font-size: var(--fs-16); }
+    .actions { flex-direction: column; align-items: stretch; }
+    .cta { justify-content: center; }
+    .balance-value { font-size: var(--fs-34); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+  <header class="hero" aria-labelledby="hero-title">
+    <div class="container">
+      <a class="brand" href="/" aria-label="Kiln home">
+        <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+          <rect x="1" y="1" width="26" height="26" rx="7" fill="none" stroke="#c6f432" stroke-width="2"/>
+          <rect x="7" y="7" width="5" height="5" rx="1" fill="#c6f432"/>
+          <rect x="16" y="7" width="5" height="5" rx="1" fill="#c6f432" opacity="0.45"/>
+          <rect x="7" y="16" width="5" height="5" rx="1" fill="#c6f432" opacity="0.45"/>
+          <rect x="16" y="16" width="5" height="5" rx="1" fill="#c6f432"/>
+        </svg>
+        Kiln
+      </a>
+    </div>
+
+    <div class="container grid">
+      <div>
+        <h1 id="hero-title">Your first <span class="hl">$100</span> of GPU time is on us.</h1>
+        <p class="sub">On-demand GPUs to train and serve your models. Sign up with an email, get $100 in credits, and start your first job today.</p>
+
+        <div class="actions">
+          <a class="cta" href="/signup">
+            Claim $100 in credits
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <p class="trust">
+            <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1.5 3 4v4.5c0 3.6 2.5 6.6 6 8 3.5-1.4 6-4.4 6-8V4L9 1.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m6.25 9 2 2 3.5-3.75" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span><strong>No credit card.</strong> We cannot charge you until you add one.</span>
+          </p>
+        </div>
+      </div>
+
+      <figure class="console" role="img" aria-label="Illustration of a new Kiln account with a $100.00 credit balance and a training job starting">
+        <div class="console-bar">
+          <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
+          <span>Your account, day one</span>
+          <span style="width:46px"></span>
+        </div>
+        <div class="balance">
+          <div>
+            <div class="balance-label">Credit balance</div>
+            <div class="balance-value">$100.00</div>
+          </div>
+          <span class="badge"><i></i>Card on file: none</span>
+        </div>
+<pre class="term"><span class="p">$</span> <span class="c">kiln run train.py --gpu h100</span>
+<span class="p">&#8594;</span> Provisioning 1x H100
+<span class="p">&#8594;</span> Pulling image pytorch:latest
+<span class="p">&#8594;</span> Mounting ./data
+<span class="a">&#10003;</span> <span class="c">Job started.</span> Billed from credits.</pre>
+        <div class="console-foot">
+          <span>Example session</span>
+          <span>Illustration only</span>
+        </div>
+      </figure>
+    </div>
+  </header>
+</body>
+</html>
