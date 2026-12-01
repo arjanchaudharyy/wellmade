@@ -24,7 +24,7 @@ The left is what an agent produces by default: a stock gradient, hype copy, emoj
 
 <div align="center">
 <img src="assets/design-tokens.png" alt="A design token sheet: Geist type scale, a neutral palette with one blue accent, a 4px spacing scale, and shape options" width="900">
-<br><em>Fix six tokens once (type, color, spacing, shape, texture, motion). Every screen reuses them. Consistency reads as quality.</em>
+<br><em>Fix the system once (type, color, spacing, shape). Every screen reuses it. A small thing stays this simple; a whole site can carry more.</em>
 <br><br>
 <img src="assets/component-states.png" alt="One component shown in four states: loading skeleton, empty state, error state, and a populated success list" width="900">
 <br><em>A component is not done until loading, empty, error, and success all exist. Happy-path-only is the most common AI-built defect.</em>
@@ -77,6 +77,8 @@ Runnable HTML for the images above lives in [`examples/`](examples/). Open any f
 
 Starter design tokens you can copy into a project: [`skills/design-systems/references/starter-tokens.css`](skills/design-systems/references/starter-tokens.css).
 
+A before/after copywriting swipe file, so copy stops sounding like AI: [`skills/writing-that-ships/references/copy-bank.md`](skills/writing-that-ships/references/copy-bank.md).
+
 ## Philosophy
 
 1. **A system beats taste on the fly.** Fix the decisions once, apply them everywhere.
@@ -84,6 +86,7 @@ Starter design tokens you can copy into a project: [`skills/design-systems/refer
 3. **The unglamorous cases are the product.** Empty states, errors, small screens, concurrency, migrations.
 4. **Say less, mean more.** Short copy, one accent, no hype, no fake proof.
 5. **Ship small and reversibly.** One PR, a real review gate, a one-step rollback.
+6. **Match the ambition to the scale.** A small thing stays simple: one font, one accent, no decoration. A whole site can carry more. Do not dress up a small page.
 
 ## Contributing
 
