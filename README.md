@@ -112,19 +112,24 @@ Every prompt, the generated source, the raw renders, and the render scripts are 
 
 ## Launch videos, two styles
 
-The `launch-videos` skill covers two styles, each built from a real launch film. Click a frame to watch.
+The `launch-videos` skill covers two styles, each built from real launch films. Click a frame to watch.
 
 <table>
 <tr>
-<td width="50%" valign="top">
+<td width="33%" valign="top">
 <a href="assets/launch-videos/archive-cinematic-example.mp4"><img src="assets/launch-videos/poster-archive-cinematic.png" alt="Archive cinematic example: dark frame with four risk-score cards"></a>
 <br><b>Archive cinematic</b> · 66 s
 <br>Public-domain archive footage, narration with word-timed captions, an original ticking score that drops on the product reveal.
 </td>
-<td width="50%" valign="top">
+<td width="33%" valign="top">
 <a href="assets/launch-videos/motion-graphics-example.mp4"><img src="assets/launch-videos/poster-motion-graphics.png" alt="Motion graphics example: white frame with logo and a one-line promise"></a>
 <br><b>Motion graphics</b> · 37 s
 <br>No footage. Kinetic type, a real number that counts up on the beat, the real product UI, flat brand-color slates.
+</td>
+<td width="33%" valign="top">
+<a href="assets/launch-videos/motion-graphics-short-example.mp4"><img src="assets/launch-videos/poster-motion-graphics-short.png" alt="Short motion graphics example: a score scale with Allow, Restrict, Challenge, Block"></a>
+<br><b>Motion graphics, short</b> · 23 s
+<br>Built with this skill end to end. One font, white and brand-blue scenes, UI sized for a phone, sound effects synced to an original track.
 </td>
 </tr>
 </table>

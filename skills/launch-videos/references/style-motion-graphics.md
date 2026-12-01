@@ -21,6 +21,25 @@ A feature, a tool, a free product, a demo, anything where showing the product cl
 | 22 to 30 s | The detail | The real list or dashboard, sensitive text blurred |
 | 30 to 36 s | End card | Logo, one-line promise, link bar, held still |
 
+## Short cut (23 s example)
+
+Reference: [`motion-graphics-short-example.mp4`](../../../assets/launch-videos/motion-graphics-short-example.mp4) (22.9 s). Built with this skill from brief to export, with no voice: one original music track and sparse effects.
+
+| Time | Beat | What is on screen |
+| --- | --- | --- |
+| 0.0 to 2.9 s | Hook | One line in two parts: "Your free tier / is getting abused." |
+| 2.9 to 6.0 s | Problem | Five account rows land on eighth notes; an outline draws around them: "All one person." |
+| 6.0 to 9.0 s | Drop | Brand slate: logo lands on the music drop, then the promise in four words |
+| 9.0 to 14.1 s | Proof | A marker moves across Allow, Restrict, Challenge, Block, one step every second beat |
+| 14.1 to 17.2 s | Proof 2 | Brand slate: a good agent allowed, a bad one blocked |
+| 17.2 to 19.2 s | Promise | "One free trial / per person." |
+| 19.2 to 22.9 s | End card | Logo, URL, one button, one reassurance line |
+
+Lessons from its review:
+- **Check text size, not box size.** The first cut had UI boxes at about 70 percent of the frame width, but the text inside was tiny on a phone. The fix was larger type inside the same boxes (the smallest label about 29 px tall on a 1080p frame).
+- **Shorten the hook hold.** A static first line for three seconds feels slow. Land the second half of the line by about one second.
+- **Watch true peak on clicks.** Sounds with an instant attack can make the AAC encoder overshoot. Give them a short attack (1 to 2 ms) and a soft peak limit on the effects bus.
+
 ## The look
 
 - **Pure white and flat brand color, alternating.** White scenes for product and detail, full-bleed brand-color slates for the big statements. No gray paper, no gradients.
