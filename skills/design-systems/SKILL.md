@@ -26,7 +26,9 @@ If it looks like the default of the framework you used, you have not designed an
 
 Type carries most of the perceived quality. Get it right first.
 
-- Choose one sans for the interface. Add one mono for labels, data, code, and eyebrows. That is two families, the maximum. A display serif is allowed only as a single accent for a hero, never for body text.
+- Use at most two font families, and often one is enough. A single strong sans used with a confident scale looks cleaner and more intentional than a sans paired with a decorative second face.
+- Be careful with monospace. Small uppercase letter-spaced mono eyebrows and labels have become a templated tell; used across a page they read as "vibe-coded". If you reach for mono at all, keep it to one tiny place (a code block, a data figure), not every label. When in doubt, set labels in your sans at a smaller size and a medium weight.
+- A display serif is a valid second family for a hero, but it is the second family, not a third. Never run three faces.
 - Build a scale, do not pick sizes ad hoc. A simple modular scale works: 12, 14, 16, 20, 26, 34, 48, 64. Use a named step, not a free number.
 - Set line height by role: tight for display (1.0 to 1.1), comfortable for body (1.5 to 1.6).
 - Control tracking: slightly negative on large display, slightly positive and uppercase on small mono labels.
@@ -59,9 +61,10 @@ Good default families that read as crafted and are free: Geist, Inter, and syste
 
 ## 5. Texture and marks
 
-- Flat is fine. If you add texture, make it quiet: fine grain, a subtle dither, a faint noise layer over a color block adds richness the way print does. Avoid loud dot grids and cursor-following particle fields; they are the tell of a template.
-- A soft radial glow behind a hero element or inside a dark card can add depth. Keep it faint and single-colored. This is not the rainbow gradient fill that marks slop; it is one quiet light source.
-- The one-accent rule has one exception: a semantic second color for outcomes (green for success or "paid", red for danger) is fine, because it carries meaning, not decoration. Use it only where it means something.
+- Flat and clean beats decorated. When in doubt, remove the effect. Neat reads as premium.
+- If you add texture, make it almost invisible: a fine grain you only notice up close. Avoid loud dot grids, cursor-following particle fields, and anything that draws the eye for no reason.
+- Avoid glows. A visible glow blob reads as slop and rarely matches the rest of the page. If you ever use one, it must be so faint it is barely there and a single color, or skip it.
+- The one-accent rule has one exception: a quiet semantic color for outcomes (green for success or "paid", red for danger) is fine, because it carries meaning, not decoration. Keep it muted, not neon, and use it only where it means something.
 - Icons should come from one coherent set, sized and weighted to match the type. Custom SVG marks beat a generic icon library dropped in unchanged.
 - Never use AI-generated photos of people. They read as fake and cheapen the page.
 

@@ -1,70 +1,59 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Design tokens</title>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0}
-body{font-family:"Geist",system-ui,sans-serif;background:#fff;color:#0b0b0a;padding:48px 52px}
-.head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid #e4e3dd;padding-bottom:18px;margin-bottom:34px}
-.head .t{font-size:30px;font-weight:600;letter-spacing:-.02em}
-.head .s{font-family:"Geist Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#5c5b56}
-.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:40px}
-.block{margin-bottom:30px}
-.lbl{font-family:"Geist Mono",monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#2a3fff;margin-bottom:14px}
-.scale > div{display:flex;align-items:baseline;gap:16px;padding:5px 0;border-top:1px solid #f0efe9}
-.scale .px{font-family:"Geist Mono",monospace;font-size:11px;color:#8a8a85;width:44px}
-.swatches{display:flex;flex-wrap:wrap;gap:0;border:1px solid #e4e3dd}
-.sw{width:25%;height:72px;display:flex;align-items:flex-end;padding:8px;font-family:"Geist Mono",monospace;font-size:10px}
+body{font-family:"Geist",system-ui,sans-serif;background:#fff;color:#0b0b0a;padding:40px 48px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid #e4e3dd;padding-bottom:16px;margin-bottom:28px}
+.head .t{font-size:28px;font-weight:600;letter-spacing:-.02em}
+.head .s{font-size:13px;font-weight:500;color:#8a8a85}
+.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:44px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.block{margin-bottom:26px}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#2a3fff;margin-bottom:12px}
+.scale>div{display:flex;align-items:baseline;gap:16px;padding:5px 0;border-top:1px solid #f0efe9}
+.scale .px{font-size:11px;font-weight:500;color:#a3a29c;width:40px}
+.swatches{display:flex;flex-wrap:wrap;border:1px solid #e4e3dd}
+.sw{width:25%;height:66px;display:flex;align-items:flex-end;padding:7px;font-size:11px;font-weight:500}
 .sw.dark{color:#fff}
-.space{display:flex;align-items:flex-end;gap:14px;height:100px}
-.space div{background:#2a3fff;width:26px}
-.space span{font-family:"Geist Mono",monospace;font-size:9px;color:#8a8a85;display:block;text-align:center;margin-top:5px}
+.space{display:flex;align-items:flex-end;gap:12px;height:86px}
+.space i{background:#2a3fff;width:24px;display:block}
+.space span{font-size:10px;font-weight:500;color:#a3a29c;display:block;text-align:center;margin-top:5px}
 .shapes{display:flex;gap:16px;align-items:center}
-.shapes div{width:70px;height:70px;background:#eef0ff;border:1px solid #2a3fff;display:flex;align-items:center;justify-content:center;font-family:"Geist Mono",monospace;font-size:10px;color:#2a3fff}
-.mono{font-family:"Geist Mono",monospace}
-.serif{font-family:"Instrument Serif",serif;font-weight:400}
+.shapes div{width:62px;height:62px;background:#eef0ff;border:1px solid #2a3fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:#2a3fff}
+.serif{font-family:"Instrument Serif",serif}
 </style></head>
 <body>
-<div class="head"><div class="t">Design tokens</div><div class="s">one system · every screen</div></div>
+<div class="head"><div class="t">Design tokens</div><div class="s">one system, every screen</div></div>
 <div class="grid">
-  <div>
-    <div class="block"><div class="lbl">Type scale — Geist</div>
-      <div class="scale">
-        <div><span class="px">64</span><span style="font-size:52px;font-weight:600;letter-spacing:-.02em">Display</span></div>
-        <div><span class="px">34</span><span style="font-size:30px;font-weight:600;letter-spacing:-.01em">Heading</span></div>
-        <div><span class="px">20</span><span style="font-size:19px;font-weight:500">Subhead</span></div>
-        <div><span class="px">16</span><span style="font-size:16px">Body text, set at a comfortable 1.55 line height.</span></div>
-        <div><span class="px">12</span><span class="mono" style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#5c5b56">Mono label</span></div>
-        <div><span class="px">48</span><span class="serif" style="font-size:40px;color:#2a3fff">Serif accent</span></div>
-      </div>
-    </div>
-    <div class="block"><div class="lbl">Spacing — 4px base</div>
-      <div class="space">
-        <div style="height:4px"><span>4</span></div><div style="height:8px"><span>8</span></div><div style="height:12px"><span>12</span></div><div style="height:16px"><span>16</span></div><div style="height:24px"><span>24</span></div><div style="height:32px"><span>32</span></div><div style="height:48px"><span>48</span></div><div style="height:64px"><span>64</span></div>
-      </div>
-    </div>
-  </div>
-  <div>
-    <div class="block"><div class="lbl">Color — neutral base, one accent</div>
-      <div class="swatches">
-        <div class="sw" style="background:#ffffff;border-right:1px solid #e4e3dd">#ffffff</div>
-        <div class="sw" style="background:#f7f7f5">#f7f7f5</div>
-        <div class="sw dark" style="background:#5c5b56">#5c5b56</div>
-        <div class="sw dark" style="background:#0b0b0a">#0b0b0a</div>
-        <div class="sw dark" style="background:#2a3fff">accent #2a3fff</div>
-        <div class="sw" style="background:#eef0ff;color:#2a3fff">soft</div>
-        <div class="sw dark" style="background:#176b40">success</div>
-        <div class="sw dark" style="background:#b0231a">danger</div>
-      </div>
-    </div>
-    <div class="block"><div class="lbl">Shape — sharp, thin borders</div>
-      <div class="shapes">
-        <div style="border-radius:0">0px</div>
-        <div style="border-radius:6px">6px</div>
-        <div style="border-radius:999px">pill</div>
-      </div>
-      <p class="mono" style="font-size:11px;color:#8a8a85;margin-top:12px">Pick one and hold it. Do not mix all three on one screen.</p>
-    </div>
-  </div>
+<div>
+<div class="block"><div class="lbl">Type scale — Geist</div><div class="scale">
+<div><span class="px">64</span><span style="font-size:48px;font-weight:600;letter-spacing:-.02em">Display</span></div>
+<div><span class="px">34</span><span style="font-size:28px;font-weight:600;letter-spacing:-.01em">Heading</span></div>
+<div><span class="px">20</span><span style="font-size:19px;font-weight:500">Subhead</span></div>
+<div><span class="px">16</span><span style="font-size:16px">Body text at a comfortable 1.55 line height.</span></div>
+<div><span class="px">12</span><span style="font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#6e6d68">Label, sans, uppercase</span></div>
+<div><span class="px">48</span><span class="serif" style="font-size:38px;color:#2a3fff">Serif accent</span></div>
+</div></div>
+<div class="block"><div class="lbl">Spacing — 4px base</div><div class="space">
+<div><i style="height:4px"></i><span>4</span></div><div><i style="height:8px"></i><span>8</span></div><div><i style="height:12px"></i><span>12</span></div><div><i style="height:16px"></i><span>16</span></div><div><i style="height:24px"></i><span>24</span></div><div><i style="height:32px"></i><span>32</span></div><div><i style="height:48px"></i><span>48</span></div><div><i style="height:64px"></i><span>64</span></div>
+</div></div>
+</div>
+<div>
+<div class="block"><div class="lbl">Color — neutral base, one accent</div><div class="swatches">
+<div class="sw" style="background:#fff;border-right:1px solid #e4e3dd">#ffffff</div>
+<div class="sw" style="background:#f7f7f5">#f7f7f5</div>
+<div class="sw dark" style="background:#5c5b56">#5c5b56</div>
+<div class="sw dark" style="background:#0b0b0a">#0b0b0a</div>
+<div class="sw dark" style="background:#2a3fff">accent</div>
+<div class="sw" style="background:#eef0ff;color:#2a3fff">soft</div>
+<div class="sw dark" style="background:#176b40">success</div>
+<div class="sw dark" style="background:#b0231a">danger</div>
+</div></div>
+<div class="block"><div class="lbl">Shape — pick one, hold it</div><div class="shapes">
+<div style="border-radius:0">0px</div><div style="border-radius:6px">6px</div><div style="border-radius:999px">pill</div>
+</div><p style="font-size:12px;color:#a3a29c;margin-top:12px">Do not mix all three on one screen.</p></div>
+</div>
 </div>
 </body></html>
