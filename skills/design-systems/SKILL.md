@@ -9,6 +9,8 @@ Most AI-built UI fails the same way: it looks like a default template. The cause
 
 Work from a system, never from vibes. Before you place a single element, fix the six tokens below. Then every screen reuses them. Consistency reads as quality.
 
+Match the ambition to the scale. A small thing stays simple: one font, one accent, little motion, no decoration. A whole website can carry more: a second font family, more sections, richer motion. When the piece is small, strip it back. The biggest mistake on a small page is dressing it up.
+
 ## The anti-template test
 
 Before you show any UI, it must pass all of these. If it fails one, it will read as generated.
