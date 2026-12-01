@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crafted vs slop</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:"Geist",system-ui,sans-serif;background:#e9e9e4;color:#0b0b0a;padding:40px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:28px;max-width:1360px;margin:0 auto}
+.tag{position:absolute;top:16px;left:16px;font-family:"Geist Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:0}
+.tag.bad{background:#fdeeed;color:#b0231a;border:1px solid #f2cfcc}
+.tag.good{background:#e8f5ee;color:#176b40;border:1px solid #bfe3cf}
+.panel{position:relative;border-radius:0;overflow:hidden;min-height:460px}
+
+/* SLOP side: gradient hero, pill button, random spacing, emoji, generic */
+.slop{background:linear-gradient(135deg,#7b2ff7,#2ad0ff 60%,#21d19f);color:#fff;padding:70px 34px 40px;text-align:center}
+.slop h1{font-size:41px;font-weight:800;line-height:1.1;margin-bottom:14px;letter-spacing:-.5px}
+.slop p{font-size:18px;opacity:.92;margin:0 auto 26px;max-width:420px}
+.slop .btn{display:inline-block;background:#fff;color:#7b2ff7;padding:15px 34px;border-radius:999px;font-weight:700;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.slop .feat{display:flex;gap:9px;justify-content:center;margin-top:34px;flex-wrap:wrap}
+.slop .chip{background:rgba(255,255,255,.2);padding:11px 15px;border-radius:14px;font-size:13px}
+
+/* CRAFTED side: white, one blue accent, mono label, sharp, type scale */
+.craft{background:#fff;padding:52px 44px 40px;border:1px solid #e4e3dd}
+.craft .eyebrow{font-family:"Geist Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#5c5b56;margin-bottom:20px}
+.craft h1{font-size:46px;font-weight:600;line-height:1.02;letter-spacing:-.02em;max-width:9ch;margin-bottom:16px}
+.craft h1 em{font-style:normal;color:#2a3fff}
+.craft p{font-size:17px;line-height:1.55;color:#5c5b56;max-width:40ch;margin-bottom:30px}
+.craft .cta{display:flex;gap:12px;align-items:center}
+.craft .btn{background:#2a3fff;color:#fff;padding:13px 22px;font-weight:500;font-size:15px;border:1px solid #2a3fff}
+.craft .ghost{padding:13px 10px;font-size:15px;color:#0b0b0a;font-weight:500;font-family:"Geist Mono",monospace;font-size:13px}
+.craft .meta{margin-top:42px;padding-top:20px;border-top:1px solid #e4e3dd;display:flex;gap:34px}
+.craft .meta div .n{font-size:22px;font-weight:600}
+.craft .meta div .l{font-family:"Geist Mono",monospace;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:#5c5b56;margin-top:4px}
+</style></head>
+<body>
+<div class="row">
+  <div class="panel slop">
+    <span class="tag bad">slop · reject</span>
+    <h1>🚀 Supercharge Your Workflow Seamlessly</h1>
+    <p>The all-in-one platform to unlock powerful, cutting-edge productivity for modern teams. ✨</p>
+    <span class="btn">Get Started Now →</span>
+    <div class="feat"><span class="chip">⚡ Fast</span><span class="chip">🔒 Secure</span><span class="chip">🤖 AI-Powered</span><span class="chip">🌍 Global</span></div>
+  </div>
+  <div class="panel craft">
+    <span class="tag good">crafted · ship</span>
+    <div class="eyebrow">Invoicing · for small teams</div>
+    <h1>Send an invoice in <em>under a minute</em>.</h1>
+    <p>Pick a client, add lines, send. Paid in two days on average, with a reminder that goes out on its own.</p>
+    <div class="cta"><span class="btn">Create invoice</span><span class="ghost">see a sample →</span></div>
+    <div class="meta">
+      <div><div class="n">2.1 days</div><div class="l">avg. time to paid</div></div>
+      <div><div class="n">0 fees</div><div class="l">on the first 10</div></div>
+      <div><div class="n">11k</div><div class="l">invoices sent</div></div>
+    </div>
+  </div>
+</div>
+</body></html>

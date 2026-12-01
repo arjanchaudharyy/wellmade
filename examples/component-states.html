@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Every state</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:"Geist",system-ui,sans-serif;background:#f7f7f5;color:#0b0b0a;padding:44px}
+.wrap{max-width:1360px;margin:0 auto}
+.title{font-size:26px;font-weight:600;letter-spacing:-.01em;margin-bottom:6px}
+.sub{color:#5c5b56;margin-bottom:30px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{background:#fff;border:1px solid #e4e3dd;min-height:240px;display:flex;flex-direction:column}
+.card .bar{font-family:"Geist Mono",monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:10px 14px;border-bottom:1px solid #e4e3dd;color:#2a3fff}
+.card .body{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;padding:22px;text-align:center}
+.sk{width:100%;height:12px;background:linear-gradient(90deg,#eee,#f6f6f4,#eee);border-radius:0}
+.sk.s2{width:70%}.sk.s3{width:85%}
+.row{width:100%;display:flex;gap:10px;align-items:center}
+.dot{width:30px;height:30px;background:#f0efe9}
+.ic{width:38px;height:38px;border:1px solid #e4e3dd;display:flex;align-items:center;justify-content:center;color:#8a8a85;font-family:"Geist Mono",monospace}
+.msg{font-size:14px;color:#5c5b56;line-height:1.5}
+.btn{background:#2a3fff;color:#fff;border:1px solid #2a3fff;padding:9px 16px;font-size:13px;font-weight:500}
+.btn.g{background:#fff;color:#0b0b0a;border:1px solid #e4e3dd}
+.err{color:#b0231a}
+.okrow{width:100%}
+.okrow .li{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-top:1px solid #f0efe9;font-size:13px;text-align:left}
+.pill{font-family:"Geist Mono",monospace;font-size:10px;padding:3px 8px;background:#e8f5ee;color:#176b40;border:1px solid #bfe3cf}
+.check{color:#176b40;font-size:18px}
+</style></head>
+<body><div class="wrap">
+<div class="title">One component, every state</div>
+<div class="sub">A list is not done until loading, empty, error, and success all exist. The happy path alone is the most common AI-built defect.</div>
+<div class="grid">
+  <div class="card"><div class="bar">loading</div><div class="body">
+    <div class="row"><div class="dot"></div><div style="flex:1"><div class="sk"></div></div></div>
+    <div class="row"><div class="dot"></div><div style="flex:1"><div class="sk s3"></div></div></div>
+    <div class="row"><div class="dot"></div><div style="flex:1"><div class="sk s2"></div></div></div>
+    <p class="msg" style="font-size:12px">skeleton holds layout, no shift</p>
+  </div></div>
+  <div class="card"><div class="bar">empty</div><div class="body">
+    <div class="ic">+</div>
+    <div class="msg">No invoices yet. Your first one takes about a minute.</div>
+    <span class="btn">Create invoice</span>
+  </div></div>
+  <div class="card"><div class="bar err">error</div><div class="body">
+    <div class="ic" style="color:#b0231a;border-color:#f2cfcc">!</div>
+    <div class="msg">We could not load your invoices. This is on us, not you.</div>
+    <span class="btn g">Try again</span>
+  </div></div>
+  <div class="card"><div class="bar">success</div><div class="body" style="justify-content:flex-start">
+    <div class="okrow">
+      <div class="li"><span>Acme Co · #1041</span><span class="pill">paid</span></div>
+      <div class="li"><span>Beal Ltd · #1040</span><span class="pill">paid</span></div>
+      <div class="li"><span>Orr Studio · #1039</span><span style="font-family:'Geist Mono',monospace;font-size:10px;color:#8a8a85">sent</span></div>
+      <div class="li"><span>Vane Inc · #1038</span><span class="check">✓</span></div>
+    </div>
+  </div></div>
+</div>
+</div></body></html>

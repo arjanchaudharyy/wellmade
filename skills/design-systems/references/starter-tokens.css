@@ -1,0 +1,78 @@
+/* Starter design tokens. Copy, then change the values to your brand.
+   The point is that every component reads from these, never from a literal. */
+
+:root {
+  /* Type */
+  --font-sans: "Geist", system-ui, -apple-system, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", monospace;
+  /* optional single display accent: */
+  --font-display: var(--font-sans);
+
+  /* Modular type scale */
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-lg: 20px;
+  --text-xl: 26px;
+  --text-2xl: 34px;
+  --text-3xl: 48px;
+  --text-4xl: 64px;
+
+  --leading-tight: 1.05;
+  --leading-body: 1.55;
+  --tracking-tight: -0.02em;
+  --tracking-label: 0.08em;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  /* Neutrals (one ramp) */
+  --bg: #ffffff;
+  --surface: #f7f7f5;
+  --ink: #0b0b0a;
+  --muted: #5c5b56;
+  --line: #e4e3dd;
+
+  /* One accent + semantics (muted, not neon) */
+  --accent: #2a3fff;
+  --accent-soft: #eef0ff;
+  --success: #176b40;
+  --warning: #9a6a00;
+  --danger: #b0231a;
+
+  /* Spacing scale (4px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+
+  /* Shape */
+  --radius: 0px;        /* sharp by default; or set one small radius and keep it */
+  --border: 1px solid var(--line);
+  --container: 1120px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.6, 0.2, 1);
+  --dur: 220ms;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b0b0a;
+    --surface: #141413;
+    --ink: #f3f3f1;
+    --muted: #8a8a85;
+    --line: #26251f;
+    --accent-soft: #10163a;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur: 0ms; }
+}

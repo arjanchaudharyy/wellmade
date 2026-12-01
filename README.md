@@ -1,0 +1,94 @@
+<div align="center">
+
+# wellmade
+
+**Skills that make coding agents build software that looks made, not generated.**
+
+Design, UI engineering, writing, testing, backend correctness, shipping, and how to drive an agent. Seven in-depth skills for Claude Code and any agent that reads `SKILL.md` files.
+
+</div>
+
+---
+
+Most AI-built software fails the same way. The landing page looks like a template. The component works on the happy path and breaks on real data. The PR claims "done" but was never run. The backend passes review and then races in production.
+
+None of that is a missing feature. It is missing craft. `wellmade` is that craft, written down as skills an agent loads and follows, so the output ships instead of getting re-prompted.
+
+## Crafted, not generated
+
+<div align="center">
+<img src="assets/crafted-vs-slop.png" alt="A gradient, emoji-filled, hype-copy hero marked slop next to a clean, white, one-accent invoice page marked crafted" width="900">
+</div>
+
+The left is what an agent produces by default: a stock gradient, hype copy, emoji, a pill button. The right is the same brief with a design system: one typeface, one accent, a real type scale, concrete copy, no slop. The `design-systems` and `writing-that-ships` skills turn the left into the right.
+
+<div align="center">
+<img src="assets/design-tokens.png" alt="A design token sheet: Geist type scale, a neutral palette with one blue accent, a 4px spacing scale, and shape options" width="900">
+<br><em>Fix six tokens once (type, color, spacing, shape, texture, motion). Every screen reuses them. Consistency reads as quality.</em>
+<br><br>
+<img src="assets/component-states.png" alt="One component shown in four states: loading skeleton, empty state, error state, and a populated success list" width="900">
+<br><em>A component is not done until loading, empty, error, and success all exist. Happy-path-only is the most common AI-built defect.</em>
+</div>
+
+## The skills
+
+| Skill | What it is for |
+| --- | --- |
+| **[design-systems](skills/design-systems/SKILL.md)** | Define and apply a real design system so UI looks intentional, not templated. Type, color, spacing, shape, texture, motion, and the anti-slop test. |
+| **[interface-engineering](skills/interface-engineering/SKILL.md)** | Build UI in code that is correct, responsive, accessible, and fast. Every state, mobile first, a11y, forms, data, performance. |
+| **[writing-that-ships](skills/writing-that-ships/SKILL.md)** | Product copy, microcopy, docs, and outreach that sound human and move the reader. Kills the AI tells. |
+| **[testing-and-verification](skills/testing-and-verification/SKILL.md)** | Prove work actually works before claiming done, and write tests that catch real regressions without locking in bugs. |
+| **[backend-correctness](skills/backend-correctness/SKILL.md)** | Backend and data code that holds under concurrency, time, and change. Races, locks, migrations, data lifetime, authorization. |
+| **[shipping-to-production](skills/shipping-to-production/SKILL.md)** | Branch and PR discipline, CI, the review gate, secrets and environments, safe migrations, rollbacks, and a launch checklist. |
+| **[driving-coding-agents](skills/driving-coding-agents/SKILL.md)** | Get more from an agent with less back-and-forth. Briefs with a finish line, scope control, review, and the habits that cause rework. |
+
+Each skill is one `SKILL.md` with principles, concrete rules, anti-patterns, and a before-you-ship checklist. Some carry a `references/` folder with starter files.
+
+## Install
+
+### As a Claude Code plugin
+
+```bash
+# add this repo as a plugin marketplace, then install
+/plugin marketplace add arjanchaudharyy/wellmade
+/plugin install wellmade
+```
+
+The skills then load on their own when a task matches their description.
+
+### Or copy the skills by hand
+
+Drop any skill folder into your skills directory:
+
+```bash
+git clone https://github.com/arjanchaudharyy/wellmade
+cp -r wellmade/skills/* ~/.claude/skills/
+```
+
+Works with any agent that reads `SKILL.md`. Point your tool at the `skills/` folder.
+
+## Examples
+
+Runnable HTML for the images above lives in [`examples/`](examples/). Open any file in a browser:
+
+- [`examples/crafted-vs-slop.html`](examples/crafted-vs-slop.html)
+- [`examples/design-tokens.html`](examples/design-tokens.html)
+- [`examples/component-states.html`](examples/component-states.html)
+
+Starter design tokens you can copy into a project: [`skills/design-systems/references/starter-tokens.css`](skills/design-systems/references/starter-tokens.css).
+
+## Philosophy
+
+1. **A system beats taste on the fly.** Fix the decisions once, apply them everywhere.
+2. **Done means verified, not written.** Run it, click it, prove the bug is gone.
+3. **The unglamorous cases are the product.** Empty states, errors, small screens, concurrency, migrations.
+4. **Say less, mean more.** Short copy, one accent, no hype, no fake proof.
+5. **Ship small and reversibly.** One PR, a real review gate, a one-step rollback.
+
+## Contributing
+
+Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md). Keep a skill focused, concrete, and framework-honest. A rule earns its place by preventing a real, common defect.
+
+## License
+
+[MIT](LICENSE) © Arjan Chaudhary
