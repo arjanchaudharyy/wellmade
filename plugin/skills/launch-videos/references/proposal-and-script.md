@@ -42,6 +42,8 @@ For the archive cinematic style, plan each shot against a real film frame before
 - **Its stills are reference only.** ShotDeck's help center says the images are for reference, research, and education, and are not cleared for publication. The copyright stays with the studios. Never put a ShotDeck still or a film clip in a published video, not even as a second of B-roll.
 - **Then find footage you can use** that matches the reference: public-domain archive film (the Prelinger Archives on the Internet Archive, NASA, US government film), footage you shoot, or licensed stock (check the license allows marketing use). Match the frame's shot size, light, and color, not its content.
 - ShotDeck needs a logged-in account and blocks automated fetches. Ask the user to search it and paste the frames into the chat, or to export a board. Do not scrape it.
+- **FilmVibes** (filmvibes.io) shows a feed of film stills with no login. Search needs a free account. Its terms allow reference use only: take the grade and the framing, never a frame.
+- **Free footage with no login:** Mixkit stock video (mixkit.co/free-stock-video), under the Mixkit Stock Video Free License. It allows commercial and social use with no credit. Write each clip's page URL into a `SOURCES.md`.
 
 ## Writing the script
 

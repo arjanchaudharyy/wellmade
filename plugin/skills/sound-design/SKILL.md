@@ -27,7 +27,7 @@ With no voice (a music-led animation), the music becomes layer 1, and the accent
 
 1. **Spot the picture.** Watch the cut with no sound. Write a cue list: the time and the event of every landing, cut, and big moment. In the reel engine, `tools/plan.py` writes this list for you from the items.
 2. **Pick a palette.** Pick 5 to 8 kinds of sound that fit the style (see "Palettes"). One video uses one family of sounds. A paper video does not get UI clicks.
-3. **Make the sounds.** Generate each kind 2 or 3 times with `tools/sound.py`, or use licensed files. Several takes stop the "same sample again" feel.
+3. **Make the sounds.** Generate each kind 2 or 3 times with `tools/sound.py`, or use licensed files. Several takes stop the "same sample again" feel. Measure each generated take. A take with almost no energy from 120 Hz to 5 kHz plays as a rumble or a hiss on a phone. Replace it with a recorded library sound.
 4. **Place them on the frame.** A hit lands on the frame of the impact. A whoosh peaks on the cut. A riser ends on the cut or the reveal. See "Placement".
 5. **Thin it out.** Remove about a third of the cues. Keep the cues on the beats that matter. Silence makes the next hit bigger.
 6. **Set the levels and duck.** Use the table above. Duck the music under words.
@@ -79,6 +79,7 @@ For a new kind, write the prompt yourself: `python3 tools/sound.py one <kind> "<
 
 - Generated sound: read the ElevenLabs terms for your plan. Commercial use depends on the plan.
 - Library sound: use a library that licenses commercial use (a paid library, or CC0). Keep the license with the project.
+- Mixkit sound effects (mixkit.co/free-sound-effects) download with no login, under the Mixkit Sound Effects Free License. Commercial use is allowed with no credit.
 - Do not rip sound from films, games, or other creators' videos.
 - A voice clone of a real person needs that person's written consent.
 

@@ -72,6 +72,7 @@ For a fast product film with no voice, where big cursors drive the real UI with 
 - `references/style-archive-cinematic.md`: footage, narration, captions, the ticking score, the structure.
 - `references/style-editorial-manifesto.md`: typed captions, pen marks, the proof page, engravings, and a tested 19 s build.
 - `references/style-motion-graphics.md`: kinetic type, product UI, slates, the canvas camera, the sound map.
+- `references/style-talk-recut.md`: a vertical recut of a filmed talk. One idea, few cuts, a warm grade, a silence before the drop.
 - `references/from-a-website.md`: brand and copy from a URL, scene choice, and the audit for a film made from a site.
 - `templates/launch-videos` in the wellmade repository (https://github.com/arjanchaudharyy/wellmade/tree/main/templates/launch-videos): the starter Remotion project for the motion-graphics style, driven by `brand.json` and `film.json`.
 - `references/motion-principles.md`: easing, camera, reveals, numbers, transitions, safe area.
