@@ -48,6 +48,10 @@ def paper():
     n = int(0.28 * SR); t = np.arange(n) / SR
     flutter = 0.6 + 0.4 * np.sin(2 * np.pi * 23 * t) ** 2
     return bp(rng.standard_normal(n), 1200, 7500) * env(n, 0.01, 0.07) * flutter * 0.55
+def marker():   # a felt pen drawn across paper: grainy, a little rough, about a third of a second
+    n = int(0.34 * SR); t = np.arange(n) / SR
+    grain = 0.55 + 0.45 * np.abs(np.sin(2 * np.pi * 37 * t + 2 * np.sin(2 * np.pi * 5 * t)))
+    return bp(rng.standard_normal(n), 2200, 9000) * env(n, 0.02, 0.12) * grain * 0.5
 def thump():
     n = int(0.25 * SR); t = np.arange(n) / SR
     body = np.sin(2 * np.pi * np.cumsum(110 * np.exp(-t / 0.05) + 48) / SR) * env(n, 0.002, 0.08)
@@ -102,7 +106,7 @@ def pan(sig, direction):
     lr = np.linspace(a, b, len(sig))
     return sig * np.stack([1 - lr, 1 + lr], 1)
 SYNTH = {"pop": None, "tick": lambda c: tick(), "paper": lambda c: paper(), "flip": lambda c: paper(), "tear": lambda c: np.concatenate([paper(), paper()]),
-         "thump": lambda c: thump(), "hit": lambda c: thump() * 1.3, "click": lambda c: click(), "key": lambda c: key(), "pixels": lambda c: pixels(c.get("dur", 0.35)), "whoosh": lambda c: whoosh(c.get("dir", ""))}
+         "thump": lambda c: thump(), "hit": lambda c: thump() * 1.3, "click": lambda c: click(), "key": lambda c: key(), "pixels": lambda c: pixels(c.get("dur", 0.35)), "marker": lambda c: marker(), "whoosh": lambda c: whoosh(c.get("dir", ""))}
 steps, missing, used = {}, set(), 0
 for c in P.get("sfx", []):
     k = c["kind"]

@@ -23,7 +23,7 @@ Use it for:
 - 15 to 40 s, with no narration.
 
 Do not use it for these. Use `launch-videos` instead:
-- A narrated film or a manifesto.
+- A narrated film or a manifesto (the archive cinematic or editorial manifesto style).
 - An archive-footage film.
 - A film made fast from one website link.
 - A filmed founder video.

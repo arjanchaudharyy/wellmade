@@ -24,6 +24,7 @@ Use it for:
 
 Use another skill for these:
 - Music leads and there are few words on each board: `launch-videos` (motion graphics).
+- Small captions that a pen strikes and circles, over engravings or screenshots: `launch-videos` (editorial manifesto).
 - No voice, and big cursors drive the real UI: `product-motion-films`.
 - A 9:16 talking reel with stickers: `collage-reels`.
 

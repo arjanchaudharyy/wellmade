@@ -94,6 +94,21 @@ const Bg: React.FC<{ bg: Any; t: number; seed: number; start: number }> = ({ bg,
       </AbsoluteFill>
     );
   }
+  if (kind === "proof") {   // a print proof: crop marks in the corners, registration targets, and dashed guide lines at "guides" (y in px)
+    const m = col(bg.marks, C.accent ?? C.blue), ins = bg.inset ?? 56, L = 34, gs = (bg.guides ?? []) as number[];
+    const crop = (x: number, y: number, sx: number, sy: number) => `M${x - sx * 10} ${y}h${-sx * L}M${x} ${y - sy * 10}v${-sy * L}`;
+    const target = (x: number, y: number) => <g key={`${x}-${y}`}><circle cx={x} cy={y} r={9} fill="none" stroke={m} strokeWidth={1.5} /><path d={`M${x - 16} ${y}h32M${x} ${y - 16}v32`} stroke={m} strokeWidth={1.5} /></g>;
+    return (
+      <AbsoluteFill style={{ background: col(bg.color, "#f4f3ef") }}>
+        <svg width={W} height={H} style={{ position: "absolute", inset: 0, opacity: bg.opacity ?? 0.7 }}>
+          <path d={[crop(ins, ins, 1, 1), crop(W - ins, ins, -1, 1), crop(ins, H - ins, 1, -1), crop(W - ins, H - ins, -1, -1)].join("")} stroke={m} strokeWidth={1.5} fill="none" />
+          {[target(W / 2, ins * 0.6), target(W / 2, H - ins * 0.6)]}
+          {gs.map((y, i) => <path key={i} d={`M0 ${y}H${W}`} stroke={m} strokeWidth={1.2} strokeDasharray="7 7" />)}
+        </svg>
+        {bg.grain ? <Grain seed={seed} /> : null}
+      </AbsoluteFill>
+    );
+  }
   if (kind === "flat") return <AbsoluteFill style={{ background: col(bg.color, "#a62000") }}>{bg.grain ? <Grain seed={seed} /> : null}</AbsoluteFill>;
   const base = col(bg.color, PAPER[kind] ?? PAPER.paper);
   const dark = kind === "dark";
@@ -341,13 +356,15 @@ const DOODLE: Record<string, { vb: string; d: string[] }> = {
 };
 const Doodle: React.FC<IP> = ({ it, lt, t, idx }) => {
   const sp = DOODLE[it.shape ?? "underline"] ?? DOODLE.underline, dur = it.dur ?? 0.45;
-  const [, , vw, vh] = sp.vb.split(" ").map(Number), w = it.w ?? vw, h = (w * vh) / vw;
+  const [, , vw, vh] = sp.vb.split(" ").map(Number), w = it.w ?? vw, h = it.h ?? (w * vh) / vw;
+  // "h" stretches the shape (a flat ring round a row of text). The points scale, not the pen, so the line keeps one width.
+  const sx = w / vw, sy = h / vh, paths = it.h ? sp.d.map((d) => { let n = 0; return d.replace(/-?\d+(\.\d+)?/g, (v) => (Number(v) * (n++ % 2 ? sy : sx)).toFixed(1)); }) : sp.d;
   return (
     <Place it={{ ...it, still: it.still ?? true }} t={t} idx={idx} o={outK(it, lt)}>
-      <svg width={w} height={h} viewBox={sp.vb} style={{ overflow: "visible" }}>
-        {sp.d.map((d, i) => {
+      <svg width={w} height={h} viewBox={it.h ? `0 0 ${w} ${h}` : sp.vb} style={{ overflow: "visible" }}>
+        {paths.map((d, i) => {
           const k = ease(lt, (i * dur) / sp.d.length, ((i + 1) * dur) / sp.d.length, Easing.inOut(Easing.quad));
-          return <path key={i} d={d} pathLength={1} fill="none" stroke={col(it.color, C.blue)} strokeWidth={(it.stroke ?? 6) * (vw / w)} strokeLinecap="round" strokeLinejoin="round" strokeDasharray="1 1" strokeDashoffset={1 - k} />;
+          return <path key={i} d={d} pathLength={1} fill="none" stroke={col(it.color, C.blue)} strokeWidth={(it.stroke ?? 6) * (it.h ? 1 : vw / w)} strokeLinecap="round" strokeLinejoin="round" strokeDasharray="1 1" strokeDashoffset={1 - k} />;
         })}
       </svg>
     </Place>

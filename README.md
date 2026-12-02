@@ -110,9 +110,9 @@ Every prompt, the generated source, the raw renders, and the render scripts are 
 <br><em>A component is not done until loading, empty, error, and success all exist. Happy-path-only is the most common AI-built defect.</em>
 </div>
 
-## Launch videos, two styles
+## Launch videos, three styles
 
-The `launch-videos` skill covers two styles, each built from real launch films. Click a frame to watch.
+The `launch-videos` skill covers three styles, each built from real launch films. Click a frame to watch.
 
 Give it a website link and it makes the short style in that site's colors, font, logo, and words, using the starter project in [`templates/launch-videos/`](templates/launch-videos/).
 
@@ -134,6 +134,13 @@ Give it a website link and it makes the short style in that site's colors, font,
 <br>One canvas, one camera, no cuts. The brand's font and color, a drop on the logo, sound synced to an original track. The skill's starter project makes this style from any website link.
 </td>
 </tr>
+<tr>
+<td width="33%" valign="top">
+<a href="assets/launch-videos/editorial-manifesto-example.mp4"><img src="assets/launch-videos/poster-editorial-manifesto.png" alt="Editorial manifesto example: a proof page where framework is struck and taste is circled in blue"></a>
+<br><b>Editorial manifesto</b> · 19 s
+<br>Small captions type on with a caret. A pen strikes one word and circles another, over public-domain engravings and real screenshots on a print-proof page.
+</td>
+</tr>
 </table>
 
 ## The skills
@@ -147,7 +154,7 @@ Give it a website link and it makes the short style in that site's colors, font,
 | **[testing-and-verification](plugin/skills/testing-and-verification/SKILL.md)** | Prove work actually works before claiming done, and write tests that catch real regressions without locking in bugs. |
 | **[backend-correctness](plugin/skills/backend-correctness/SKILL.md)** | Backend and data code that holds under concurrency, time, and change. Races, retries and idempotency, time and ordering, migrations, object-level authorization, and not leaking which values exist. |
 | **[shipping-to-production](plugin/skills/shipping-to-production/SKILL.md)** | An approval gate before production, branch and PR discipline, CI, secrets, lock-safe migrations, honest rollbacks, and a launch checklist. |
-| **[launch-videos](plugin/skills/launch-videos/SKILL.md)** | Plan, script, build, score, and audit a launch video in two proven styles: archive cinematic and clean motion graphics. Proposal, motion, sound, pipeline, and a frame-by-frame checklist. |
+| **[launch-videos](plugin/skills/launch-videos/SKILL.md)** | Plan, script, build, score, and audit a launch video in three proven styles: archive cinematic, editorial manifesto, and clean motion graphics. Proposal, motion, sound, pipeline, and a frame-by-frame checklist. |
 | **[collage-reels](plugin/skills/collage-reels/SKILL.md)** | Make or edit a 9:16 scrapbook collage reel: photo stickers with a white edge on paper, four type roles, notes, polaroids, whips, all landing on the voice's words. Includes a tested Remotion starter with cutout, voice, plan, sound, mix, and export tools. |
 | **[paper-cutout-stories](plugin/skills/paper-cutout-stories/SKILL.md)** | A narrated 60 to 90 s story in a paper-cutout, stop-motion look: the five-part story shape, layered scenes, puppets on twos, a torn caption card that fills word by word, tears, stamps, and date flips. Decoded from a reference frame by frame, with a tested example on the same engine. |
 | **[hand-drawn-animation](plugin/skills/hand-drawn-animation/SKILL.md)** | A short hand-drawn 2D animation: drawings on threes, line boil, impact frames, a stepped zoom, sparks, a title that breaks up, and a letterbox caption. Covers AI-assisted drawings, timing sheets, and a Remotion path and an ffmpeg-only path, both tested. |

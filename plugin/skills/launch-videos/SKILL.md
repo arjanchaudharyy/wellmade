@@ -1,6 +1,6 @@
 ---
 name: launch-videos
-description: 'Plan, script, build, score, and audit a product launch video that people actually watch, in one of two proven styles: archive cinematic (public-domain footage, narration, a ticking score) or clean motion graphics (kinetic type, product UI, no footage). Includes a starter project that turns a website URL into a 20 to 25 s motion film in that site''s own colors, font, logo, and words. Load when someone asks for a launch video, launch film, demo video, product trailer, teaser, or a video for X, LinkedIn, or a launch post, when they paste a website link and want a video for it, or when a draft video feels slow, noisy, generic, or "AI-made". A fast cursor-led product film with no voice belongs to product-motion-films. A voice-led film where every spoken word is typeset on its time belongs to kinetic-type-films. Covers the proposal, the script, both visual styles, motion principles, sound design, the render pipeline, and a frame-by-frame quality audit.'
+description: 'Plan, script, build, score, and audit a product launch video that people actually watch, in one of three proven styles: archive cinematic (public-domain footage, narration, a ticking score), editorial manifesto (typed captions a pen strikes and circles, on a print-proof page), or clean motion graphics (kinetic type, product UI, no footage). Includes a starter project that turns a website URL into a 20 to 25 s motion film in that site''s own brand and words. Load when someone asks for a launch video, launch film, demo video, product trailer, teaser, or a video for X, LinkedIn, or a launch post, when they paste a website link and want a video for it, or when a draft video feels slow, noisy, generic, or "AI-made". A fast cursor-led product film with no voice belongs to product-motion-films. A voice-led film where every spoken word is typeset on its time belongs to kinetic-type-films. Covers the proposal, script, three styles, motion, sound, render pipeline, and a frame-by-frame audit.'
 ---
 
 # Launch videos
@@ -17,22 +17,25 @@ If the user gives a URL and wants a launch video, use the motion-graphics style 
 
 The film is one canvas with a camera that flies between boards, the brand's single font, the accent color on the slates, a music drop on the logo, and synthesized sound effects. The words come only from the site.
 
-## Two styles
+## Three styles
 
-There are two styles. Pick one before you do anything else.
+There are three styles. Pick one before you do anything else.
 
-| | Archive cinematic | Motion graphics |
-| --- | --- | --- |
-| Feels like | A short film. A manifesto. | A crisp product reveal. |
-| Pictures | Black and white public-domain archive footage, intercut with dark product diagrams | Kinetic type, big numbers, real product UI, flat brand-color slates |
-| Voice | Narration carries the story | Optional. Often none, or a few lines |
-| Sound | One cinematic score with a drop on the moment of change | A modern track or pure sound design, tight to the beat |
-| Length | 55 to 70 s | 20 to 40 s |
-| Use for | Company launches, a mission, "why this exists", a big category story | A feature, a tool, a free product, a demo |
-| Example | [`archive-cinematic-example.mp4`](https://github.com/arjanchaudharyy/wellmade/blob/main/assets/launch-videos/archive-cinematic-example.mp4) | [`motion-graphics-example.mp4`](https://github.com/arjanchaudharyy/wellmade/blob/main/assets/launch-videos/motion-graphics-example.mp4), [`motion-graphics-short-example.mp4`](https://github.com/arjanchaudharyy/wellmade/blob/main/assets/launch-videos/motion-graphics-short-example.mp4) |
+| | Archive cinematic | Editorial manifesto | Motion graphics |
+| --- | --- | --- | --- |
+| Feels like | A short film. A manifesto. | An argument on a proof page. | A crisp product reveal. |
+| Pictures | Black and white public-domain archive footage, intercut with dark product diagrams | Small typed captions that a pen strikes and circles, over engravings, real screenshots, and a few big words | Kinetic type, big numbers, real product UI, flat brand-color slates |
+| Voice | Narration carries the story | Narration carries the argument | Optional. Often none, or a few lines |
+| Sound | One cinematic score with a drop on the moment of change | A quiet bed with no beat, and a pen sound on each mark | A modern track or pure sound design, tight to the beat |
+| Length | 55 to 70 s | 20 to 80 s | 20 to 40 s |
+| Use for | Company launches, a mission, "why this exists", a big category story | A brand point of view, "why this exists" when there is no footage | A feature, a tool, a free product, a demo |
+| Example | [`archive-cinematic-example.mp4`](https://github.com/arjanchaudharyy/wellmade/blob/main/assets/launch-videos/archive-cinematic-example.mp4) | [`editorial-manifesto-example.mp4`](https://github.com/arjanchaudharyy/wellmade/blob/main/assets/launch-videos/editorial-manifesto-example.mp4) | [`motion-graphics-example.mp4`](https://github.com/arjanchaudharyy/wellmade/blob/main/assets/launch-videos/motion-graphics-example.mp4), [`motion-graphics-short-example.mp4`](https://github.com/arjanchaudharyy/wellmade/blob/main/assets/launch-videos/motion-graphics-short-example.mp4) |
+
+Archive cinematic is led by footage, with black and white film under plain captions. The editorial manifesto is led by type: small captions type on with a caret and get struck, circled, and coloured as the voice argues.
 
 Read the style guide for the one you pick:
 - `references/style-archive-cinematic.md`
+- `references/style-editorial-manifesto.md`
 - `references/style-motion-graphics.md`
 
 For a fast product film with no voice, where big cursors drive the real UI with scrambled type, a menu wheel, and stickers that slam in, use the `product-motion-films` skill. For a narrated film where the voice never stops and every spoken word types on in time, with highlight bars and a pixel wipe, use the `kinetic-type-films` skill.
@@ -67,6 +70,7 @@ For a fast product film with no voice, where big cursors drive the real UI with 
 
 - `references/proposal-and-script.md`: the brief, the reference breakdown, the script, the beat sheet.
 - `references/style-archive-cinematic.md`: footage, narration, captions, the ticking score, the structure.
+- `references/style-editorial-manifesto.md`: typed captions, pen marks, the proof page, engravings, and a tested 19 s build.
 - `references/style-motion-graphics.md`: kinetic type, product UI, slates, the canvas camera, the sound map.
 - `references/from-a-website.md`: brand and copy from a URL, scene choice, and the audit for a film made from a site.
 - `templates/launch-videos` in the wellmade repository (https://github.com/arjanchaudharyy/wellmade/tree/main/templates/launch-videos): the starter Remotion project for the motion-graphics style, driven by `brand.json` and `film.json`.

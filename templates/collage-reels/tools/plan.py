@@ -74,18 +74,22 @@ SFX_OF = {"sticker": "pop", "note": "pop", "display": "pop", "pill": "tick", "co
           # product UI kinds (src/ui.tsx). A cursor, a wheel, a prompt, and a button also write their own cues below.
           "scramble": None, "cursor": None, "chip": "pop", "wheel": None, "prompt": None, "button": None, "progress": None, "marquee": None, "burst": "whoosh", "screen": None, "phrase": None}
 
-PHRASE = re.compile(r"\[([^\]]+)\]|\{([^}]+)\}|\*([^*]+)\*|(\S+)")
+PHRASE = re.compile(r"\[([^\]]+)\]|\{([^}]+)\}|\*([^*]+)\*|~~([^~]+)~~|\(\(([^)]+)\)\)|(\S+)")
 def phrase_tokens(text):
-    """'with your {Publish} *approval* [on its own]' -> tokens: plain words, *accent* words, [bar] groups, {chip}s (not spoken)."""
-    toks, bar = [], 0
+    """'with your {Publish} *approval* [on its own] ~~not this~~ ((this))' -> tokens: plain words, *accent* words, [bar] groups,
+    {chip}s (not spoken), ~~struck~~ and ((circled)) groups (a pen mark draws over them after they type)."""
+    toks, bar, mk = [], 0, 0
     for m in PHRASE.finditer(text):
         if m.group(1):
             bar += 1
             toks += [{"w": w, "bar": bar} for w in m.group(1).split()]
         elif m.group(2): toks.append({"w": m.group(2), "chip": True})
         elif m.group(3): toks += [{"w": w, "accent": True} for w in m.group(3).split()]
-        elif toks and re.fullmatch(r"[.,;:!?)]+", m.group(4)) and text[m.start() - 1] in "]}*": toks.append({"w": m.group(4), "glue": True})   # "[none]." or "*none*." the dot sits outside the bar or the accent
-        else: toks.append({"w": m.group(4)})
+        elif m.group(4) or m.group(5):
+            mk += 1; kind = "strike" if m.group(4) else "circle"
+            toks += [{"w": w, "mark": kind, "mk": mk} for w in (m.group(4) or m.group(5)).split()]
+        elif toks and re.fullmatch(r"[.,;:!?)]+", m.group(6)) and text[m.start() - 1] in "]}*~)": toks.append({"w": m.group(6), "glue": True})   # "[none]." or "((taste))." the dot sits outside the bar or the mark
+        else: toks.append({"w": m.group(6)})
     return toks
 
 def ui_cues(it):
@@ -96,6 +100,12 @@ def ui_cues(it):
         for tk in it.get("tokens", []):
             if tk.get("chip"): out.append((tk["t"], "pop"))
             elif tk.get("bar") and tk["bar"] not in seen: seen.add(tk["bar"]); out.append((tk["t"], "tick"))
+        marks = {}
+        for tk in it.get("tokens", []):
+            if tk.get("mk"): marks[tk["mk"]] = tk   # the last word of each mark group
+        for tk in marks.values():   # the pen mark starts when its last word has typed, plus "markAfter"
+            typing = min(it.get("typeMax", 0.18), len(tk["w"]) * it.get("perChar", 0.03))
+            out.append((round(tk["t"] + typing + it.get("markAfter", 0.2), 3), "marker"))
     if k == "cursor":
         for p in it.get("path", []):
             if len(p) > 3 and p[3] in ("click", "grab", "drop"): out.append((p[0], "click"))

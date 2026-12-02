@@ -101,7 +101,7 @@ sh tools/export.sh out/final.mp4
 | Check | Result |
 | --- | --- |
 | Length and frame | 19.90 s, 1920x1080, 30 fps, H.264, AAC 48 kHz |
-| Loudness | -15.1 LUFS integrated, -1.5 dBTP true peak, 3.3 LU range |
+| Loudness | -14.5 LUFS integrated, -1.6 dBTP true peak, 3.3 LU range. The first export, with one loudness pass, gave -15.1 LUFS. `tools/export.sh` now measures the mix first. |
 | Listening | measured only. A person must still listen on a phone and on headphones. |
 | Sync | the plan sets each spoken word 0.07 s before its onset. On the render, "nine" appears 0.049 s early and "eleven" 0.037 s early. |
 | Repeats | 0 of 596 frame pairs with fewer than 50 changed pixels at full size |

@@ -8,7 +8,7 @@ Give it photos, clips, and a script, or a clip that already has a voice. It make
 
 Everything lands on the voice's words, and the sound effects land with it.
 
-The same engine makes a 16:9 product film with no voice: set `"size": [1920, 1080]` and use the UI kinds in `src/ui.tsx`. See `examples/product-motion.reel.json` and the `product-motion-films` skill. A voice-led 16:9 kinetic type film uses the `phrase` kind and the pixel wipe: see `examples/kinetic-type.reel.json` and the `kinetic-type-films` skill.
+The same engine makes a 16:9 product film with no voice: set `"size": [1920, 1080]` and use the UI kinds in `src/ui.tsx`. See `examples/product-motion.reel.json` and the `product-motion-films` skill. A voice-led 16:9 kinetic type film uses the `phrase` kind and the pixel wipe: see `examples/kinetic-type.reel.json` and the `kinetic-type-films` skill. An editorial manifesto (small typed captions that get struck and circled, over engravings on a print-proof page) uses `phrase` with `~~strike~~`, `((circle))`, and `caret`, and the `proof` background: see `examples/editorial-manifesto.reel.json` and `sh examples/editorial-manifesto-assets.sh /path/to/wellmade`, and the `launch-videos` skill.
 
 ## What you need
 
@@ -123,7 +123,7 @@ collage-reels/
   tools/plan.py             reel.json + words.json -> src/plan.json
   tools/sound.py            ElevenLabs sound effects palette + music bed -> sfx/, music/
   tools/mix.py              voice + music + effects (real samples, or synthesized) -> out/mix.wav
-  tools/export.sh           picture + mix -> final MP4 (H.264, converted to bt709, AAC 48 kHz, -14 LUFS)
+  tools/export.sh           picture + mix -> final MP4 (H.264, converted to bt709, AAC 48 kHz, -14 LUFS in two loudness passes)
   tools/sheet.py            contact sheet, one frame every 0.5 s
   examples/                 three tested reels, their scripts, and a placeholder-art generator
 ```

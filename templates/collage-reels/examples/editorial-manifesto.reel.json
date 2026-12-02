@@ -1,0 +1,248 @@
+{
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.1,
+ "colors": {
+  "accent": "#2A3FFF",
+  "ink": "#0b0b0a",
+  "line": "#e4e3dd",
+  "muted": "#5c5b56",
+  "white": "#ffffff",
+  "surface": "#f7f7f5",
+  "proof": "#f4f3ef"
+ },
+ "fonts": {
+  "display": "Funnel Sans",
+  "serif": "Funnel Sans",
+  "hand": "Funnel Sans",
+  "mono": "Funnel Sans"
+ },
+ "fontFiles": [
+  {
+   "family": "Funnel Sans",
+   "file": "fonts/FunnelSans.ttf",
+   "weight": "300 800"
+  }
+ ],
+ "look": {
+  "in": "cut",
+  "bg": {
+   "kind": "proof",
+   "guides": [
+    150,
+    930
+   ]
+  },
+  "camera": {
+   "from": 1,
+   "to": 1.04,
+   "ease": "linear"
+  }
+ },
+ "scenes": [
+  {
+   "from": "What",
+   "items": [
+    {
+     "kind": "card",
+     "src": "media/poster-paper-story.jpg",
+     "w": 270,
+     "x": 560,
+     "y": 420,
+     "rot": -4,
+     "tape": false,
+     "at": "pages"
+    },
+    {
+     "kind": "card",
+     "src": "media/poster-hand-drawn.jpg",
+     "w": 270,
+     "x": 960,
+     "y": 400,
+     "rot": 2,
+     "tape": false,
+     "at": "you"
+    },
+    {
+     "kind": "card",
+     "src": "media/poster-collage-reel.jpg",
+     "w": 270,
+     "x": 1360,
+     "y": 430,
+     "rot": -2,
+     "tape": false,
+     "at": "remember"
+    },
+    {
+     "kind": "phrase",
+     "text": "What do the pages you ((remember)) have in common?",
+     "at": "What",
+     "size": 64,
+     "head": 0,
+     "caret": true,
+     "x": 960,
+     "y": 860
+    }
+   ]
+  },
+  {
+   "from": "It isn't",
+   "items": [
+    {
+     "kind": "phrase",
+     "text": "It isn't the ~~framework~~.",
+     "at": "It isn't",
+     "size": 96,
+     "head": 0,
+     "caret": true,
+     "x": 960,
+     "y": 450
+    },
+    {
+     "kind": "phrase",
+     "text": "It's the ((taste)).",
+     "at": "It's the",
+     "size": 96,
+     "head": 0,
+     "caret": "block",
+     "x": 960,
+     "y": 620
+    }
+   ]
+  },
+  {
+   "from": "Taste used",
+   "items": [
+    {
+     "kind": "layer",
+     "src": "media/engraving-compositors.png",
+     "w": 1180,
+     "x": 960,
+     "y": 450,
+     "enter": "none",
+     "at": 0,
+     "out": "that",
+     "outDur": 0
+    },
+    {
+     "kind": "layer",
+     "src": "media/woodcut-printshop.png",
+     "w": 600,
+     "x": 960,
+     "y": 440,
+     "enter": "none",
+     "at": "that"
+    },
+    {
+     "kind": "phrase",
+     "text": "Taste used to live in the ((hands)) that set the type.",
+     "at": "Taste used",
+     "size": 60,
+     "head": 0,
+     "caret": true,
+     "x": 960,
+     "y": 900
+    }
+   ]
+  },
+  {
+   "from": "Now agents",
+   "items": [
+    {
+     "kind": "screen",
+     "src": "media/gpu-without.jpg",
+     "url": "same prompt, no skills",
+     "w": 1240,
+     "x": 960,
+     "y": 430,
+     "at": 0
+    },
+    {
+     "kind": "doodle",
+     "shape": "circle",
+     "w": 640,
+     "x": 660,
+     "y": 656,
+     "color": "accent",
+     "at": "guess",
+     "h": 200,
+     "stroke": 5,
+     "sfx": "marker"
+    },
+    {
+     "kind": "phrase",
+     "text": "Now agents build the page, and they *guess*.",
+     "at": "Now agents",
+     "size": 60,
+     "head": 0,
+     "caret": true,
+     "x": 960,
+     "y": 965
+    }
+   ]
+  },
+  {
+   "from": "So we",
+   "items": [
+    {
+     "kind": "layer",
+     "src": "media/engraving-press.png",
+     "w": 1100,
+     "x": 960,
+     "y": 430,
+     "enter": "none",
+     "at": 0
+    },
+    {
+     "kind": "phrase",
+     "text": "So we [wrote it down].",
+     "at": "So we",
+     "size": 72,
+     "head": 0,
+     "caret": true,
+     "x": 960,
+     "y": 900
+    }
+   ]
+  },
+  {
+   "from": "Wellmade",
+   "in": "pixels",
+   "pixColor": "accent",
+   "items": [
+    {
+     "kind": "layer",
+     "src": "media/mark.svg",
+     "w": 150,
+     "x": 480,
+     "y": 470,
+     "enter": "none",
+     "at": 0
+    },
+    {
+     "kind": "phrase",
+     "text": "wellmade",
+     "at": "Wellmade",
+     "per": 0.12,
+     "size": 210,
+     "weight": 600,
+     "anchor": "left",
+     "x": 590,
+     "y": 465
+    },
+    {
+     "kind": "phrase",
+     "text": "Skills your agent reads before it builds.",
+     "at": "Skills",
+     "size": 60,
+     "head": 0,
+     "caret": true,
+     "x": 960,
+     "y": 720
+    }
+   ]
+  }
+ ]
+}

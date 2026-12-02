@@ -14,7 +14,9 @@ One spoken line. Each word appears on its own time from the voice.
 | `*word*` | An accent word, in the `accent` colour. |
 | `[some words]` | The words sit in a bar of the `accent` colour, with white text. The bar grows as its words type. |
 | `{SKILL.md}` | A UI chip. It is not spoken. It pops in just after the word before it. |
-| `[none].` or `*briefs*.` | Punctuation right after a bar or an accent stays outside it, tight to the word. |
+| `~~framework~~` | A pen line strikes the words after they type. |
+| `((taste))` | A loose pen ring draws round the words after they type. |
+| `[none].` or `*briefs*.` | Punctuation right after a bar, an accent, a strike, or a ring stays outside it, tight to the word. |
 
 The spoken words (everything except chips) must be the words the voice says, in order.
 
@@ -37,6 +39,10 @@ The spoken words (everything except chips) must be the words the voice says, in 
 | `out` | | When the line scrambles away, left to right. A phrase or seconds after it lands. |
 | `outBefore` | | Seconds to leave before `out`. `"out": "With wellmade", "outBefore": 0.4` clears the line before the next one types. Works on any kind. |
 | `outStagger`, `outDur`, `outBg` | 0.03, 0.25, `line` | Seconds between words leaving, seconds each word scrambles, and the grey ground under it. |
+| `caret` | | `true` gives a thin caret that leads the typing and blinks at 2 Hz after the line ends. `"block"` gives a block. |
+| `caretColor` | `color`, or `accent` for a block | The caret colour. |
+| `markColor`, `markWidth` | `accent`, 0.06 | The pen colour, and its width as a part of `size`. |
+| `markAfter`, `markDur` | 0.2, 0.25 (strike) or 0.4 (ring) | Seconds from the end of the marked word to the pen, and seconds the pen takes to draw. |
 | `anchor` | `center` | `left` puts `x` at the left edge. |
 | `x`, `y`, `font` | | Position and font role or family. |
 
@@ -44,7 +50,9 @@ The line keeps its full width from the start. Untyped letters are hidden, not mi
 
 ### Sound
 
-`tools/plan.py` adds a `tick` when each bar starts and a `pop` for each chip. The phrase itself has no landing sound.
+`tools/plan.py` adds a `tick` when each bar starts, a `pop` for each chip, and a `marker` (a felt-pen stroke, synthesized in `tools/mix.py`) for each strike or ring. The phrase itself has no landing sound.
+
+The editorial manifesto style in `launch-videos` uses the strike, the ring, and the caret, with `"head": 0`.
 
 ## The pixel wipe
 

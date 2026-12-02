@@ -260,6 +260,14 @@ export const makeUI = (K: Kit): Record<string, React.FC<IP>> => {
     if (out != null && lt > out + toks.length * st + od) return null;
     const typed = (k: Any) => { const L = [...String(k.w)].length; return L * clamp01((lt - k.t) / Math.max(1e-3, Math.min(it.typeMax ?? 0.18, L * (it.perChar ?? 0.03)))); };
     const outOf = (i: number) => (out == null || lt < out + i * st ? 0 : lt < out + i * st + od ? 1 : 2);   // 0 in, 1 scrambling out, 2 gone
+    // the caret sits at the typing head: in the last word that has started; it blinks once typing stops
+    const started = toks.map((k, i) => [i, k] as [number, Any]).filter(([, k]) => !k.chip && lt >= k.t), act = started.length ? started[started.length - 1][0] : -1;
+    const actDone = act >= 0 && typed(toks[act]) >= [...String(toks[act].w)].length, lastT = act >= 0 ? toks[act].t : 0;
+    const caretOn = !!it.caret && act >= 0 && outOf(act) === 0 && (!actDone || Math.floor((lt - lastT) * 2) % 2 === 0);
+    const caretEl = (left: string) => (
+      <span style={{ position: "absolute", left, top: "0.12em", bottom: "0.08em", width: it.caret === "block" ? "0.5em" : "0.07em", marginLeft: it.caret === "block" ? "0.06em" : "0.04em", background: col(it.caretColor, it.caret === "block" ? ACC : col(it.color, INK)) }} />
+    );
+    const markAt = (k: Any) => k.t + Math.min(it.typeMax ?? 0.18, [...String(k.w)].length * (it.perChar ?? 0.03)) + (it.markAfter ?? 0.2);
     const word = (i: number, k: Any, onBar: boolean) => {
       const n = typed(k), os = outOf(i), chars = [...String(k.w)];
       const ink = onBar ? col(it.barInk, PAPER) : k.accent ? ACC : col(it.color, INK);
@@ -272,6 +280,7 @@ export const makeUI = (K: Kit): Record<string, React.FC<IP>> => {
               <span key={j} style={{ position: "relative", background: os === 1 ? col(it.outBg, LINE) : undefined }}>
                 <span style={{ visibility: shown ? "visible" : "hidden", color: ink }}>{ch}</span>
                 {glyph ? <span style={{ position: "absolute", left: "50%", top: 0, transform: "translateX(-50%)", color: os === 1 ? INK : onBar ? ink : ACC }}>{g}</span> : null}
+                {caretOn && i === act && (j === Math.min(Math.floor(n), chars.length - 1)) ? caretEl(Math.floor(n) >= chars.length ? "100%" : "0") : null}
               </span>
             );
           })}
@@ -279,8 +288,11 @@ export const makeUI = (K: Kit): Record<string, React.FC<IP>> => {
       );
     };
     // runs of tokens: a [bar] group renders as one block, everything else word by word
-    const runs: { bar?: number; items: [number, Any][] }[] = [];
-    toks.forEach((k, i) => { const last = runs[runs.length - 1]; if (k.bar && last && last.bar === k.bar) last.items.push([i, k]); else runs.push({ bar: k.bar, items: [[i, k]] }); });
+    const runs: { bar?: number; mk?: number; items: [number, Any][] }[] = [];
+    toks.forEach((k, i) => {
+      const last = runs[runs.length - 1];
+      if ((k.bar && last && last.bar === k.bar) || (k.mk && last && last.mk === k.mk)) last.items.push([i, k]); else runs.push({ bar: k.bar, mk: k.mk, items: [[i, k]] });
+    });
     return (
       <Place it={{ ...it, still: it.still ?? true }} t={t} idx={idx} anchor={it.anchor ?? "center"}>
         <div style={{ fontFamily: font(it), fontWeight: it.weight ?? 500, fontSize: it.size ?? 96, letterSpacing: `${it.track ?? -0.03}em`, lineHeight: 1.15, whiteSpace: "pre", display: "flex", alignItems: "center", gap: "0.26em" }}>
@@ -290,6 +302,32 @@ export const makeUI = (K: Kit): Record<string, React.FC<IP>> => {
               return (
                 <span key={m} style={{ display: "inline-flex", alignItems: "center", gap: "0.4em", fontSize: "0.4em", fontWeight: 600, letterSpacing: 0, padding: "0.5em 0.8em", background: col(it.chip, INK), color: PAPER,
                   transform: `scale(${lt < k.t ? 0 : 0.6 + 0.4 * p})`, opacity: gone ? 0 : 1 }}>{String(k.w)}</span>
+              );
+            }
+            if (r.mk) {   // a pen mark over the group: a strike line, or a loose hand-drawn ring
+              const lastK = r.items[r.items.length - 1][1], kind = r.items[0][1].mark, k = clamp01((lt - markAt(lastK)) / (it.markDur ?? (kind === "circle" ? 0.4 : 0.25)));
+              const gone = r.items.filter(([i]) => outOf(i) > 0).length / r.items.length, sw = (it.size ?? 96) * (it.markWidth ?? 0.06), mc = col(it.markColor, ACC);
+              return (
+                <span key={m} style={{ position: "relative", display: "inline-flex", gap: "0.26em" }}>
+                  {r.items.map(([i, kk]) => word(i, kk, false))}
+                  {k > 0 && gone < 1 ? (kind === "circle" ? (() => {
+                    // a loose ring sized from the word, so the pen keeps one width all the way round
+                    const W = ([...r.items.map(([, kk]) => String(kk.w)).join(" ")].length * 0.55 + 0.7) * (it.size ?? 96), H = (it.size ?? 96) * 1.5;
+                    const P = (x: number, y: number) => `${(x / 300 * W).toFixed(1)} ${(y / 200 * H).toFixed(1)}`;
+                    const d = `M${P(150, 12)} C ${P(260, 10)}, ${P(296, 90)}, ${P(270, 140)} C ${P(240, 196)}, ${P(60, 200)}, ${P(26, 140)} C ${P(-2, 86)}, ${P(50, 18)}, ${P(170, 20)}`;
+                    return (
+                      <span style={{ position: "absolute", left: "-0.3em", right: "-0.3em", top: "-0.28em", bottom: "-0.22em", opacity: 1 - gone }}>
+                        <svg width="100%" height="100%" viewBox={`0 0 ${W.toFixed(1)} ${H.toFixed(1)}`} preserveAspectRatio="none" style={{ display: "block", overflow: "visible" }}>
+                          <path d={d} pathLength={1} fill="none" stroke={mc} strokeWidth={sw} strokeLinecap="round" strokeDasharray="1 1" strokeDashoffset={1 - k} />
+                        </svg>
+                      </span>
+                    );
+                  })() : (
+                    // a strike: one pen line drawn left to right through the words
+                    <span style={{ position: "absolute", left: "-0.06em", top: "54%", height: sw, marginTop: -sw / 2, width: `calc(${(k * 100).toFixed(2)}% + ${(k * 0.12).toFixed(3)}em)`,
+                      background: mc, borderRadius: sw / 2, transform: "rotate(-2deg)", transformOrigin: "0 50%", opacity: 1 - gone }} />
+                  )) : null}
+                </span>
               );
             }
             if (!r.bar) return <span key={m} style={{ display: "inline-flex", gap: "0.26em", marginLeft: r.items[0][1].glue ? "-0.26em" : undefined }}>{r.items.map(([i, k]) => word(i, k, false))}</span>;

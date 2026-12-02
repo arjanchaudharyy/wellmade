@@ -2,12 +2,13 @@
 
 `reel.json` is the only file you write by hand. `tools/plan.py` turns it into `src/plan.json`. The frame is 1080x1920 unless `size` changes it, and every x, y, and w is in the frame's pixels. All media paths are relative to `public/`.
 
-One engine builds five styles:
+One engine builds six styles:
 - `collage-reels`: stickers, notes, whips, word-timed type.
 - `paper-cutout-stories`: layered paper scenes, puppets, a caption track, tears, stamps, date flips. Tested example: `templates/collage-reels/examples/paper-cutout.reel.json`.
 - `hand-drawn-animation`: drawn image sequences on threes, line boil, impact frames, a letterbox caption. Tested example: `templates/collage-reels/examples/hand-drawn.reel.json`.
 - `product-motion-films`: a 16:9 product film driven by cursors, with scrambled type, a menu wheel, a prompt box, and dashed chips (the UI kinds in `src/ui.tsx`). Tested example: `templates/collage-reels/examples/product-motion.reel.json`.
 - `kinetic-type-films`: a voice-led film where every spoken word types on in time, with highlight bars, inline chips, and a pixel-block wipe (the `phrase` kind). Tested example: `templates/collage-reels/examples/kinetic-type.reel.json`.
+- `launch-videos` (editorial manifesto): small typed captions with a caret, struck and ringed by a pen, over engravings and screenshots on a `proof` background. Tested example: `templates/collage-reels/examples/editorial-manifesto.reel.json`.
 
 **Times.** A time field takes a phrase from the voice ("the letter", or "and this#2" for the second time it is said) or a number. A number in an item's `at` is seconds after its scene starts. A number in `keys`, `values`, `swap`, `strike.at`, or `out` is seconds after the item lands. A number in a scene's `camera.keys`, `gradeKeys`, `shake`, or `tear.at` is seconds after the scene starts. A number in the top-level `sfx` is seconds from the start of the reel.
 
@@ -57,6 +58,7 @@ Every color field takes a named color or any CSS color.
 - Paper: `paper`, `blush`, `butter`, `kraft`, `sky`, `mint`, `dark`.
 - Pattern: `gingham` (with `tint`) or `grid`.
 - Image: `{"kind": "photo", "src": "street.jpg", "dim": 0.2}`. `src` can be an `.mp4`.
+- Proof: `{"kind": "proof", "guides": [150, 930]}`. A print proof: crop marks in the corners, registration targets at the top and bottom, and dashed guide lines at each `guides` y in px. `color` (`#f4f3ef`), `marks` (`accent`), `opacity` (0.7), `inset` (56), `grain`.
 
 Any kind takes `color`. `dark` takes `film: true` for film-strip edges.
 
@@ -99,7 +101,7 @@ Any kind takes `color`. `dark` takes `film: true` for film-strip edges.
 | `card` | A photo, screenshot, or clip in a white frame | `src` (image or `.mp4`), `w` (560), `polaroid`, `caption`, `tape` (true), `frame` (true), `aspect`, `pad` |
 | `note` | A sticky note | `text`, `color` (`yellow`, `pink`, `green`, `blue`, `orange`), `w` (240), `size` |
 | `stamp` | A stamp that slams on in 4 frames | `text`, `sub`, `size` (64), `color`, `font`, `distress` (0 to 0.4 knocks out ink), `ink` (0.9), `border`, `border2`, `shake` (px), `strike: {"at", "angle": -20, "color", "w": 14, "dur": 0.25}` |
-| `doodle` | A hand-drawn mark that draws itself | `shape` (`underline`, `arrow`, `circle`, `plus`, `heart`, `sparkle`, `squiggle`, `cloud`, `scribble`, `check`), `w`, `color`, `stroke`, `dur` |
+| `doodle` | A hand-drawn mark that draws itself | `shape` (`underline`, `arrow`, `circle`, `plus`, `heart`, `sparkle`, `squiggle`, `cloud`, `scribble`, `check`), `w`, `h` (stretches the shape, for a flat ring round a line; not for `cloud`), `color`, `stroke`, `dur` |
 | `window` | A dark app window | `src`, `title`, `tracks`, `w` (900), `aspect`, `tc` |
 | `layer` | A plain image or clip: a scene layer, a prop, a puppet part | `src`, `w`, `enter` (`pop`, `rise`, `drop`, `none`), `swap: [[time, "face-sad.png"], ...]` (changes the picture with no blend) |
 | `frames` | An image sequence (`dir/0001.png` ...) | `dir`, `count`, `hold` (frames per drawing: 3 = threes), `holds` (one hold per drawing, from a timing sheet), or `fps`, `first` (1), `pad` (4), `ext` (png), `loop`, `w`, `h`, `fit` |
@@ -109,7 +111,7 @@ Any kind takes `color`. `dark` takes `film: true` for film-strip edges.
 | `dateflip` | A wall calendar whose page tears off on each value | `values: [[time, "1826"], ...]`, `header`, `w` (370), `h` (400), `size` (150), `font` (Oswald), `color` (header), `paper`, `ink` |
 | `title` | A title | `lines` or `text`, `colors`, `font` (ArchivoBlack), `size` (150), `mode` (`slam`: letters fly in one by one; `fade`; `wipe`), `dur`, `stagger` (1.5 frames), `land` (5 frames), `gap` (0.4 s between lines), `outline` (8 for slam), `confetti` (a count) |
 | `scramble`, `cursor`, `chip`, `wheel`, `prompt`, `button`, `progress`, `marquee`, `burst`, `screen` | Product UI kinds from `src/ui.tsx` | See `product-motion-films/references/kinds.md` |
-| `phrase` | One spoken line, typed word by word on the voice. `*accent*`, `[bar]`, and `{chip}` markup | See `kinetic-type-films/references/kinds.md` |
+| `phrase` | One spoken line, typed word by word on the voice. `*accent*`, `[bar]`, `{chip}`, `~~strike~~`, and `((ring))` markup, and an optional `caret` | See `kinetic-type-films/references/kinds.md` |
 | `flash` | Impact frames | `frames: [{"color", "opacity"}, ...]` (one entry per frame), `blend` (`screen`), or `mode: "invert"` with `count` (3) for negative frames |
 
 `sync: true` on `display`, `serif`, or `caption` makes each word appear on its own spoken time. The words in `text` must be the words the voice says, in order. Write numbers as digits in both the script and the captions.
