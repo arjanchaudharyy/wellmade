@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "wellmade",
-      "source": "./",
+      "source": "./plugin",
       "description": "Design systems, landing pages, UI engineering, launch films, reels, animation, product motion films, kinetic type films, sound design, writing, testing, backend correctness, shipping, and driving coding agents.",
       "homepage": "https://wellmade-two.vercel.app",
       "repository": "https://github.com/arjanchaudharyy/wellmade",

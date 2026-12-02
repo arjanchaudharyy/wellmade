@@ -114,7 +114,7 @@ Every prompt, the generated source, the raw renders, and the render scripts are 
 
 The `launch-videos` skill covers two styles, each built from real launch films. Click a frame to watch.
 
-Give it a website link and it makes the short style in that site's colors, font, logo, and words, using the starter project in [`skills/launch-videos/template/`](skills/launch-videos/template/).
+Give it a website link and it makes the short style in that site's colors, font, logo, and words, using the starter project in [`templates/launch-videos/`](templates/launch-videos/).
 
 <table>
 <tr>
@@ -140,21 +140,21 @@ Give it a website link and it makes the short style in that site's colors, font,
 
 | Skill | What it is for |
 | --- | --- |
-| **[design-systems](skills/design-systems/SKILL.md)** | Define and apply a real design system so UI looks intentional, not templated. Type, color, spacing, shape, texture, motion, and the anti-slop test. |
-| **[interface-engineering](skills/interface-engineering/SKILL.md)** | Build UI in code that is correct, responsive, accessible, and fast. Every state, mobile first, a11y, forms, data, performance. |
-| **[landing-pages](skills/landing-pages/SKILL.md)** | Build a landing page that looks made, not generated. Page brief, structure, the hero, section rhythm, the navbar, scroll and hover motion, OG image, performance, and references without copying. |
-| **[writing-that-ships](skills/writing-that-ships/SKILL.md)** | Product copy, microcopy, docs, and outreach that sound human and move the reader. Kills the AI tells. |
-| **[testing-and-verification](skills/testing-and-verification/SKILL.md)** | Prove work actually works before claiming done, and write tests that catch real regressions without locking in bugs. |
-| **[backend-correctness](skills/backend-correctness/SKILL.md)** | Backend and data code that holds under concurrency, time, and change. Races, retries and idempotency, time and ordering, migrations, object-level authorization, and not leaking which values exist. |
-| **[shipping-to-production](skills/shipping-to-production/SKILL.md)** | An approval gate before production, branch and PR discipline, CI, secrets, lock-safe migrations, honest rollbacks, and a launch checklist. |
-| **[launch-videos](skills/launch-videos/SKILL.md)** | Plan, script, build, score, and audit a launch video in two proven styles: archive cinematic and clean motion graphics. Proposal, motion, sound, pipeline, and a frame-by-frame checklist. |
-| **[collage-reels](skills/collage-reels/SKILL.md)** | Make or edit a 9:16 scrapbook collage reel: photo stickers with a white edge on paper, four type roles, notes, polaroids, whips, all landing on the voice's words. Includes a tested Remotion starter with cutout, voice, plan, sound, mix, and export tools. |
-| **[paper-cutout-stories](skills/paper-cutout-stories/SKILL.md)** | A narrated 60 to 90 s story in a paper-cutout, stop-motion look: the five-part story shape, layered scenes, puppets on twos, a torn caption card that fills word by word, tears, stamps, and date flips. Decoded from a reference frame by frame, with a tested example on the same engine. |
-| **[hand-drawn-animation](skills/hand-drawn-animation/SKILL.md)** | A short hand-drawn 2D animation: drawings on threes, line boil, impact frames, a stepped zoom, sparks, a title that breaks up, and a letterbox caption. Covers AI-assisted drawings, timing sheets, and a Remotion path and an ffmpeg-only path, both tested. |
-| **[product-motion-films](skills/product-motion-films/SKILL.md)** | A 15 to 40 s product film with no voice: big cursors with name tags drive the real UI, type scrambles in, a menu wheel spins, stickers slam in, a prompt types, and a flash reveals the result. Measured from a reference frame by frame, with a tested 16:9 example on the shared engine. |
-| **[kinetic-type-films](skills/kinetic-type-films/SKILL.md)** | A 15 to 40 s voice-led film where the narration is the picture: every spoken word types on in time with a scrambled head, highlight bars grow, UI chips sit inside the sentence, and a pixel-block wipe changes scenes. Measured from a reference, with a tested example on the shared engine. |
-| **[sound-design](skills/sound-design/SKILL.md)** | The sound of a video: five layers, a palette per style, real effects and music from ElevenLabs, placement to the frame, variation, ducking, and a -14 LUFS master. |
-| **[driving-coding-agents](skills/driving-coding-agents/SKILL.md)** | Get more from an agent with less back-and-forth. Briefs with a finish line, scope control, review, and the habits that cause rework. |
+| **[design-systems](plugin/skills/design-systems/SKILL.md)** | Define and apply a real design system so UI looks intentional, not templated. Type, color, spacing, shape, texture, motion, and the anti-slop test. |
+| **[interface-engineering](plugin/skills/interface-engineering/SKILL.md)** | Build UI in code that is correct, responsive, accessible, and fast. Every state, mobile first, a11y, forms, data, performance. |
+| **[landing-pages](plugin/skills/landing-pages/SKILL.md)** | Build a landing page that looks made, not generated. Page brief, structure, the hero, section rhythm, the navbar, scroll and hover motion, OG image, performance, and references without copying. |
+| **[writing-that-ships](plugin/skills/writing-that-ships/SKILL.md)** | Product copy, microcopy, docs, and outreach that sound human and move the reader. Kills the AI tells. |
+| **[testing-and-verification](plugin/skills/testing-and-verification/SKILL.md)** | Prove work actually works before claiming done, and write tests that catch real regressions without locking in bugs. |
+| **[backend-correctness](plugin/skills/backend-correctness/SKILL.md)** | Backend and data code that holds under concurrency, time, and change. Races, retries and idempotency, time and ordering, migrations, object-level authorization, and not leaking which values exist. |
+| **[shipping-to-production](plugin/skills/shipping-to-production/SKILL.md)** | An approval gate before production, branch and PR discipline, CI, secrets, lock-safe migrations, honest rollbacks, and a launch checklist. |
+| **[launch-videos](plugin/skills/launch-videos/SKILL.md)** | Plan, script, build, score, and audit a launch video in two proven styles: archive cinematic and clean motion graphics. Proposal, motion, sound, pipeline, and a frame-by-frame checklist. |
+| **[collage-reels](plugin/skills/collage-reels/SKILL.md)** | Make or edit a 9:16 scrapbook collage reel: photo stickers with a white edge on paper, four type roles, notes, polaroids, whips, all landing on the voice's words. Includes a tested Remotion starter with cutout, voice, plan, sound, mix, and export tools. |
+| **[paper-cutout-stories](plugin/skills/paper-cutout-stories/SKILL.md)** | A narrated 60 to 90 s story in a paper-cutout, stop-motion look: the five-part story shape, layered scenes, puppets on twos, a torn caption card that fills word by word, tears, stamps, and date flips. Decoded from a reference frame by frame, with a tested example on the same engine. |
+| **[hand-drawn-animation](plugin/skills/hand-drawn-animation/SKILL.md)** | A short hand-drawn 2D animation: drawings on threes, line boil, impact frames, a stepped zoom, sparks, a title that breaks up, and a letterbox caption. Covers AI-assisted drawings, timing sheets, and a Remotion path and an ffmpeg-only path, both tested. |
+| **[product-motion-films](plugin/skills/product-motion-films/SKILL.md)** | A 15 to 40 s product film with no voice: big cursors with name tags drive the real UI, type scrambles in, a menu wheel spins, stickers slam in, a prompt types, and a flash reveals the result. Measured from a reference frame by frame, with a tested 16:9 example on the shared engine. |
+| **[kinetic-type-films](plugin/skills/kinetic-type-films/SKILL.md)** | A 15 to 40 s voice-led film where the narration is the picture: every spoken word types on in time with a scrambled head, highlight bars grow, UI chips sit inside the sentence, and a pixel-block wipe changes scenes. Measured from a reference, with a tested example on the shared engine. |
+| **[sound-design](plugin/skills/sound-design/SKILL.md)** | The sound of a video: five layers, a palette per style, real effects and music from ElevenLabs, placement to the frame, variation, ducking, and a -14 LUFS master. |
+| **[driving-coding-agents](plugin/skills/driving-coding-agents/SKILL.md)** | Get more from an agent with less back-and-forth. Briefs with a finish line, scope control, review, and the habits that cause rework. |
 
 Each skill is one `SKILL.md` with principles, concrete rules, anti-patterns, and a before-you-ship checklist. Some carry a `references/` folder with starter files.
 
@@ -184,10 +184,16 @@ Drop any skill folder into your skills directory:
 
 ```bash
 git clone https://github.com/arjanchaudharyy/wellmade
-cp -r wellmade/skills/* ~/.claude/skills/
+cp -r wellmade/plugin/skills/* ~/.claude/skills/
 ```
 
-Works with any agent that reads `SKILL.md`. Point your tool at the `skills/` folder.
+Works with any agent that reads `SKILL.md`. Point your tool at the `plugin/skills/` folder.
+
+### Layout
+
+- `plugin/`: the plugin. Only Markdown skills and images, so it can be listed in the Claude plugin directory.
+- `templates/`: the starter projects the skills use (the reel engine, the launch-video starter, design tokens). Copy one into a new project and follow its README.
+- `examples/`, `assets/`, `site/`: the comparisons, the example films, and the website.
 
 ## Examples
 
@@ -198,9 +204,9 @@ Runnable HTML for the images above lives in [`examples/`](examples/). Open any f
 - [`examples/design-tokens.html`](examples/design-tokens.html)
 - [`examples/component-states.html`](examples/component-states.html)
 
-Starter design tokens you can copy into a project: [`skills/design-systems/references/starter-tokens.css`](skills/design-systems/references/starter-tokens.css).
+Starter design tokens you can copy into a project: [`templates/design-systems/starter-tokens.css`](templates/design-systems/starter-tokens.css).
 
-A before/after copywriting swipe file, so copy stops sounding like AI: [`skills/writing-that-ships/references/copy-bank.md`](skills/writing-that-ships/references/copy-bank.md).
+A before/after copywriting swipe file, so copy stops sounding like AI: [`plugin/skills/writing-that-ships/references/copy-bank.md`](plugin/skills/writing-that-ships/references/copy-bank.md).
 
 ## Philosophy
 

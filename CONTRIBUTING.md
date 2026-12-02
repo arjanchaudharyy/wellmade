@@ -12,7 +12,7 @@ Thanks for helping. The bar for this repo is simple: every rule must prevent a r
 
 ## Skill format
 
-Each skill is a folder under `skills/` with a `SKILL.md`. The front matter needs a `name` and a `description`. The description must say when to load the skill, in trigger terms, because that is how an agent decides to use it.
+Each skill is a folder under `plugin/skills/` with a `SKILL.md`. A skill holds only Markdown and images. Code goes in `templates/`, and the skill links to it. The front matter needs a `name` and a `description`. The description must say when to load the skill, in trigger terms, because that is how an agent decides to use it.
 
 ```markdown
 ---
@@ -41,7 +41,7 @@ Keep a `SKILL.md` readable in one sitting. Put long material in a `references/` 
 
 ## File size
 
-The whole repo is the plugin folder. The Claude plugin directory rejects any file over 5 MiB. Keep every file under that. Re-encode a film before you add it, and check:
+The Claude plugin directory reads `plugin/`. For a publisher that is not Verified, it accepts only Markdown, text, JSON, YAML, and images there, with all non-image files at 500 KiB or less in total. It rejects any file over 5 MiB. Keep code out of `plugin/`, and keep every file in the repo under 5 MiB. Keep every file under that. Re-encode a film before you add it, and check:
 
 ```bash
 git ls-files -z | xargs -0 ls -l | awk '$5 > 5242880 {print $5, $9}'
