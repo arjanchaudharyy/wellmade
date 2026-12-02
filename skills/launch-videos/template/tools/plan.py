@@ -131,7 +131,7 @@ def main(maxlen):
         elif t == "slate":
             q = {"lock": b(a), "line": b(a + 2), "select": b(a + 4)}; punch.append(q["select"]) if sc.get("select") else None
         elif t == "scale":
-            n = len(sc["steps"]); q = {"head": head, "bar": b(a + 1), "steps": [b(a + 2 + 2 * j) for j in range(n)]}; punch.append(q["steps"][-1])
+            n = len(sc["steps"]); q = {"head": head, "bar": b(a + 1), "steps": [b(a + 2 + 2 * j) for j in range(n)], "strongLast": bool(sc.get("strongLast"))}; punch.append(q["steps"][-1])
         elif t == "verdicts":
             n = len(sc["rows"]); q = {"head": head, "rows": [b(a + 1 + j) for j in range(n)]}; punch.append(q["rows"][-1])
         else:   # end

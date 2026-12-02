@@ -1,6 +1,6 @@
 """Measure a music track once, so picture and sound can sit on its beat. -> track.json
 
-    python tools/measure_track.py music/track.mp3 [--drop 12.27] [--hit 8.71] [--end 28.03]
+    python tools/measure_track.py music/track.mp3 [--drop 12.27] [--hit 8.71] [--end 28.03] [--key "B major"]
 
 Writes (all times in seconds of the source file):
   period      one beat (60 / BPM), refined by a straight-line fit over the detected beats
@@ -11,9 +11,9 @@ Writes (all times in seconds of the source file):
   groove_src  a steady bar after the drop, used for the quiet hook bed
   key         tonic and mode (for tuning the pops), e.g. "B major"
 The detection is a first guess. A riser or a soft bass entry can move the drop by a beat, and a strong fill before it can look
-like the drop. Always check drop_src and end_src by ear (play the track from 2 s before each time). Pass --drop/--hit/--end to
+like the drop. Always check drop_src and end_src by ear (play the track from 2 s before each time). Pass --drop/--hit/--end (and --key, when the key guess is wrong) to
 override a value, or edit track.json by hand; plan.py and mix.py only read the file."""
-import json, os, sys
+import json, os, re, sys
 import numpy as np, librosa
 
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
@@ -63,14 +63,20 @@ def main(path, force):
         if s > 0.5 * onset.max() and level(b + 0.2, min(dur, b + 1.7)) < level(b - 2 * bar, b) - 3:
             end = float(b); break
 
-    snapg = lambda v: float(grid[np.argmin(abs(grid - v))])
-    if "drop" in force: drop = snapg(force["drop"])
-    if "hit" in force: hit = snapg(force["hit"])
-    if "end" in force: end = snapg(force["end"])
+    # a time given by hand was checked by ear: use it exactly, do not snap it to the detected grid
+    if "drop" in force: drop = force["drop"]
+    if "hit" in force: hit = force["hit"]
+    if "end" in force: end = force["end"]
     groove = float(drop + 8 * bar) if drop + 9 * bar < (end or dur) else float(drop + bar)
     chroma = librosa.feature.chroma_cqt(y=y, sr=sr).mean(1)
     scores = [(np.corrcoef(np.roll(MAJ, i), chroma)[0, 1], i, "major") for i in range(12)] + [(np.corrcoef(np.roll(MIN, i), chroma)[0, 1], i, "minor") for i in range(12)]
     _, tonic, mode = max(scores)
+    if "key" in force:                                       # e.g. --key "B major" or --key F#m: the ear beats the chroma guess
+        kk = force["key"].strip().replace("♯", "#"); mm = re.match(r"([A-Ga-g][#b]?)\s*(major|minor|maj|min|m)?$", kk, re.I)
+        if not mm: sys.exit(f"--key: cannot read {kk!r}; use a form like 'B major' or 'F#m'")
+        nm = mm.group(1)[0].upper() + mm.group(1)[1:]
+        nm = {"Db": "C#", "Eb": "D#", "Gb": "F#", "Ab": "G#", "Bb": "A#"}.get(nm, nm)
+        tonic, mode = NOTES.index(nm), ("minor" if (mm.group(2) or "").lower() in ("minor", "min", "m") else "major")
     out = {"src": os.path.relpath(os.path.abspath(path), R), "duration": round(dur, 3), "bpm": round(60 / period, 2), "period": round(float(period), 4),
            "grid0": round(float(grid0 % period), 4), "drop_src": round(float(drop), 3), "hit_src": None if hit is None else round(hit, 3),
            "end_src": None if end is None else round(end, 3), "groove_src": round(groove, 3), "key": f"{NOTES[tonic]} {mode}", "tonic": int(tonic), "mode": mode}
@@ -80,6 +86,10 @@ def main(path, force):
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    if not a: sys.exit("usage: measure_track.py <track.mp3|wav> [--drop S] [--hit S] [--end S]")
-    force = {a[i][2:]: float(a[i + 1]) for i in range(1, len(a) - 1, 2) if a[i].startswith("--")}
+    if not a: sys.exit("usage: measure_track.py <track.mp3|wav> [--drop S] [--hit S] [--end S] [--key 'B major']")
+    force = {}
+    for i in range(1, len(a) - 1, 2):
+        k = a[i][2:]
+        if not a[i].startswith("--") or k not in ("drop", "hit", "end", "key"): sys.exit(f"unknown option {a[i]!r}")
+        force[k] = a[i + 1] if k == "key" else float(a[i + 1])
     main(a[0], force)

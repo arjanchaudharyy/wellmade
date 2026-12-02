@@ -27,8 +27,8 @@ uv run --with playwright python -m playwright install chromium
 uv run --with playwright --with pillow python tools/extract_brand.py https://acme.com
 ```
 
-This writes `brand.json`, `public/logo.png`, and `public/fonts/`. Then check three things by eye:
-- Open `public/logo.png`. Is it the logo, on a transparent background? If not, put the right file there (SVG or PNG) and set `logo.file` in `brand.json`.
+This writes `brand.json`, the logo (`public/logo.svg` when the header has an inline SVG, else `public/logo.png`), and `public/fonts/`. Colors in any CSS syntax (rgb, `color(display-p3 ...)`, oklch, lab) are converted to sRGB hex; wide-gamut colors keep their hue and lose a little chroma, so a P3 brand color can read a few steps off the site's own sRGB fallback. Then check three things by eye:
+- Open the logo file named in `brand.json` (`logo.file`). Is it the logo, on a transparent background? If not, put the right file there (SVG or PNG) and set `logo.file`.
 - Check that `colors.accent` is the brand color. `accentCandidates` lists the runners-up.
 - Check that the fonts are the site's fonts. `source` says where each one came from: `site`, `google`, `system`, or `fallback` (Helvetica Neue).
 
@@ -38,6 +38,8 @@ This writes `brand.json`, `public/logo.png`, and `public/fonts/`. Then check thr
 # either your own track:   cp ~/music/track.mp3 music/track.mp3
 # or an original one:      ELEVENLABS_API_KEY=... uv run python tools/gen_music.py
 uv run --with librosa --with soundfile --with numpy python tools/measure_track.py music/track.mp3
+# the guess can be a beat off or pick the wrong hit; after listening, pin what you heard:
+#   ... measure_track.py music/track.mp3 --drop 12.267 --hit 8.71 --end 28.03 --key "B major"
 ```
 
 This writes `track.json`. The drop detection is a first guess. Play the track from 2 s before `drop_src` and from 2 s before `end_src`. If either is wrong, run it again with `--drop 12.27` or `--end 28.03`.
@@ -83,12 +85,22 @@ Every scene is optional and reorderable, except that the last scene must be `end
 | `hook` | Two big centered lines. One phrase in the accent color gets a selection box. Usually first. | `line1`, `line2`, `highlight` (a phrase from either line) |
 | `list` | 2 to 5 rows land one by one. A box draws around all of them, then a caption. | `title`, `rows[]` (`label`, `detail`, `icon`, `chip`), `caption` |
 | `slate` | The drop. Full accent board with the logo and one line. The last words get a text-selection highlight. | `line`, `select` (must be the last words of `line`) |
-| `scale` | 2 to 5 steps in a bar. A marker moves one step every two beats. The last step fills with ink. | `title`, `steps[]`, `marker` (a list, or a string with `{n}`), `caption`, `tag` |
+| `scale` | 2 to 5 steps in a bar. A marker moves one step every two beats, filling each step with the accent. | `title`, `steps[]`, `marker` (a list, or a string with `{n}`), `caption`, `tag`, optional `strongLast` |
 | `verdicts` | 1 to 3 rows on the accent board, each with a pass or fail chip. | `title`, `rows[]` (`label`, `detail`, `icon`, `verdict`, `pass`) |
 | `statement` | Two big lines; the second is in the accent color. | `line1`, `line2`, optional `highlight` |
 | `end` | Logo, domain field, the main button, a cursor that clicks it on the beat, and one small line. | `button`, `note`, optional `domain` |
 
+`strongLast: true` on a `scale` scene fills the last step with ink instead of the accent, for a scale that ends in a hard stop (for example Allow, Restrict, Challenge, **Block**). Leave it off for neutral steps (plans, stages), or the last one reads as a warning.
+
+Long lines shrink to fit. The camera zooms in on each board and keeps pushing in while it holds, so `Film.tsx` sizes every title, caption, and line for the board's largest zoom and keeps it inside a 1650 px safe area on screen. A long title gets smaller, not cut off. If it gets too small to read (under about 60 px on a still), shorten the copy.
+
 Any scene can take `"accent": true` (full accent board) or `"beats": 8` (its length, rounded to an even number). Top level: `"wordmark": true` when the logo image already includes the name, and `"name"` to override the name shown beside the mark.
+
+**Which name wins.** `film.json` `"name"` wins over `brand.json` `"name"`. `plan.py` writes the chosen one into `src/plan.json`, and the film and the copy check read only that. Edit `brand.json` only to fix what the site says, not to change what the film shows. The extractor guesses the name from the title and the domain, so a product on a parent's subdomain (alexandria.firecrawl.dev) comes out as the parent ("Firecrawl"): set `"name"` in `film.json`.
+
+The logo and name lockup shrinks as one unit to fit the board, so a long name ("Firecrawl Alexandria") stays on screen. If it shrinks a lot, a shorter name reads better.
+
+In a `list` row, an `icon` sits before the label. A row with an icon and no `detail` is fine.
 
 Icons are drawn in `src/Film.tsx` (no icon library): `wifi lock phone server agent user globe code bolt mail card chart clock shield check cross file cloud`.
 
@@ -122,7 +134,7 @@ template/
   package.json             Remotion 4.0.290, pinned
   src/Film.tsx             the film: camera, boards, motion; reads src/plan.json
   src/Root.tsx, index.ts   the Remotion entry
-  tools/extract_brand.py   URL -> brand.json, public/logo.png, public/fonts/
+  tools/extract_brand.py   URL -> brand.json, public/logo.svg or logo.png, public/fonts/
   tools/measure_track.py   track -> track.json (beat, drop, hits, key)
   tools/plan.py            brand.json + film.json + track.json -> src/plan.json
   tools/mix.py             src/plan.json + track -> out/mix.wav

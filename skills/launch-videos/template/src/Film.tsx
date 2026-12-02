@@ -166,16 +166,23 @@ const Icon: React.FC<{ kind?: string; size?: number; color?: string }> = ({ kind
 };
 
 /** The logo lockup: the logo scales in, the wordmark (only when the logo has none) rises beside it. */
-const Lockup: React.FC<{ t: number; at: number; size: number; onAccent?: boolean }> = ({ t, at, size, onAccent }) => {
+/*  maxW: the widest the whole lockup may be, in canvas px. A long name ("Firecrawl Alexandria") shrinks the logo, the gap
+    and the name together until the lockup fits, so it never runs off the board. */
+const Lockup: React.FC<{ t: number; at: number; size: number; onAccent?: boolean; maxW?: number }> = ({ t, at, size: size0, onAccent, maxW = 1500 }) => {
   const k = e(t, at, at + 0.55, outX), a = e(t, at + 0.1, at + 0.55, outX);
   const word = BR.logo.wordmark as boolean;     // true: the logo image already carries the name
-  const aspect = Math.max(0.3, BR.logo.aspect || 1);
+  const aspect = Math.max(0.3, BR.logo.aspect || 1), showName = !word || !BR.logo.file;
+  const natural = (sz: number) => {
+    const lh = word ? sz : sz * 1.15, lw = BR.logo.file ? Math.min(word ? 1300 : 420, lh * aspect) : 0;
+    return lw + (showName ? (lw ? sz * 0.3 : 0) + mw(BR.name, sz, HF, HW, Math.min(LS, -0.02)) : 0);
+  };
+  const size = Math.max(24, Math.floor(size0 * Math.min(1, maxW / Math.max(1, natural(size0)))));
   const h = word ? size * 1.0 : size * 1.15, w = Math.min(word ? 1300 : 420, h * aspect);
   const tint = onAccent ? (ON.toLowerCase() === "#ffffff" ? "brightness(0) invert(1)" : "brightness(0)") : undefined;
   return (
     <div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: size * 0.3, lineHeight: 1 }}>
       {BR.logo.file && <Img src={staticFile(BR.logo.file)} style={{ width: w, height: w / aspect, objectFit: "contain", filter: tint, opacity: k, transform: `scale(${0.82 + 0.18 * k})` }} />}
-      {(!word || !BR.logo.file) && <span style={{ fontFamily: HF, fontWeight: HW, fontSize: size, letterSpacing: `${Math.min(LS, -0.02)}em`, color: onAccent ? ON : INK, opacity: a, transform: `translateY(${(1 - a) * size * 0.18}px)`, whiteSpace: "nowrap" }}>{BR.name}</span>}
+      {showName && <span style={{ fontFamily: HF, fontWeight: HW, fontSize: size, letterSpacing: `${Math.min(LS, -0.02)}em`, color: onAccent ? ON : INK, opacity: a, transform: `translateY(${(1 - a) * size * 0.18}px)`, whiteSpace: "nowrap" }}>{BR.name}</span>}
     </div>
   );
 };
@@ -185,6 +192,19 @@ const AW = 1700, AH = 940, OVER = 150;
 const shotOf = (board: string) => SH.find((x) => x.board === board)!;
 const arrive = (board: string) => { const s = shotOf(board); return s.at + s.dur * 0.35; };
 const isAccent = (sc: Any) => !!sc.accent;
+/* The camera zooms in on each board and keeps pushing in while it holds, so text fitted to a width in canvas px ends up
+   wider on screen. room() shrinks a width so that, at the board's largest zoom (zoom, push-in until the next move, and the
+   beat punch), the text stays inside a safe area of SAFE_W screen px. */
+const SAFE_W = 1650;
+const zoomMax = (board: string) => {
+  const i = SH.findIndex((x) => x.board === board); if (i < 0) return 1;
+  const sh = SH[i], end = i + 1 < SH.length ? SH[i + 1].at : OUT;
+  return sh.s * (1 + sh.drift * Math.max(0, end - (sh.at + sh.dur))) * 1.025;
+};
+const room = (bx: number, by: number, w: number) => {
+  const id = Object.keys(B).find((k) => B[k][0] === bx && B[k][1] === by);
+  return id ? Math.min(w, SAFE_W / zoomMax(id)) : w;
+};
 const art = (sc: Any): Rect => {
   const [bx, by] = B[sc.id], dy = shotOf(sc.id).dy;
   return isAccent(sc) ? [bx - 1000, by - 580, 2000, 1160] : [bx - AW / 2, by + dy - AH / 2, AW, AH];
@@ -228,7 +248,7 @@ const findWords = (line: string, phrase?: string): [number, number] | null => {
 const HS = 144;
 /** Two big centered lines. `hl` colors a phrase with the accent and returns where it sits, for the selection box. */
 const TwoLines: React.FC<{ t: number; bx: number; by: number; l1: string; l2: string; a1: number; a2: number; hl?: string; whole2?: boolean; color?: string; hlColor?: string; s: number; selAt?: number; light?: boolean }> = ({ t, bx, by, l1, l2, a1, a2, hl, whole2, color = INK, hlColor = ACC, s, selAt, light }) => {
-  const size = Math.min(fit(l1, HS, 1500), fit(l2, HS, 1500)), lh = Math.round(size * 1.04);
+  const size = Math.min(fit(l1, HS, room(bx, by, 1500)), fit(l2, HS, room(bx, by, 1500))), lh = Math.round(size * 1.04);
   const f2 = findWords(l2, hl), f1 = f2 ? null : findWords(l1, hl);
   let r: Rect | null = null;
   const place = (line: string, f: [number, number], top: number): Rect => {
@@ -267,7 +287,7 @@ const List: React.FC<{ sc: Any; t: number; s: number }> = ({ sc, t, s }) => {
   const detS = Math.max(38, Math.min(44, ...rows.map((r) => (r.detail ? fit(r.detail, 44, detW, BF, BW, 0) : 44))));
   const box = e(t, q.bracket, q.bracket + 0.42, outX), per = 2 * (RW + 46 + listH + 46) + 20;
   const r = glide(t, [[q.rows[0], [L, top, RW, RH]], ...q.rows.slice(1).map((x: number, i: number) => [x, [L, top + (i + 1) * (RH + RG), RW, RH]] as [number, Rect])]);
-  const titleS = fit(sc.title, 84, 1500);
+  const titleS = fit(sc.title, 84, room(bx, by, 1500));
   return (
     <>
       <Centered x={bx} top={top - 140} size={titleS}><Words text={sc.title} t={t} at={q.head} /></Centered>
@@ -276,8 +296,9 @@ const List: React.FC<{ sc: Any; t: number; s: number }> = ({ sc, t, s }) => {
         return (
           <div key={i} style={{ position: "absolute", left: L, top: top + i * (RH + RG), width: RW, height: RH, boxSizing: "border-box", border: `1.5px solid ${LINE}`, background: PAPER, fontFamily: BF, fontWeight: BW,
             display: "flex", alignItems: "center", padding: "0 40px", opacity: clamp01(k * 3), transform: `translateY(${(1 - k) * 30}px)`, boxShadow: "0 24px 50px -36px rgba(11,11,10,0.25)", whiteSpace: "nowrap" }}>
+            {row.icon && <span style={{ display: "flex", width: 64, flex: "none", color: GREY }}><Icon kind={row.icon} size={46} /></span>}
             <span style={{ fontSize: 50, width: labW, color: INK }}>{row.label}</span>
-            <span style={{ display: "flex", alignItems: "center", gap: 18, fontSize: detS, color: GREY, flex: 1, overflow: "hidden" }}>{row.icon && <Icon kind={row.icon} size={46} />}{row.detail}</span>
+            <span style={{ fontSize: detS, color: GREY, flex: 1, overflow: "hidden" }}>{row.detail}</span>
             {row.chip && <span style={{ fontSize: 38, color: ACC, border: `2px solid ${ACC}`, padding: "8px 22px" }}>{row.chip}</span>}
           </div>
         );
@@ -286,7 +307,7 @@ const List: React.FC<{ sc: Any; t: number; s: number }> = ({ sc, t, s }) => {
       <svg style={{ position: "absolute", left: L - 24, top: top - 24, overflow: "visible" }} width={RW + 48} height={listH + 48}>
         <rect x="1.5" y="1.5" width={RW + 45} height={listH + 45} fill="none" stroke={ACC} strokeWidth={3} strokeDasharray={per} strokeDashoffset={per * (1 - box)} />
       </svg>
-      {sc.caption && <Centered x={bx} top={top + listH + 44} size={fit(sc.caption, 60, 1400)} color={ACC}><Words text={sc.caption} t={t} at={q.bracket + 0.12} step={0.07} /></Centered>}
+      {sc.caption && <Centered x={bx} top={top + listH + 44} size={fit(sc.caption, 60, room(bx, by, 1400))} color={ACC}><Words text={sc.caption} t={t} at={q.bracket + 0.12} step={0.07} /></Centered>}
     </>
   );
 };
@@ -296,10 +317,10 @@ const Slate: React.FC<{ sc: Any; t: number }> = ({ sc, t }) => {
   const words = line.split(" "), f = findWords(line, sc.select), isSuffix = !!f && f[1] === words.length - 1;
   const head = isSuffix ? words.slice(0, f![0]).join(" ") : line, tail = isSuffix ? words.slice(f![0]).join(" ") : "";
   const k = e(t, q.select, q.select + 0.3, outC), up = line ? e(t, q.line - 0.15, q.line + 0.45, outX) : 0;
-  const size = fit(line || " ", 92, 1700);
+  const size = fit(line || " ", 92, room(bx, by, 1700));
   return (
     <div style={{ position: "absolute", left: bx - 1000, top: by - 580, width: 2000, height: 1160, color: ON }}>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 580 - 100 - 70 * up }}><Lockup t={t} at={q.lock - 0.12} size={176} onAccent /></div>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 580 - 100 - 70 * up }}><Lockup t={t} at={q.lock - 0.12} size={176} onAccent maxW={room(bx, by, 1500)} /></div>
       {line && <div style={{ position: "absolute", left: 0, right: 0, top: 690, textAlign: "center", fontFamily: HF, fontWeight: HW, fontSize: size, lineHeight: 1.12, letterSpacing: `${LS}em`, whiteSpace: "nowrap" }}>
         {head && <Words text={head} t={t} at={q.line} />}{head && tail ? " " : ""}
         {tail && (
@@ -327,10 +348,10 @@ const Scale: React.FC<{ sc: Any; t: number; s: number }> = ({ sc, t, s }) => {
   const markers: string[] = Array.isArray(sc.marker) ? sc.marker : sc.marker ? steps.map((_, i) => String(sc.marker).replace("{n}", String(i + 1))) : [];
   return (
     <>
-      <Centered x={bx} top={by - 400} size={fit(sc.title, 92, 1500)}><Words text={sc.title} t={t} at={q.head} /></Centered>
+      <Centered x={bx} top={by - 400} size={fit(sc.title, 92, room(bx, by, 1500))}><Words text={sc.title} t={t} at={q.head} /></Centered>
       <div style={{ position: "absolute", left: L, top: SY, width: SW, height: SEGH, display: "flex", opacity: clamp01(draw * 3), transform: `translateY(${(1 - draw) * 40}px)`, boxShadow: "0 30px 70px -44px rgba(11,11,10,0.3)", fontFamily: BF, fontWeight: BW }}>
         {steps.map((name, i) => {
-          const on = cur === i, was = cur > i, last = i === n - 1, pk = on ? spr(t, q.steps[i], 12, 260) : 1;
+          const on = cur === i, was = cur > i, last = i === n - 1 && !!(sc.strongLast || q.strongLast), pk = on ? spr(t, q.steps[i], 12, 260) : 1;
           const fill = on ? (last ? INK : ACC) : was ? WASH : PAPER, fg = on ? (last ? PAPER : ON) : was ? ACC : FAINT;
           return (
             <div key={i} style={{ flex: 1, height: SEGH, boxSizing: "border-box", border: `1.5px solid ${on ? fill : LINE}`, marginLeft: i ? -1.5 : 0, background: fill,
@@ -344,7 +365,7 @@ const Scale: React.FC<{ sc: Any; t: number; s: number }> = ({ sc, t, s }) => {
           <svg width="30" height="19" viewBox="0 0 22 14"><path d="M1 1h20L11 13z" fill={ACC} /></svg>
         </div>
       )}
-      {sc.caption && <Centered x={bx} top={SY + SEGH + 66} size={fit(sc.caption, 50, 1400, BF, BW, 0)} color={GREY} font={BF} weight={BW} style={{ letterSpacing: 0 }}><Words text={sc.caption} t={t} at={(q.steps[1] ?? q.steps[0]) - 0.1} step={0.04} /></Centered>}
+      {sc.caption && <Centered x={bx} top={SY + SEGH + 66} size={fit(sc.caption, 50, room(bx, by, 1400), BF, BW, 0)} color={GREY} font={BF} weight={BW} style={{ letterSpacing: 0 }}><Words text={sc.caption} t={t} at={(q.steps[1] ?? q.steps[0]) - 0.1} step={0.04} /></Centered>}
       <Sel r={r} k={e(t, q.bar + 0.2, q.bar + 0.45) * (1 - e(t, q.steps[n - 1] + 0.6, q.steps[n - 1] + 0.9))} s={s} pad={8} tag={sc.tag && t < q.steps[0] ? sc.tag : undefined} />
     </>
   );
@@ -360,7 +381,7 @@ const Verdicts: React.FC<{ sc: Any; t: number; s: number }> = ({ sc, t, s }) => 
   const r = glide(t, [[q.rows[0] + 0.3, chipR(0)], ...rows.slice(1).map((_, i) => [q.rows[i + 1] + 0.3, chipR(i + 1)] as [number, Rect])]);
   return (
     <div>
-      <Centered x={bx} top={top0 - 260} size={fit(sc.title, 100, 1600)} color={fg}><Words text={sc.title} t={t} at={q.head} /></Centered>
+      <Centered x={bx} top={top0 - 260} size={fit(sc.title, 100, room(bx, by, 1600))} color={fg}><Words text={sc.title} t={t} at={q.head} /></Centered>
       {rows.map((row, i) => {
         const a = q.rows[i], k = spr(t, a, 15, 200), ck = spr(t, a + 0.06, 11, 260), [cb, cf] = chip(row);
         const subW = 1220 - 80 - 84 - mw(row.label, 54, BF, BW, 0) - chipW[i] - 60;
@@ -392,7 +413,7 @@ const End: React.FC<{ sc: Any; t: number; s: number }> = ({ sc, t, s }) => {
   const rip = e(t, q.click, q.click + 0.5, outC);
   return (
     <>
-      <div style={{ position: "absolute", left: bx - 800, width: 1600, top: by - 300 }}><Lockup t={t} at={q.lock} size={160} /></div>
+      <div style={{ position: "absolute", left: bx - 800, width: 1600, top: by - 300 }}><Lockup t={t} at={q.lock} size={160} maxW={room(bx, by, 1400)} /></div>
       <div style={{ position: "absolute", left: bx - W / 2, top, height: BH, display: "flex", alignItems: "stretch", whiteSpace: "nowrap", opacity: clamp01(bar * 3), transform: `translateY(${(1 - bar) * 40}px) scale(${0.94 + 0.06 * bar})`, boxShadow: "0 30px 70px -40px rgba(11,11,10,0.3)", fontFamily: BF }}>
         <div style={{ width: fw, boxSizing: "border-box", border: `1.5px solid ${LINE}`, borderRight: button ? "none" : undefined, background: PAPER, display: "flex", alignItems: "center", justifyContent: "center", fontSize: LSZ, letterSpacing: "-0.01em", color: INK }}>{domain}</div>
         {button && <div style={{ width: bw, background: ACC, color: ON, display: "flex", alignItems: "center", justifyContent: "center", fontSize: BSZ, fontWeight: 500, transform: `scale(${1 - 0.06 * press})` }}>{button}</div>}
