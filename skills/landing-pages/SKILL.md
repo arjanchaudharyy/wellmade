@@ -1,6 +1,6 @@
 ---
 name: landing-pages
-description: Build a landing page or marketing site that looks made, not generated. Load when someone asks for a landing page, a homepage, a product or launch page, a waitlist page, a site for an open-source project, a hero section, or "a website for X", or when a page looks like a template, feels long and empty, or reads as AI-made. Covers page structure and section order, the hero, section rhythm, copy density, the navbar, scroll and hover motion, real product visuals, icons, OG image and meta, performance, responsive checks, the footer, and how to use references without copying. Pairs with design-systems (the visual system), interface-engineering (correct UI code), and writing-that-ships (the words).
+description: Build a landing page or marketing site that looks made, not generated. Load when someone asks for a landing page, a homepage, a product or launch page, a waitlist page, a site for an open-source project, a hero section, or "a website for X", or when a page looks like a template, feels long and empty, or reads as AI-made. Covers page structure and section order, the hero, section rhythm, scroll moments, copy density, the navbar, motion, video and portfolio sections, real product visuals, icons, OG image and meta, performance, responsive checks, the footer, and how to use references without copying. Pairs with design-systems (the visual system), interface-engineering (correct UI code), and writing-that-ships (the words).
 ---
 
 # Landing pages
@@ -47,9 +47,10 @@ A good default for a product or tool. Cut any section the brief cannot fill.
 - **One claim.** A headline of five to ten words that says what the visitor gets. Not the product category, not a slogan. "Your first $100 of GPU time is on us" beats "The future of compute".
 - **One line under it.** Who it is for and how it works, in 15 to 25 words. No second paragraph.
 - **One action.** One primary button that names its outcome ("Install the skills", "Claim $100 in credits"). One quiet secondary link at most.
-- **The product, visible.** A real screenshot, a real demo, a real command, or a short real video. The visitor must see the thing, not an abstract shape.
+- **The product, visible and moving.** Real output must be on the first screen: a muted looping video, a real demo, or a real screenshot. If the product makes things (films, pages, images), show the things it made. Let the top of the work peek above the fold, so the first scroll pays off at once. A checklist card, a code excerpt, or an abstract panel is not the product.
 - **Proof that is true.** If you show a trust signal, it must be a fact from the brief ("MIT licensed", "No card needed"). Never invent a user count, a star rating, a logo, or a quote.
-- Avoid the template hero: a pill badge above a centered gradient headline, two buttons, and a blurred blob behind.
+- Avoid the template hero: a pill badge above a centered gradient headline, two buttons, and a blurred blob behind. Also avoid the developer-tool template: a headline on the left and a code or checklist card on the right, with nothing moving.
+- Make the headline big enough to own the screen (about 90 to 120 px on desktop), in two lines, left-aligned. Put the one line under it and the action in a row below, not in a narrow column.
 
 ## Rhythm: change the visual every couple of scrolls
 
@@ -61,6 +62,44 @@ A page feels designed when each screen looks different from the last, inside one
 - Hold the system while you vary: the same type scale, the same spacing steps, the same corner and border rules, the same container width.
 - No big empty gaps. Section padding comes from the spacing scale (for example 96px desktop, 64px mobile), not from an extra empty screen.
 
+## Scroll moments: something happens on every screen
+
+A visitor who scrolls must get a reward for each scroll. Plan one moment for each screen, and write the list down before you build:
+
+| Moment | What happens | Good for |
+| --- | --- | --- |
+| Pinned scrub | The section holds while the scroll drives one change: a film grows to fill the screen, pieces move apart | The hero's product, once per page |
+| Sideways rail | Vertical scroll moves a row of work sideways, with a counter (01 / 07) | A portfolio, a gallery, a timeline |
+| Word fill | A large statement goes from pale to ink, word by word, as it passes | One sentence that carries the argument |
+| Live state | A component steps through its states while on screen (loading, empty, error, done) | A system or UI section |
+| Build-up | Bars, swatches, or items grow in, one at a time | Tokens, numbers, lists |
+| Wordmark rise | The footer wordmark rises into place | The end of the page |
+| Reveal | Items fade in and rise 8 to 16 px, staggered | Everything else |
+
+Rules:
+- Pin two sections at most. More pins make the page long and the scroll feel heavy.
+- Pin only on wide screens (1024 px and up) with no reduced-motion setting. On phones, a rail is a native swipe rail with scroll snap, and a scrub section is a plain stack.
+- Never take over the wheel or slow the scroll. The scroll position drives the effect, never the other way.
+- Animate `transform` and `opacity` only. Read layout once per frame in one `requestAnimationFrame` loop.
+- Size pinned sections with `svh`, so mobile browser bars do not make them jump.
+- Every moment must still read with no JavaScript and with reduced motion: the content shows in its final state.
+
+Tested code for each moment is in `references/motion-snippets.md`.
+
+## Showing video and work
+
+When the product makes videos, animation, or visuals, the page is a portfolio. Show the work, not text about the work.
+
+- **Previews loop, muted, only on screen.** Each tile plays a short muted loop (6 to 9 s, no audio track, about 100 to 600 KB) while it is visible, and pauses when it leaves. Set `preload="none"` and load the source when the tile first comes near the screen.
+- **No native controls in a grid.** The browser's control bar and its dark gradient cover the work and make every tile look the same. Use a clean frame. A click opens a player.
+- **Pick each poster by eye.** Take a strong, sharp frame from inside the loop. Never a frame in the middle of a transition, a blur, a half-written caption, or a blank screen. Never two tiles with the same poster.
+- **The player.** A `<dialog>` with the full file, controls, and sound. Esc and a Close button close it. Focus returns to the tile. Background loops pause while it is open.
+- **Captions are short.** A number, a title, the kind of work, and the length: "04 Asha, 1952. Paper-cutout story, 21 s". No paragraph under each tile.
+- **Mix the shapes.** Put 16:9 and 9:16 pieces in one rail at one height. The rhythm of wide and tall reads as a body of work.
+- **Label tests honestly.** If a piece uses placeholder art or is an engine test, say so on the tile. Do not put unheard audio in front of visitors: ship it muted and mark it "Picture only" until a person has listened.
+- **Colour.** Encode previews and full files as H.264, `yuv420p`, bt709, limited range, with matching tags, or apps and some browsers shift the colours.
+- **Weight.** Keep the full files near 2 to 5 MB. The repo and the page both carry them.
+
 ## Copy density
 
 - Each section gets a heading of three to eight words and at most two short lines under it. Let the visual carry the rest.
@@ -71,34 +110,35 @@ A page feels designed when each screen looks different from the last, inside one
 
 ## The navbar
 
-- Transparent at the top, with a backdrop blur and a thin bottom border once the page scrolls.
+- A floating bar, inset from the edges and the top, with a translucent background and a backdrop blur. It gets a thin border once the page scrolls.
+- The current section's link is marked (a 2 px accent underline), and a 2 px accent line along the bar's bottom edge shows how far down the page the visitor is.
 - It hides when the visitor scrolls down and returns when they scroll up. It is always visible at the very top.
 - The name or mark on the left, three to five links, one action on the right. The action can repeat the hero action.
 - It is identical on every page of the site: same height, same links, same order.
-- On a phone, keep the name and the action visible. Fold the links into a menu only if there are more than three.
+- On a phone, keep the name and the action visible. Fold the links into a menu button that opens a sheet with large tap targets (at least 44 px). The sheet closes when a link is tapped.
 - Links jump to sections with `scroll-margin-top` so the heading is not hidden under the bar.
 
 Code for the hide-on-scroll navbar and the reveal is in `references/motion-snippets.md`.
 
 ## Motion
 
-Motion shows order and state. It never performs.
+Motion shows order and state, and it rewards the scroll. Plan it per screen with the table in "Scroll moments".
 
 - **Reveal on scroll, one at a time.** Items fade in and rise 8 to 16px as they enter the viewport, staggered by 60 to 90ms. Reveal each item once, not on every scroll.
 - **Hover reveals detail.** A card shows its second line, an arrow moves 2 to 4px, a border takes the accent. Nothing essential hides behind hover, because touch screens have no hover.
 - **Timing.** 200 to 400ms for UI, 500 to 700ms for a reveal, ease-out for entering. Slow and smooth beats fast and bouncy.
-- **One signature motion at most.** For example a selection box that settles on the key word of the headline. Use it once, in the hero.
+- **One signature detail, used on purpose.** For example a selection box that settles on the key word of the headline. Use it in the hero, and repeat it only where it means the same thing (for example as the hover state of a work tile).
 - **Reduced motion.** Under `prefers-reduced-motion: reduce`, show everything at once with no movement.
 - **Content without JavaScript.** Items hidden for a reveal must still show if the script fails. Add the hidden state from the script, not from the CSS alone.
 
-Avoid: parallax on every section, cursor-following effects, particle fields, constant ambient loops, scroll-jacking, and text that types itself letter by letter.
+Avoid: parallax on every section, more than two pinned sections, cursor-following effects, particle fields, wheel hijacking or scroll smoothing libraries that fight native scroll, and text that types itself letter by letter.
 
 ## Real product over mockups
 
 - Show the real product: real screenshots, a real terminal command, a real recording, a real output. Crop it tight so the important part reads at phone size.
 - A real screenshot in a thin 1px frame beats a fake browser chrome with three colored dots.
 - Blur or replace private data. Do not invent rows of fake data that look real.
-- Video: short, muted, looping, with `playsinline`, a poster image, and under about 3 MB for anything that autoplays. Link to the full version.
+- Video: short, muted, looping, with `playsinline`, a poster image, and under about 1 MB for anything that autoplays. Open the full version in a player. See "Showing video and work".
 - Never use AI-generated photos of people.
 
 ## Icons and marks
@@ -132,11 +172,17 @@ Every page needs these, or links shared on X, Slack, and iMessage look broken.
 - Check 360, 390, 768, 1024, and 1440. Nothing overflows sideways at 360.
 - The hero claim reads in two to four lines on a phone. Shorten it if it needs more.
 - Side-by-side sections stack on a phone, with the visual under the text.
-- Tap targets are at least 44px. Long commands scroll inside their box, they do not widen the page.
+- Tap targets are at least 44px.
+- Long commands wrap inside their box with a hanging indent (`white-space: pre-wrap; overflow-wrap: anywhere; padding-left: 1.3em; text-indent: -1.3em`). Never show a horizontal scrollbar inside a command box, and never let it widen the page.
 
 ## The footer
 
-- Short: the name, the main links, the license or legal line, and who made it.
+The footer is the last screen. Give it the same care as the hero.
+
+- **Three layers.** A closing line with one action, then the links in two to four labeled groups, then the name as a wordmark across the full width, then a thin base row with the license, who made it, and "Back to top".
+- **The wordmark fits the width exactly.** Measure it once the font has loaded and set the font size so it spans the container. Give it a CSS fallback in `vw`. It can rise into place as the footer enters.
+- **Responsive.** Groups sit side by side on desktop, two columns on a phone, and the last group wraps into one row. Every link is at least 36 px tall, and the base links are 44 px.
+- One line of small links is not a footer. Neither is a dark slab the brief did not ask for.
 - No newsletter box, social icon row, or sitemap unless the brief needs them.
 
 ## Using references without copying
@@ -147,7 +193,7 @@ Every page needs these, or links shared on X, Slack, and iMessage look broken.
 
 ## Anti-patterns to reject on sight
 
-Gradient hero with a glow blob. Pill badge above a centered headline as the only idea. Three identical feature cards with stock icons. A logo wall, a star rating, a user count, or a testimonial that is not real. A stats row of invented numbers. A dark section, a gradient, or a second accent nobody asked for. Uppercase letter-spaced mono labels on every section. Dot grids and particles. A navbar that changes between pages. Big empty gaps. A hero with no product in it. A 4 MB hero image.
+Gradient hero with a glow blob. Pill badge above a centered headline as the only idea. A hero with a code or checklist card and nothing moving. Native video controls on every tile in a grid. A poster frame caught mid-transition. A paragraph under every video. A horizontal scrollbar inside a command box. A footer that is one line of links. A page where nothing happens when you scroll. Three identical feature cards with stock icons. A logo wall, a star rating, a user count, or a testimonial that is not real. A stats row of invented numbers. A dark section, a gradient, or a second accent nobody asked for. Uppercase letter-spaced mono labels on every section. Dot grids and particles. A navbar that changes between pages. Big empty gaps. A hero with no product in it. A 4 MB hero image.
 
 ## Before you ship
 
