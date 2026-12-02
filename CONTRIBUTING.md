@@ -39,6 +39,16 @@ Keep a `SKILL.md` readable in one sitting. Put long material in a `references/` 
 - Say what defect the change prevents, with an example if you can.
 - Do not add a dependency or a build step. These are plain Markdown skills.
 
+## File size
+
+The whole repo is the plugin folder. The Claude plugin directory rejects any file over 5 MiB. Keep every file under that. Re-encode a film before you add it, and check:
+
+```bash
+git ls-files -z | xargs -0 ls -l | awk '$5 > 5242880 {print $5, $9}'
+```
+
+The command must print nothing.
+
 ## License
 
 By contributing, you agree your contribution is licensed under the [MIT License](LICENSE).

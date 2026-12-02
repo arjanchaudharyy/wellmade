@@ -2,7 +2,7 @@
 
 A 55 to 70 second short film. Black and white public-domain archive footage carries the story, intercut with clean dark product diagrams. A narrator speaks over a ticking cinematic score. The product name lands on the music drop.
 
-Reference: [`archive-cinematic-example.mp4`](../../../assets/launch-videos/archive-cinematic-example.mp4) (66.5 s, 1920x1080, 30 fps).
+Reference: [`archive-cinematic-example.mp4`](../../../assets/launch-videos/archive-cinematic-example.mp4) (66.5 s, 30 fps). The film was made at 1920x1080. The copy in this repo is 1280x720, so it stays under the plugin directory's 5 MiB file limit.
 
 <img src="../../../assets/launch-videos/poster-archive-cinematic.png" width="640" alt="A dark frame from the archive cinematic example: four risk-score cards labeled Allow, Limit, Challenge, Block">
 
