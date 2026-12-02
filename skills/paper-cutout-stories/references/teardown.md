@@ -8,46 +8,46 @@ Use this file for rules and numbers only. Do not copy the reel's frames, charact
 
 - Contact sheets at 1 fps (overview), 2 fps (beats), and 10 fps (moves). Full-size stills of key shots.
 - Cuts from `ffmpeg -vf "select='gt(scene,0.3)',showinfo"`, then checked by eye. A lower threshold (0.15) found the dark cut at 51.97 s. The 10 fps strips show a second dark cut at 46.95 s.
-- Voice from `whisper-cli` (large-v3-turbo, `-l hi`), corrected against the burned-in captions. Whisper put words 0.3 to 0.5 s early after pauses, so the times below come from the caption frames.
+- Voice from `whisper-cli` (large-v3-turbo, `-l hi`), checked against the burned-in captions. Whisper put words 0.3 to 0.5 s early after pauses, so the times below come from the caption frames.
 - Caption sync: the frame where the card's ink pixel count rises, against voice onsets from a 10 ms RMS envelope.
 - Loudness from `ffmpeg -af ebur128=peak=true`. Music presence from the side channel (L minus R), because the voice is mono in the centre.
 - Pixel measurements were taken at 720 wide. Multiply by 1.5 for 1080x1920.
 
 ## Beat sheet
 
-Red words are in **bold**. A slash separates cards. Times are shot boundaries.
+Times are shot boundaries. The narration and the caption text are the creator's own words, so this file leaves them out. It keeps the story part, the picture, the caption load, the motion, and the sound.
 
-| Time (s) | VO (Hindi) | VO (English) | Picture | Captions | Motion | Sound |
-| --- | --- | --- | --- | --- | --- | --- |
-| 0.00 to 3.80 | ये पैसा भेजने वाला स्कैनर, किसी के अधूरे प्यार से बना। | This money-sending scanner was born from someone's unfinished love. | Wide chai stall. A vendor puppet pours tea. Tape holds a QR code on the stall. | YE **PAISA** BHEJNE WAALA **SCANNER**, / KISI KE **ADHOORE PYAAR** SE BANA. | Hold 0.75 s, then a crash push into the QR in about 0.5 s. Scan brackets appear on the QR. | Voice starts at 0.75 s. Music low (side channel about -45 dB). |
-| 3.80 to 7.37 | अमेरिका के सबसे बड़े हीरो, जनरल लफ़ायेट की पेंटिंग बनाने के लिए, | To paint America's biggest hero, General Lafayette, | Town square with bunting. A general waves from a stage. A crowd of heads in the foreground. | AMERICA KE SABSE BADE **HERO**, / **GENERAL LAFAYETTE** KI PAINTING / BANANE KE LIYE, EK PAINTER | Arm wave on twos. A name tag drops in. An empty gold frame pops in. | |
-| 7.37 to 9.73 | एक पेंटर को 1,000 डॉलर दिए गए। | a painter was paid 1,000 dollars. | An office. An old man hands a money bag to the young painter, who holds a palette. | KO **1,000 DOLLAR** DIYE GAYE. | A "$1,000" sign grows in over 0.5 s. | |
-| 9.73 to 13.77 | पेंटर बहुत खुश। अभी-अभी बाप बना था, और ऊपर से इतना बड़ा मौका। | The painter was so happy. He had just become a father, and on top of that, such a big chance. | Family portrait at home: wife, two children, painter with the money bag. | PAINTER BOHOT KHUSH. / ABHI-ABHI **BAAP** BANA THA. / AUR UPAR SE ITNA BADA MAUKA. | Heads tilt, a child waves, the painter lifts the bag. Slow push in. | |
-| 13.77 to 16.73 | पर काम था 4 दिन दूर, वॉशिंगटन में। | But the work was 4 days away, in Washington. | Paper map. Pinned paper labels for two cities. A carriage on a dotted route. | PAR KAAM THA **4 DIN** DOOR, / **WASHINGTON** MEIN. | The route draws on behind the carriage in about 1.5 s. A red "4 DIN" rubber stamp slams on. | Music comes up about 10 dB between 15.5 and 16.2 s. |
-| 16.73 to 19.60 | तो बीवी और बच्चों को छोड़ के जाना पड़ा। | So he had to leave his wife and children behind. | House at sunset, sky in flat stripes. The family waves. A carriage waits. | TOH **BIWI** AUR BACHCHON / KO CHHOD KE JAANA PADA. | The carriage leaves. The wife waves on twos. | |
-| 19.60 to 22.50 | काम शुरू ही किया था कि एक चिट्ठी आई। | He had just started the work when a letter came. | A hall with columns. The general sits. The painter points at a portrait on an easel. | KAAM SHURU HI KIYA THA / KI EK **CHITTHI** AAYI. | A hand slides in from the right with a red-sealed letter. | |
-| 22.50 to 25.60 | बीवी बहुत बीमार है। जल्दी घर आओ। | Your wife is very ill. Come home quickly. | Close-up. The painter lowers the letter and shows his face. | **BIWI** BOHOT **BEEMAR** HAI. / JALDI GHAR AAO. | Face swap: shocked (round eyes, open mouth), then sad. | |
-| 25.60 to 28.57 | पर ये चिट्ठी पहुँचने में कई दिन लग गए। | But this letter took many days to arrive. | A rider on a road. Sun, then dusk, then night. | PAR YE **CHITTHI** PAHUNCHNE / MEIN HI **KAI DIN** LAG GAYE. | The sky changes in place. Calendar pages fly across the frame. | |
-| 28.57 to 31.23 | वो जितनी जल्दी हो सका, घर पहुँचा। | He came home as fast as he could. | Night, rain. The rider gallops close to camera. Two shots. | WOH JITNI JALDI HO / SAKA GHAR PAHUNCHA. | Horse legs are separate pieces, on twos. Rain layer on ones. | |
-| 31.23 to 32.33 | पर जब तक वो पहुँचा, | But by the time he arrived, | A grey house. He stands at the gate with the horse. | PAR JAB TAK WOH PAHUNCHA, | Hold. | |
-| 32.33 to 34.10 | सब ख़त्म हो चुका था। | it was all over. | An empty room: an empty rocking chair with a shawl, a cold fireplace, a small portrait, a candle. | SAB KHATAM HO CHUKA THA. | Slow push. | |
-| 34.10 to 36.40 | बीवी चल बसी थी, | His wife had passed away, | Close on the portrait of the wife, a candle below it. | **BIWI CHAL BASI THI.** (all red) | Light change: the candle glow dies and the room goes cold blue in about 1 s. | |
-| 36.40 to 42.03 | और दफ़नाए हुए भी कई दिन हो चुके थे। आख़िरी बार देखना भी नसीब नहीं हुआ। वो टूट गया। | And she had been buried for days. He did not even get to see her one last time. He broke. | Graveyard in rain. A tombstone with initials. He walks in and reaches out, a tear on his cheek. | AUR **DAFNAAYE** HUE BHI / **KAI DIN** HO CHUKE THE. / AAKHRI BAAR DEKHNA / BHI **NASEEB** NAHI HUA. / WOH **TOOT** GAYA. | Walk on twos. On "TOOT" (41.2 s) the frame tears down the middle. The dark gap opens to about 35% of the width in 0.7 s, then a hard cut. | |
-| 42.03 to 44.10 | काश चिट्ठी टाइम पर मिल जाती। | If only the letter had arrived on time. | The crumpled letter with its red seal on wet ground by the grave. | **KAASH CHITTHI** / TIME PAR MIL JAATI. | Slow push. | |
-| 44.10 to 46.95 | कहते हैं, इसी दर्द ने उसे चैन से बैठने नहीं दिया। | They say this very pain never let him rest. | A night study: clock, window with moon, candle. He writes, then holds his head. | KEHTE HAIN ISI **DARD** NE / CHAIN SE BAITHNE NAHI DIYA. | Push about 6% in 2.6 s. Arm to head on twos. | |
-| 46.95 to 51.97 | सालों वो लगा पड़ा रहा, एक ऐसी चीज़ बनाने में जिससे ख़बर दूर तक तुरंत पहुँच जाए, | For years he kept at it, to build something that could carry news far, instantly, | A workshop. A wall calendar, notes pinned on the wall, a window, batteries, a magnet, a device. | **SAALON** WOH LAGA PADA RAHA, / AISI CHEEZ BANANE MEIN JISSE KHABAR / DOOR TAK **TURANT** PAHUNCH JAAYE. | Date flip: 1826, 1830, 1835, 1837, 1844, one change every 0.5 to 1 s. The window goes day and night. Notes pile up. | |
-| 51.97 to 53.17 | ताकि फिर कभी | so that never again | The desk, wider. A wire runs from the device out of the frame. | TAAKI PHIR / KABHI KISI KI | A spark runs along the wire. | |
-| 53.17 to 55.40 | किसी की ख़बर देर से न पहुँचे। | would anyone's news arrive late. | Night field. Telegraph poles go back to the horizon. | KHABAR DER SE NA PAHUNCHE. | A light pulse runs along the wire. | |
-| 55.40 to 60.13 | जो ख़बर 4 दिन में पहुँचती थी, वो अब उसकी वजह से 4 सेकंड में पहुँचने लगी। | News that took 4 days now arrived in 4 seconds, because of him. | The same map as 13.77 s (callback). | JO KHABAR **4 DIN** MEIN PAHUNCHTI / THI, WOH AB USKI WAJAH / SE **4 SECOND** MEIN PAHUNCHNE LAGI. | Poles draw on along the route. A red line strikes the "4 DIN" stamp. A stopwatch and a "4 SECOND" sticker pop in. | |
-| 60.13 to 62.45 | इसी पेंटर का नाम था... | This painter's name was... | A dark stage. A spotlight falls on a curtain. | ISI PAINTER KA NAAM THA... | Hold, then a fade to a red glow. | |
-| 62.45 to 63.83 | सैमुअल मोर्स। | Samuel Morse. | A circus poster with mustard and teal rays. The old hero stands in front. | **SAMUEL MORSE.** (all red) | Title letters slam in one by one with confetti. | Assumed hit on the reveal (not verified). |
-| 63.83 to 65.97 | जिसने बनाया मोर्स कोड। | who created Morse code. | The old hero at a telegraph key. Paper tape runs out. | JISNE BANAYA **MORSE CODE**. | A dot and a dash pop in above. | |
-| 65.97 to 71.00 | मोर्स कोड था डॉट और डैश। उसको लंबी लकीरों में खींचने से ही बन गया बारकोड। | Morse code was dots and dashes. Stretching them into long lines made the barcode. | Sand on a beach. A finger draws dots and dashes. | **MORSE CODE** THA **DOT** AUR **DASH**. / USKO LAMBI LAKEERON / KHEENCHNE SE HI BAN GAYA **BARCODE**. | The marks stretch down into long lines. A barcode label slides in over them. | |
-| 71.00 to 73.53 | हर चीज़ में, जो आज छपा हुआ है। | printed on everything today. | A conveyor belt. A press stamps a barcode on a milk carton, a book, a pill box. | HAR **CHEEZ** MEIN JO AAJ / CHHAPA HUA HAI. | The belt scrolls. The press comes down on each item. | |
-| 73.53 to 76.93 | सालों बाद यही बारकोड बेहतर होके बना QR कोड। | Years later this barcode got better and became the QR code. | A barcode card on teal. | **SAALON** BAAD YAHI **BARCODE** / BEHTAR HOKE BANA **QR CODE**. | The barcode breaks into squares and becomes a QR in about 0.6 s. Scan brackets appear. | |
-| 76.93 to 79.73 | पेमेंट्स, मूवी टिकट्स, फ़्लाइट, बोर्डिंग पास, | Payments, movie tickets, flights, boarding passes, | Four shots: a phone pays at a tea stall, a cinema ticket with popcorn, a paper plane over a city, a boarding pass. | PAYMENTS, MOVIE TICKETS, FLIGHT, / BOARDING PASS, | Shots of 0.47 to 0.93 s. Slide and push transitions with a paper edge. | |
-| 79.73 to 83.20 | यही QR, जिससे आज पूरी दुनिया चलती है। | this same QR, that runs the whole world today. | A busy street of bright shops. QR codes pop onto every shop. | YAHI **QR** JISSE / AAJ PURI **DUNIYA** CHALTI HAI. | Pops on the words. | |
-| 83.20 to 88.88 | और ये सब शुरू हुआ, जब एक आदमी ने अपनी दुनिया खोकर, पूरी दुनिया बदलने की ठान ली। | And all this began when a man lost his own world, and decided to change the whole world. | The QR card rips in two and shows the night study: the young painter, the wife's portrait on the wall, the moon. | AUR YE SAB SHURU HUA, JAB EK AADMI / NE APNI **DUNIYA** KHOKAR, PURI / **DUNIYA** BADALNE KI THAAN LI. | Rip in 0.3 s. Light change: blue night to warm gold in about 2 s. The portrait glows. He stands tall. The video ends on the picture, with no end card. | Music drops out from 84.75 to 85.35 s, before "duniya". |
+| Time (s) | Part | Picture | Caption cards | Motion | Sound |
+| --- | --- | --- | --- | --- | --- |
+| 0.00 to 3.80 | 1 hook | Wide chai stall. A vendor puppet pours tea. Tape holds a QR code on the stall. | 2 cards, 11 words, 4 red | Hold 0.75 s, then a crash push into the QR in about 0.5 s. Scan brackets appear on the QR. | Voice starts at 0.75 s. Music low (side channel about -45 dB). |
+| 3.80 to 7.37 | 1 hook | Town square with bunting. A general waves from a stage. A crowd of heads in the foreground. | 3 cards, 14 words, 3 red | Arm wave on twos. A name tag drops in. An empty gold frame pops in. |  |
+| 7.37 to 9.73 | 2 past | An office. An old man hands a money bag to the young painter, who holds a palette. | 1 card, 5 words, 2 red | A "$1,000" sign grows in over 0.5 s. |  |
+| 9.73 to 13.77 | 2 past | Family portrait at home: wife, two children, painter with the money bag. | 3 cards, 13 words, 1 red | Heads tilt, a child waves, the painter lifts the bag. Slow push in. |  |
+| 13.77 to 16.73 | 2 past | Paper map. Pinned paper labels for two cities. A carriage on a dotted route. | 2 cards, 8 words, 3 red | The route draws on behind the carriage in about 1.5 s. A red "4 DIN" rubber stamp slams on. | Music comes up about 10 dB between 15.5 and 16.2 s. |
+| 16.73 to 19.60 | 2 past | House at sunset, sky in flat stripes. The family waves. A carriage waits. | 2 cards, 9 words, 1 red | The carriage leaves. The wife waves on twos. |  |
+| 19.60 to 22.50 | 2 past | A hall with columns. The general sits. The painter points at a portrait on an easel. | 2 cards, 9 words, 1 red | A hand slides in from the right with a red-sealed letter. |  |
+| 22.50 to 25.60 | 2 past | Close-up. The painter lowers the letter and shows his face. | 2 cards, 7 words, 2 red | Face swap: shocked (round eyes, open mouth), then sad. |  |
+| 25.60 to 28.57 | 2 past | A rider on a road. Sun, then dusk, then night. | 2 cards, 10 words, 3 red | The sky changes in place. Calendar pages fly across the frame. |  |
+| 28.57 to 31.23 | 2 past | Night, rain. The rider gallops close to camera. Two shots. | 2 cards, 7 words, 0 red | Horse legs are separate pieces, on twos. Rain layer on ones. |  |
+| 31.23 to 32.33 | 2 past | A grey house. He stands at the gate with the horse. | 1 card, 5 words, 0 red | Hold. |  |
+| 32.33 to 34.10 | 2 past | An empty room: an empty rocking chair with a shawl, a cold fireplace, a small portrait, a candle. | 1 card, 5 words, 0 red | Slow push. |  |
+| 34.10 to 36.40 | 2 past | Close on the portrait of the wife, a candle below it. | 1 card, 4 words, 4 red (all red) | Light change: the candle glow dies and the room goes cold blue in about 1 s. |  |
+| 36.40 to 42.03 | 2 past | Graveyard in rain. A tombstone with initials. He walks in and reaches out, a tear on his cheek. | 5 cards, 19 words, 5 red | Walk on twos. On "TOOT" (41.2 s) the frame tears down the middle. The dark gap opens to about 35% of the width in 0.7 s, then a hard cut. |  |
+| 42.03 to 44.10 | 2 past | The crumpled letter with its red seal on wet ground by the grave. | 2 cards, 6 words, 2 red | Slow push. |  |
+| 44.10 to 46.95 | 3 turn | A night study: clock, window with moon, candle. He writes, then holds his head. | 2 cards, 10 words, 1 red | Push about 6% in 2.6 s. Arm to head on twos. |  |
+| 46.95 to 51.97 | 3 turn | A workshop. A wall calendar, notes pinned on the wall, a window, batteries, a magnet, a device. | 3 cards, 16 words, 2 red | Date flip: 1826, 1830, 1835, 1837, 1844, one change every 0.5 to 1 s. The window goes day and night. Notes pile up. |  |
+| 51.97 to 53.17 | 3 turn | The desk, wider. A wire runs from the device out of the frame. | 2 cards, 5 words, 0 red | A spark runs along the wire. |  |
+| 53.17 to 55.40 | 3 turn | Night field. Telegraph poles go back to the horizon. | 1 card, 5 words, 0 red | A light pulse runs along the wire. |  |
+| 55.40 to 60.13 | 3 turn | The same map as 13.77 s (callback). | 3 cards, 17 words, 4 red | Poles draw on along the route. A red line strikes the "4 DIN" stamp. A stopwatch and a "4 SECOND" sticker pop in. |  |
+| 60.13 to 62.45 | 4 chain | A dark stage. A spotlight falls on a curtain. | 1 card, 5 words, 0 red | Hold, then a fade to a red glow. |  |
+| 62.45 to 63.83 | 4 chain | A circus poster with mustard and teal rays. The old hero stands in front. | 1 card, 2 words, 2 red (all red) | Title letters slam in one by one with confetti. | Assumed hit on the reveal (not verified). |
+| 63.83 to 65.97 | 4 chain | The old hero at a telegraph key. Paper tape runs out. | 1 card, 4 words, 2 red | A dot and a dash pop in above. |  |
+| 65.97 to 71.00 | 4 chain | Sand on a beach. A finger draws dots and dashes. | 3 cards, 15 words, 5 red | The marks stretch down into long lines. A barcode label slides in over them. |  |
+| 71.00 to 73.53 | 4 chain | A conveyor belt. A press stamps a barcode on a milk carton, a book, a pill box. | 2 cards, 8 words, 1 red | The belt scrolls. The press comes down on each item. |  |
+| 73.53 to 76.93 | 4 chain | A barcode card on teal. | 2 cards, 9 words, 4 red | The barcode breaks into squares and becomes a QR in about 0.6 s. Scan brackets appear. |  |
+| 76.93 to 79.73 | 4 chain | Four shots: a phone pays at a tea stall, a cinema ticket with popcorn, a paper plane over a city, a boarding pass. | 2 cards, 6 words, 0 red | Shots of 0.47 to 0.93 s. Slide and push transitions with a paper edge. |  |
+| 79.73 to 83.20 | 4 chain | A busy street of bright shops. QR codes pop onto every shop. | 2 cards, 8 words, 2 red | Pops on the words. |  |
+| 83.20 to 88.88 | 5 payoff | The QR card rips in two and shows the night study: the young painter, the wife's portrait on the wall, the moon. | 3 cards, 18 words, 2 red | Rip in 0.3 s. Light change: blue night to warm gold in about 2 s. The portrait glows. He stands tall. The video ends on the picture, with no end card. | Music drops out from 84.75 to 85.35 s, before the key word of the last line. |
 
 ## The extracted system
 
@@ -124,7 +124,7 @@ The past uses browns and greys. The present uses teal, mustard, and bright shop 
 ### Transitions
 
 - Hard cut: about 24 of the 32 shot changes.
-- Paper tear: once, on "TOOT" (he broke), 41.2 to 42.03 s.
+- Paper tear: once, on the heartbreak word, 41.2 to 42.03 s.
 - Rip apart: once, from the QR to the final scene, 83.1 to 83.4 s.
 - Slide or push with a paper edge: only in the list montage, 76.9 to 79.7 s.
 - Fade through dark: once, into the name reveal, 62.2 to 62.45 s.
@@ -144,7 +144,7 @@ Measured:
 - Integrated loudness -14.1 LUFS. Loudness range 3.3 LU. True peak -0.6 dBFS. Aim at -1 dBTP or lower in your own mix.
 - The voice is mono in the centre. The side channel sits 17 dB under the mid channel over the whole reel.
 - The music (side channel) is about -45 dB for the hook and the setup. It comes up about 10 dB between 15.5 and 16.2 s, on the separation.
-- The music drops out for 0.6 s, from 84.75 to 85.35 s, inside the payoff line, on "ne apni" and just before the first "duniya".
+- The music drops out for 0.6 s, from 84.75 to 85.35 s, inside the payoff line, just before its key word.
 - About six clear side-channel onsets (near 1.9, 2.35, 5.4, 5.9, 20.7, 35.8 s).
 
 Not verified, because an agent cannot hear: the instruments, the genre, and the exact effects. Listen before you copy any sound idea.

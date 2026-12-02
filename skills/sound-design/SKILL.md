@@ -65,13 +65,13 @@ Pick the palette of the style. `tools/sound.py sfx --style <name>` makes all of 
 | `hand` (hand-drawn animation) | hit, riser, flash, scribble, whoosh |
 | `launch` (product launch films) | tick, whoosh, hit, riser, pop |
 
-For a new kind, write the prompt yourself: `python3 tools/sound.py one <kind> "<prompt>" --dur 1.2`. See `references/prompts.md` for how to write prompts that come back clean.
+For a new kind, write the prompt yourself: `uv run --with numpy python tools/sound.py one <kind> "<prompt>" --dur 1.2`. See `references/prompts.md` for how to write prompts that come back clean.
 
 ## Music
 
 - **One bed per video.** Change the music only at a big structural turn.
 - **Match the cut to the music.** If the music has a hit, put the turn of the story on it.
-- **Generate it or license it.** `python3 tools/sound.py music "<prompt>" --len 24` makes an original track with ElevenLabs. Ask for "no vocals", a tempo, the instruments, and the arc ("builds to a hit at 3 s, then a long decay").
+- **Generate it or license it.** `uv run --with numpy python tools/sound.py music "<prompt>" --len 24` makes an original track with ElevenLabs. Ask for "no vocals", a tempo, the instruments, and the arc ("builds to a hit at 3 s, then a long decay").
 - **Never use a famous song.** The platform mutes the video or blocks it.
 - `mix.py --music-db -17` sets the bed level under a voice. With no voice, use about -8.
 
@@ -92,10 +92,10 @@ They live in `skills/collage-reels/template/tools/` and work in any copy of the 
 
 ```bash
 export ELEVENLABS_API_KEY=...                         # from your shell profile or a .env outside the repo
-python3 tools/sound.py sfx --style collage --takes 3  # the palette -> sfx/<kind>-<n>.wav and sfx/index.json
-python3 tools/sound.py one hit "deep soft boom, short tail" --dur 1.5
-python3 tools/sound.py music "bright indie pop, 115 bpm, no vocals" --len 24
-python3 tools/sound.py list                           # index your own sfx/<kind>-<n>.wav files
+uv run --with numpy python tools/sound.py sfx --style collage --takes 3  # the palette -> sfx/<kind>-<n>.wav and sfx/index.json
+uv run --with numpy python tools/sound.py one hit "deep soft boom, short tail" --dur 1.5
+uv run --with numpy python tools/sound.py music "bright indie pop, 115 bpm, no vocals" --len 24
+uv run --with numpy python tools/sound.py list                           # index your own sfx/<kind>-<n>.wav files
 uv run --with numpy --with scipy --with soundfile python tools/mix.py --music music/track.mp3
 sh tools/export.sh ~/Desktop/reel.mp4                 # -14 LUFS, -1.5 dBTP, AAC 48 kHz
 ```

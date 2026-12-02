@@ -15,7 +15,7 @@ The numbers in this skill come from a frame-by-frame teardown of one reference r
 
 Use it when:
 - The story has a person, a loss or a struggle, and a thing we use today.
-- The viewer knows the object but not the story behind it ("this QR code came from a broken heart").
+- The viewer knows the object but not the story behind it ("this everyday object came from one person's loss").
 - You have no footage. Everything is drawn, so any century and any place is possible.
 - The brand wants warmth and trust, not hype.
 
@@ -34,7 +34,7 @@ Every story in this style has five parts. The times are from the 89 s reference.
 | 2. The past story | 45% (4 to 44 s) | A painter gets his big job, leaves his family, his wife dies, the letter is too slow | A person, a joy, a separation, a loss. Keep it concrete: one letter, one grave. |
 | 3. The turn | 18% (44 to 60 s) | His pain makes him build the telegraph. "4 days" becomes "4 seconds". | The person turns the loss into work. Call back an earlier image (the same map). |
 | 4. The chain to the present | 27% (60 to 83 s) | The name reveal, then Morse code, barcode, QR code, payments | Each link is one shot and one sentence. Speed up here. |
-| 5. Emotional payoff | 6% (83 to 89 s) | "He lost his own world and decided to change the whole world." | Go back to the person. One line. Light changes. No logo card. |
+| 5. Emotional payoff | 6% (83 to 89 s) | One line back on the painter: his own loss changed how everyone sends news. | Go back to the person. One line. Light changes. No logo card. |
 
 Rules for the story:
 - **Hide the name until the turn.** Call the hero "a painter" until 60 s. The name reveal is a beat with its own shot.

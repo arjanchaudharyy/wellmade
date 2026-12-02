@@ -112,6 +112,8 @@ Vertical 9:16, at least 1350x2400.
 
 6. Animate with keyframed rotations, held on twos. Idle sway is 1 to 3 degrees. A gesture is 20 to 60 degrees.
 
+The rig file is a record for you and for other tools. The shared reel engine does not read it. For the engine, export each part on one shared canvas (the whole character's size), so every part lines up at the same `x`, `y`, and `w`. Convert each pivot to a percent of that canvas and use it as the part's `origin`. The engine has no parent links: a forearm does not follow the upper arm. Use one-piece arms, or move linked parts with the same keys. See "Puppets" in `skills/collage-reels/references/reel-json.md`.
+
 ## 6. Image-to-video or code
 
 | Use code | Use image-to-video |
@@ -133,7 +135,7 @@ Rules for image-to-video clips:
 - Use a voice provider with multilingual voices and timestamps. ElevenLabs works. Read its current docs for the model that supports your language and for the endpoint that returns timing.
 - The timing often comes per character. Group characters into words, and keep `{ "w", "s", "e" }` for each word in seconds.
 - **Two texts, one word list.** For Hindi, write the spoken text in Devanagari for the right pronunciation. Write the caption text in romanized capitals. Keep both as a two-column list, one row for each word, so each caption word gets its spoken time. Write the romanized column into a copy of `words.json` with the same times (see `build.md`).
-- Spell names the way they sound. Use an ellipsis for the pause before the name reveal ("इसी पेंटर का नाम था...").
+- Spell names the way they sound. Use an ellipsis for the pause before the name reveal (for example "उसका नाम था...", "her name was...").
 - Ask for a calm, close, slightly sad read. Pace with punctuation, not the speed setting.
 - Generate three takes of the full script. Let a human choose by ear.
 - If a person records the voice instead, align it with a word-level recognizer. Check the times against the waveform. In the reference test, whisper put words 0.3 to 0.5 s early after pauses. Move each word that follows a pause to the energy onset.

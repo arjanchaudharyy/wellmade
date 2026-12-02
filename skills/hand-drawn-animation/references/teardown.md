@@ -2,7 +2,7 @@
 
 This file records what one reference video does, frame by frame. Use the numbers as targets. Do not copy the art.
 
-- **Reference:** a hand-drawn 2D animation of Lakhey at Indra Jatra (Kathmandu). The end card credits the artist as `pukar._joshi`.
+- **Reference:** a hand-drawn 2D animation of Lakhey at Indra Jatra (Kathmandu). The end card credits the artist by their handle. This file leaves the handle out.
 - **Rights:** the video belongs to its artist. This repo keeps no frame, still, or trace of it. Only the measurements are here.
 - **File:** 720x1280, H.264, 30 fps constant, 577 frames, 19.23 s. AAC stereo, 44.1 kHz.
 - **Method:** all 577 frames were extracted. Contact sheets were made at 6 fps and at 30 fps. Frame differences, k-means colour, block matching, and ffmpeg `ebur128` gave the numbers. `whisper-cli` (large-v3-turbo) gave the transcript.
@@ -24,7 +24,7 @@ Times are in seconds. Frame numbers start at f0. "Threes" means one new drawing 
 | 9 | 12.63-12.80 | f380-f383 | Red hold. | Flat red. | Still. | Hold. | |
 | 10 | 12.80-15.60 | f384-f468 | **Title.** "Lakhey" in hand lettering. | Gold `#e6c353` letters built from vertical hatch strokes. 64% of the picture width. | **Fades in** whole over 0.70 s (12.80-13.50). Holds with a 4-drawing boil to 15.00. Then **erodes**: hatch strokes drop out until nothing is left (15.00-15.60). It does not write on stroke by stroke. | Threes. Loop period 0.40 s. | The track decays to -18 to -20 dBFS. |
 | 11 | 15.60-16.10 | f469-f482 | Red hold. | Flat red. | Still. | Hold. | |
-| 12 | 16.10-19.23 | f483-f576 | **Credit.** "Animation / by: / pukar._joshi" and a small doodle self-portrait. | Thin orange-gold marker line, about `#e4a83d`. Spans 82% of the picture width. | Fades in whole over 0.50 s. Holds 2.6 s to the last frame with a 4-drawing boil. | Threes. Loop period 0.40 s. | About -20 dBFS. No fade-out. The sound stops with the picture. |
+| 12 | 16.10-19.23 | f483-f576 | **Credit.** "Animation / by: / <the artist's handle>" and a small doodle self-portrait. | Thin orange-gold marker line, about `#e4a83d`. Spans 82% of the picture width. | Fades in whole over 0.50 s. Holds 2.6 s to the last frame with a 4-drawing boil. | Threes. Loop period 0.40 s. | About -20 dBFS. No fade-out. The sound stops with the picture. |
 
 ### Time budget
 

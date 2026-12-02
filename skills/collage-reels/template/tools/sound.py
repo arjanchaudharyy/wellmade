@@ -1,13 +1,13 @@
 """Real sound effects and a music bed from ElevenLabs, made ready for tools/mix.py. Needs ELEVENLABS_API_KEY.
 
-    python3 tools/sound.py sfx --style collage [--takes 3] [--force]     # the palette for a style -> sfx/<kind>-<n>.wav
-    python3 tools/sound.py one hit "deep cinematic boom, short" --dur 1.5  # one custom kind -> sfx/hit-<n>.wav
-    python3 tools/sound.py music "bright lo-fi pop, 112 bpm, no vocals" --len 24 [--out music/track.mp3]
-    python3 tools/sound.py list                                           # what is in sfx/
+    uv run --with numpy python tools/sound.py sfx --style collage [--takes 3] [--force]     # the palette for a style -> sfx/<kind>-<n>.wav
+    uv run --with numpy python tools/sound.py one hit "deep cinematic boom, short" --dur 1.5  # one custom kind -> sfx/hit-<n>.wav
+    uv run --with numpy python tools/sound.py music "bright lo-fi pop, 112 bpm, no vocals" --len 24 [--out music/track.mp3]
+    uv run --with numpy python tools/sound.py list                                           # what is in sfx/
 
 Every take is cut to its first sound, faded at the end, and set to a peak of -1 dBFS. sfx/index.json records where each
 take peaks, so mix.py can put the peak of a whoosh exactly on the cut. Existing takes are kept unless you pass --force.
-Your own files work too: drop sfx/<kind>-<n>.wav in by hand and run `python3 tools/sound.py list` to index them.
+Your own files work too: drop sfx/<kind>-<n>.wav in by hand and run `uv run --with numpy python tools/sound.py list` to index them.
 """
 import json, os, subprocess, sys, urllib.request
 import numpy as np

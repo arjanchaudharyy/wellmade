@@ -7,7 +7,7 @@ description: Plan, generate, animate, assemble, and post a short hand-drawn 2D a
 
 A hand-drawn short works because it looks made by a person. Every drawing holds for a few frames, every line breathes, and the timing has a pulse. Most AI-made "animation" fails in the opposite ways. Motion is smooth at 30 fps, so it looks like software. Lines swim and faces morph between frames. Every shot moves the same amount. The subject, often a sacred or cultural one, turns into a generic monster.
 
-This skill is the method that avoids that. It comes from a frame-by-frame teardown of one reference: a 19 s hand-drawn animation of Lakhey at Indra Jatra (Kathmandu) by the artist `pukar._joshi`. That video is the artist's work. Use its numbers, not its art. See `references/teardown.md`.
+This skill is the method that avoids that. It comes from a frame-by-frame teardown of one reference: a 19 s hand-drawn animation of Lakhey at Indra Jatra (Kathmandu) by an independent artist. That video is the artist's work. Use its numbers, not its art. See `references/teardown.md`.
 
 ## When to use this style
 

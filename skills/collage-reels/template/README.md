@@ -61,8 +61,8 @@ This puts every scene and item on its word and writes `src/plan.json`. It stops 
 **5. Make the sound.** Real effects and a music bed (see the `sound-design` skill):
 
 ```bash
-python3 tools/sound.py sfx --style collage --takes 3     # or paper, hand, launch
-python3 tools/sound.py music "bright indie pop, 115 bpm, no vocals" --len 24
+uv run --with numpy python tools/sound.py sfx --style collage --takes 3     # or paper, hand, launch
+uv run --with numpy python tools/sound.py music "bright indie pop, 115 bpm, no vocals" --len 24
 ```
 
 Listen to every take. Delete the bad ones. With no `sfx/` folder, `mix.py` falls back to simple synthesized effects.
@@ -106,7 +106,7 @@ The wellmade reel uses these files:
 
 The two story examples use plain placeholder shapes. Run `uv run --with pillow python examples/make_story_assets.py` first. Replace the shapes with real art.
 
-All three exported at -14 to -14.7 LUFS with a true peak near -1.4 dBTP. A 20 s reel renders in about 2 minutes on an M-series Mac.
+All three exported between -14.0 and -14.7 LUFS, with true peaks between -1.4 and -4.8 dBTP. A 20 s reel renders in about 2 minutes on an M-series Mac.
 
 ## Files
 

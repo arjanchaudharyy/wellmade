@@ -101,7 +101,7 @@ for c in P.get("sfx", []):
     if k in SYNTH: place(SYNTH[k](c) * db(-6), c["t"] - (0.26 if k == "whoosh" else 0)); continue
     missing.add(k)
 fx *= db(arg("--fx-db", 0.0))
-if missing: print(f"no samples and no synth for: {', '.join(sorted(missing))}. Make them: python3 tools/sound.py one <kind> \"<prompt>\"")
+if missing: print(f"no samples and no synth for: {', '.join(sorted(missing))}. Make them: uv run --with numpy python tools/sound.py one <kind> \"<prompt>\"")
 print(f"{used} cues used real samples" if used else "no sfx/index.json: using synthesized effects. Run tools/sound.py sfx for real ones.")
 
 voice = fit(load("public/voice.wav")) if P.get("voice") else np.zeros((N, 2), np.float32)

@@ -42,7 +42,7 @@ Read the style guide for the one you pick:
 3. **Voice and timing.** Generate the narration with word-level timestamps. Those timestamps drive every cut, caption, and sound. Picture follows voice, never the reverse.
 4. **Beat sheet.** Turn the timed script into scenes with start times: hook, problem, turn, reveal, proof, end card. Mark the one moment of change; the music drops there.
 5. **Build the picture.** Code-driven (Remotion, or an HTML timeline rendered frame by frame) so every frame is exact and re-renders are cheap. See `references/pipeline.md`.
-6. **Score and sound.** One music bed, mapped so its drop lands on the moment of change. A few signature effects, not one per cut. See `references/sound-design.md`.
+6. **Score and sound.** One music bed, mapped so its drop lands on the moment of change. A few signature effects, not one per cut. See `references/sound-design.md`. For generated effects with several takes and peak alignment, see the `sound-design` skill.
 7. **Mix and export.** Normalize, duck, master to about -14 LUFS, mux video and audio explicitly, tag the color space.
 8. **Audit, then fix.** Contact sheets every half second, a quiet-stretch scan of the mix, a caption-overlap check, a loudness check. See `references/quality-checklist.md`.
 9. **Get a human ear.** You cannot judge a voice or a score by metadata alone. Always give the team two takes to choose by ear.
