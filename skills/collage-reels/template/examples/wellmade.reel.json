@@ -1,0 +1,490 @@
+{
+ "tail": 1.8,
+ "scenes": [
+  {
+   "bg": "paper",
+   "items": [
+    {
+     "kind": "hand",
+     "text": "this is",
+     "at": "this",
+     "x": 110,
+     "y": 330,
+     "size": 96
+    },
+    {
+     "kind": "display",
+     "text": "wellmade.",
+     "at": "wellmade",
+     "x": 90,
+     "y": 470,
+     "size": 210
+    },
+    {
+     "kind": "sticker",
+     "src": "astronaut.png",
+     "at": "this",
+     "x": 560,
+     "y": 1260,
+     "w": 470,
+     "rot": -4
+    },
+    {
+     "kind": "doodle",
+     "shape": "underline",
+     "at": "wellmade",
+     "delay": 0.35,
+     "x": 470,
+     "y": 590,
+     "w": 700
+    }
+   ]
+  },
+  {
+   "from": "it's a set",
+   "bg": "gingham",
+   "in": "whip-left",
+   "items": [
+    {
+     "kind": "serif",
+     "text": "a set of skills",
+     "at": "a set",
+     "sync": true,
+     "x": 80,
+     "y": 230,
+     "size": 104
+    },
+    {
+     "kind": "display",
+     "text": "for agents",
+     "at": "coding",
+     "x": 70,
+     "y": 360,
+     "size": 150
+    },
+    {
+     "kind": "sticker",
+     "src": "astronaut-body.png",
+     "head": {
+      "src": "astronaut-head.png",
+      "scale": 1.5
+     },
+     "at": "skills",
+     "x": 880,
+     "y": 640,
+     "w": 230,
+     "rot": 6
+    },
+    {
+     "kind": "card",
+     "src": "gpu.png",
+     "at": "coding",
+     "x": 400,
+     "y": 960,
+     "w": 640,
+     "rot": -5
+    },
+    {
+     "kind": "card",
+     "src": "pricing.png",
+     "at": "agents",
+     "x": 680,
+     "y": 1380,
+     "w": 620,
+     "rot": 4
+    }
+   ]
+  },
+  {
+   "from": "design",
+   "bg": "paper",
+   "in": "pop",
+   "items": [
+    {
+     "kind": "sticker",
+     "src": "astronaut-head.png",
+     "at": "design",
+     "x": 540,
+     "y": 900,
+     "w": 440,
+     "still": false
+    },
+    {
+     "kind": "note",
+     "text": "design",
+     "at": "design",
+     "x": 230,
+     "y": 420,
+     "rot": -6,
+     "color": "yellow"
+    },
+    {
+     "kind": "note",
+     "text": "interfaces",
+     "at": "interfaces",
+     "x": 820,
+     "y": 400,
+     "rot": 5,
+     "color": "pink"
+    },
+    {
+     "kind": "note",
+     "text": "writing",
+     "at": "writing",
+     "x": 170,
+     "y": 760,
+     "rot": 4,
+     "color": "blue"
+    },
+    {
+     "kind": "note",
+     "text": "testing",
+     "at": "testing",
+     "x": 900,
+     "y": 760,
+     "rot": -4,
+     "color": "green"
+    },
+    {
+     "kind": "note",
+     "text": "backend",
+     "at": "backend",
+     "x": 260,
+     "y": 1130,
+     "rot": -3,
+     "color": "orange"
+    },
+    {
+     "kind": "note",
+     "text": "shipping",
+     "at": "shipping",
+     "x": 840,
+     "y": 1150,
+     "rot": 6,
+     "color": "yellow"
+    },
+    {
+     "kind": "display",
+     "text": "way too many",
+     "at": "way",
+     "sync": true,
+     "align": "center",
+     "x": 540,
+     "y": 1330,
+     "size": 120
+    },
+    {
+     "kind": "serif",
+     "text": "at once.",
+     "at": "at once",
+     "align": "center",
+     "x": 540,
+     "y": 1460,
+     "size": 100
+    },
+    {
+     "kind": "counter",
+     "label": "skills open",
+     "at": "design",
+     "x": 540,
+     "y": 1640
+    }
+   ]
+  },
+  {
+   "from": "it edits",
+   "bg": {
+    "kind": "dark",
+    "film": true
+   },
+   "in": "whip-up",
+   "items": [
+    {
+     "kind": "serif",
+     "text": "it edits",
+     "at": "it edits",
+     "sync": true,
+     "align": "center",
+     "x": 540,
+     "y": 860,
+     "size": 110,
+     "color": "cream",
+     "italic": true
+    },
+    {
+     "kind": "display",
+     "text": "videos",
+     "at": "videos",
+     "align": "center",
+     "x": 540,
+     "y": 1010,
+     "size": 190,
+     "color": "yellow",
+     "shadow": "#7a4b00"
+    }
+   ]
+  },
+  {
+   "from": "like this",
+   "bg": {
+    "kind": "dark"
+   },
+   "in": "whip-left",
+   "items": [
+    {
+     "kind": "hand",
+     "text": "like this",
+     "at": "like this",
+     "x": 120,
+     "y": 250,
+     "size": 90,
+     "color": "yellow"
+    },
+    {
+     "kind": "window",
+     "src": "poster-motion-graphics-short.png",
+     "title": "launch_final_v12",
+     "tracks": true,
+     "at": "like",
+     "x": 540,
+     "y": 720,
+     "w": 900,
+     "rot": -2
+    },
+    {
+     "kind": "card",
+     "src": "poster-archive-cinematic.png",
+     "polaroid": true,
+     "caption": "and this",
+     "at": "and this",
+     "x": 330,
+     "y": 1350,
+     "w": 500,
+     "rot": -7
+    },
+    {
+     "kind": "card",
+     "src": "poster-motion-graphics.png",
+     "polaroid": true,
+     "caption": "and this!",
+     "at": "and this#2",
+     "x": 760,
+     "y": 1480,
+     "w": 500,
+     "rot": 6
+    },
+    {
+     "kind": "doodle",
+     "shape": "arrow",
+     "at": "and this#2",
+     "delay": 0.2,
+     "x": 820,
+     "y": 1150,
+     "w": 170,
+     "color": "yellow",
+     "rot": 70
+    }
+   ]
+  },
+  {
+   "from": "it works",
+   "bg": "butter",
+   "in": "whip-right",
+   "items": [
+    {
+     "kind": "serif",
+     "text": "it works in",
+     "at": "it works",
+     "sync": true,
+     "x": 90,
+     "y": 300,
+     "size": 104
+    },
+    {
+     "kind": "pill",
+     "text": "Claude Code",
+     "at": "claude",
+     "x": 380,
+     "y": 520,
+     "size": 64,
+     "color": "#ffb3c9",
+     "rot": -3
+    },
+    {
+     "kind": "serif",
+     "text": "and any agent that reads",
+     "at": "and in any",
+     "sync": true,
+     "x": 90,
+     "y": 760,
+     "size": 78
+    },
+    {
+     "kind": "pill",
+     "text": "SKILL.md",
+     "at": "skill files",
+     "x": 600,
+     "y": 940,
+     "size": 64,
+     "color": "#9cc6ef",
+     "rot": 3
+    },
+    {
+     "kind": "sticker",
+     "src": "astronaut-body.png",
+     "head": {
+      "src": "astronaut-head.png",
+      "scale": 1.55
+     },
+     "at": "agent",
+     "x": 560,
+     "y": 1450,
+     "w": 380,
+     "rot": -3
+    },
+    {
+     "kind": "doodle",
+     "shape": "sparkle",
+     "at": "skill files",
+     "delay": 0.25,
+     "x": 880,
+     "y": 830,
+     "w": 90,
+     "color": "pink"
+    }
+   ]
+  },
+  {
+   "from": "anyway",
+   "bg": "paper",
+   "in": "cut",
+   "items": [
+    {
+     "kind": "serif",
+     "text": "anyway,",
+     "at": "anyway",
+     "align": "center",
+     "x": 540,
+     "y": 900,
+     "size": 120,
+     "italic": true
+    },
+    {
+     "kind": "pill",
+     "text": "|| paused",
+     "at": "anyway",
+     "delay": 0.25,
+     "x": 540,
+     "y": 1040,
+     "size": 30
+    }
+   ]
+  },
+  {
+   "from": "that's",
+   "bg": "paper",
+   "in": "pop",
+   "items": [
+    {
+     "kind": "serif",
+     "text": "that's",
+     "at": "that's",
+     "align": "center",
+     "x": 540,
+     "y": 330,
+     "size": 120
+    },
+    {
+     "kind": "display",
+     "text": "wellmade.",
+     "at": "wellmade",
+     "align": "center",
+     "x": 540,
+     "y": 500,
+     "size": 220
+    },
+    {
+     "kind": "doodle",
+     "shape": "underline",
+     "at": "wellmade",
+     "delay": 0.3,
+     "x": 540,
+     "y": 640,
+     "w": 640
+    },
+    {
+     "kind": "serif",
+     "text": "skills for coding agents",
+     "at": "wellmade",
+     "delay": 0.5,
+     "align": "center",
+     "x": 540,
+     "y": 740,
+     "size": 64
+    },
+    {
+     "kind": "sticker",
+     "src": "astronaut.png",
+     "at": "wellmade",
+     "delay": 0.2,
+     "x": 540,
+     "y": 1350,
+     "w": 400
+    },
+    {
+     "kind": "sticker",
+     "src": "astronaut-body.png",
+     "head": {
+      "src": "astronaut-head.png",
+      "scale": 1.55
+     },
+     "at": "wellmade",
+     "delay": 0.45,
+     "x": 220,
+     "y": 1500,
+     "w": 260,
+     "rot": -8
+    },
+    {
+     "kind": "sticker",
+     "src": "astronaut-head.png",
+     "at": "wellmade",
+     "delay": 0.6,
+     "x": 880,
+     "y": 1450,
+     "w": 260,
+     "rot": 8
+    },
+    {
+     "kind": "hand",
+     "text": "say hi :)",
+     "at": "wellmade",
+     "delay": 0.9,
+     "x": 700,
+     "y": 1000,
+     "size": 80,
+     "rot": -6
+    },
+    {
+     "kind": "doodle",
+     "shape": "plus",
+     "at": "wellmade",
+     "delay": 0.7,
+     "x": 930,
+     "y": 300,
+     "w": 56
+    },
+    {
+     "kind": "doodle",
+     "shape": "plus",
+     "at": "wellmade",
+     "delay": 0.8,
+     "x": 140,
+     "y": 850,
+     "w": 44,
+     "color": "yellow"
+    }
+   ]
+  }
+ ]
+}

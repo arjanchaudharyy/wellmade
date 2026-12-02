@@ -1,0 +1,4 @@
+_og
+.env*
+.vercel
+.gitignore

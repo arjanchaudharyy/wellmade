@@ -34,6 +34,15 @@ Do not say "make it like X". Say what to take from X. Watch each reference frame
 
 Take the feel, never the footage, the music, or the exact layout.
 
+## Shot references for cinematic films
+
+For the archive cinematic style, plan each shot against a real film frame before you look for footage.
+
+- **ShotDeck** (shotdeck.com) is a paid library of stills from feature films, searchable by shot size, lighting, color, composition, and lens. Use it to build a mood board and a shot list: "wide, low angle, one figure, hard side light, teal and amber".
+- **Its stills are reference only.** ShotDeck's help center says the images are for reference, research, and education, and are not cleared for publication. The copyright stays with the studios. Never put a ShotDeck still or a film clip in a published video, not even as a second of B-roll.
+- **Then find footage you can use** that matches the reference: public-domain archive film (the Prelinger Archives on the Internet Archive, NASA, US government film), footage you shoot, or licensed stock (check the license allows marketing use). Match the frame's shot size, light, and color, not its content.
+- ShotDeck needs a logged-in account and blocks automated fetches. Ask the user to search it and paste the frames into the chat, or to export a board. Do not scrape it.
+
 ## Writing the script
 
 - Write it as short lines, one thought per line. Each line becomes one or two scenes.

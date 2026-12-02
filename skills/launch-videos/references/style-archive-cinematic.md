@@ -26,6 +26,7 @@ Put the name reveal near the middle (around 40 percent in), not at the end. Peop
 ## Footage
 
 - Use public-domain archive film (for example the Prelinger collection on the Internet Archive, or movingimagearchive collections). Keep the license record for every clip.
+- Plan each shot from a reference frame first (ShotDeck is good for this; see `proposal-and-script.md`), then find public-domain or licensed footage that matches its size, light, and color. A reference still is never the footage itself.
 - **Literal beats abstract.** Match each line with footage that shows it: people at old computers for "the internet", a great wall for "walls", a train at a junction for "two choices", one person for "a single attacker". Abstract shapes and dot grids read as filler.
 - Black and white, consistent grade. One clip, one use. Never repeat a shot.
 - For "many", multiply real footage (one person at a computer duplicated into a wall of copies) instead of drawing a grid of dots.

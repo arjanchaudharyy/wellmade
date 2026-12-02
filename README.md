@@ -142,11 +142,13 @@ Give it a website link and it makes the short style in that site's colors, font,
 | --- | --- |
 | **[design-systems](skills/design-systems/SKILL.md)** | Define and apply a real design system so UI looks intentional, not templated. Type, color, spacing, shape, texture, motion, and the anti-slop test. |
 | **[interface-engineering](skills/interface-engineering/SKILL.md)** | Build UI in code that is correct, responsive, accessible, and fast. Every state, mobile first, a11y, forms, data, performance. |
+| **[landing-pages](skills/landing-pages/SKILL.md)** | Build a landing page that looks made, not generated. Page brief, structure, the hero, section rhythm, the navbar, scroll and hover motion, OG image, performance, and references without copying. |
 | **[writing-that-ships](skills/writing-that-ships/SKILL.md)** | Product copy, microcopy, docs, and outreach that sound human and move the reader. Kills the AI tells. |
 | **[testing-and-verification](skills/testing-and-verification/SKILL.md)** | Prove work actually works before claiming done, and write tests that catch real regressions without locking in bugs. |
 | **[backend-correctness](skills/backend-correctness/SKILL.md)** | Backend and data code that holds under concurrency, time, and change. Races, locks, migrations, data lifetime, authorization. |
 | **[shipping-to-production](skills/shipping-to-production/SKILL.md)** | Branch and PR discipline, CI, the review gate, secrets and environments, safe migrations, rollbacks, and a launch checklist. |
 | **[launch-videos](skills/launch-videos/SKILL.md)** | Plan, script, build, score, and audit a launch video in two proven styles: archive cinematic and clean motion graphics. Proposal, motion, sound, pipeline, and a frame-by-frame checklist. |
+| **[collage-reels](skills/collage-reels/SKILL.md)** | Make or edit a 9:16 scrapbook collage reel: photo stickers with a white edge on paper, four type roles, notes, polaroids, whips, all landing on the voice's words. Includes a tested Remotion starter with cutout, voice, plan, mix, and export tools. |
 | **[driving-coding-agents](skills/driving-coding-agents/SKILL.md)** | Get more from an agent with less back-and-forth. Briefs with a finish line, scope control, review, and the habits that cause rework. |
 
 Each skill is one `SKILL.md` with principles, concrete rules, anti-patterns, and a before-you-ship checklist. Some carry a `references/` folder with starter files.

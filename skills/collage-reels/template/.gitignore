@@ -1,0 +1,13 @@
+# generated per reel: keep the template clean
+node_modules/
+out/
+reel.json
+src/plan.json
+public/*
+!public/.gitkeep
+voice/
+music/
+*.mp4
+*.wav
+*.mp3
+__pycache__/

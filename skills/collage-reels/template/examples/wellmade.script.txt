@@ -1,0 +1,1 @@
+This is wellmade. It's a set of skills for coding agents. Design, interfaces, writing, testing, backend, shipping. Way too many things at once. It edits videos like this, and this, and this. It works in Claude Code, and in any agent that reads skill files. Anyway, that's wellmade.
