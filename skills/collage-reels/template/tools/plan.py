@@ -65,7 +65,8 @@ tail = arg("--tail", float(reel.get("tail", 1.6)))
 end_voice = words[-1]["e"] if words else (starts[-1][0] + 3.0)
 out = max(end_voice + tail, starts[-1][0] + 2.0)
 
-SFX_OF = {"sticker": "pop", "note": "pop", "display": "pop", "pill": "tick", "counter": None, "stamp": "thump", "card": "paper", "window": "paper", "doodle": None, "hand": None, "serif": None}
+SFX_OF = {"sticker": "pop", "note": "pop", "display": "pop", "pill": "tick", "counter": None, "stamp": "thump", "card": "paper", "window": "paper", "doodle": None, "hand": None, "serif": None,
+          "layer": None, "frames": None, "caption": "paper", "route": None, "particles": None}
 scenes, sfx = [], []
 for i, sc in enumerate(scenes_in):
     s0, w0 = starts[i]
@@ -96,7 +97,8 @@ for i, sc in enumerate(scenes_in):
     if bg.get("src") and not os.path.exists(os.path.join("public", bg["src"])): errors.append(f"scene {i}: public/{bg['src']} is missing")
     tr = sc.get("in", "cut" if i == 0 else "whip-left")
     if tr.startswith("whip") and i > 0: sfx.append({"t": round(s0 - 0.12, 3), "kind": "whoosh", "dir": tr, "scene": i})
-    scenes.append({"start": round(s0, 3), "end": round(s1, 3), "bg": bg, "in": tr, "items": items})
+    extra = {k: v for k, v in sc.items() if k not in ("from", "start", "items", "bg", "in")}   # camera, grade, vignette, texture, letterbox
+    scenes.append({**extra, "start": round(s0, 3), "end": round(s1, 3), "bg": bg, "in": tr, "items": items})
 
 if errors:
     print("plan: fix these first:\n  " + "\n  ".join(errors)); sys.exit(1)
@@ -105,7 +107,7 @@ COLORS = {"ink": "#1b1a17", "pink": "#ff4f8b", "shadow": "#5b1631", "blue": "#27
 FONTS = {"display": "BagelFatOne", "serif": "InstrumentSerif", "hand": "CaveatBrush", "mono": "SpaceMono"}
 voice = "voice.wav" if os.path.exists("public/voice.wav") else None
 plan = {"out": round(out, 3), "voice": voice, "colors": {**COLORS, **reel.get("colors", {})}, "fonts": {**FONTS, **reel.get("fonts", {})},
-        "scenes": scenes, "sfx": sorted(sfx, key=lambda x: x["t"]), "music": reel.get("music")}
+        "scenes": scenes, "sfx": sorted(sfx, key=lambda x: x["t"]), "music": reel.get("music"), "boil": reel.get("boil", 2.2)}
 json.dump(plan, open("src/plan.json", "w"), indent=1)
 
 print(f"out {out:.2f} s | {len(scenes)} scenes | {sum(len(s['items']) for s in scenes)} items | {len(sfx)} sound cues | voice: {voice or 'none'}")

@@ -1,0 +1,19 @@
+{
+ "scenes": [
+  {"bg": "kraft", "camera": {"from": 1, "to": 1.1}, "vignette": 0.55, "texture": 0.6, "grade": {"warm": 0.25, "contrast": 1.05},
+   "items": [
+    {"kind": "layer", "src": "design-tokens.png", "x": 540, "y": 700, "w": 1000, "depth": 0.6, "enter": "none", "rot": -2},
+    {"kind": "route", "points": [[180, 560], [420, 760], [700, 640], [900, 860]], "at": "this", "dur": 1.6, "z": 50},
+    {"kind": "layer", "src": "astronaut-body.png", "x": 300, "y": 1250, "w": 380, "depth": 1.3, "enter": "rise",
+     "keys": [[0.8, {"rot": -6}], [1.6, {"rot": 4}], [2.4, {"rot": -3}]], "origin": "50% 100%"},
+    {"kind": "stamp", "text": "4 DIN", "at": "set", "x": 760, "y": 980, "rot": -12, "color": "red"},
+    {"kind": "caption", "text": "this is wellmade it's a set of skills", "sync": true, "hl": ["wellmade", "skills"], "at": "this", "x": 540, "y": 1560, "font": "Anton", "size": 72, "w": 760}
+  ]},
+  {"from": "design", "in": "whip-left", "bg": {"kind": "dark", "color": "#a3260f"},
+   "letterbox": {"caption": "Animation of a mask\nmade as a test.", "size": 50},
+   "items": [
+    {"kind": "frames", "dir": "frames", "count": 12, "fps": 12, "x": 540, "y": 960, "w": 560, "boil": {"every": 2}, "glow": {"color": "#ffb02e", "r": 14}, "at": "design"},
+    {"kind": "particles", "style": "embers", "count": 50, "area": [140, 700, 800, 520], "at": "design"}
+  ]}
+ ]
+}

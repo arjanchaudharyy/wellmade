@@ -89,6 +89,12 @@ It uses these files:
 
 The test exported at -14.1 LUFS, with a true peak of -1.6 dBTP. Picture plus sound took about 2 minutes on an M-series Mac.
 
+`examples/engine-features.reel.json` tests the parts that the `paper-cutout-stories` and `hand-drawn-animation` styles use. It has two scenes:
+- A kraft scene with a camera push, a grade, a vignette, and grain on top. In it, a route draws itself, a stamp slams down, a puppet body sways from its feet, and a torn caption card shows words one by one with red highlights.
+- A letterboxed scene with a caption bar. In it, a 12 fps image sequence boils on twos with a glow, and embers rise around it.
+
+Run `examples/make_test_frames.py` first to make its frames.
+
 ## Files
 
 ```
