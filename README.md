@@ -18,7 +18,7 @@ None of that is a missing feature. It is missing craft. `wellmade` is that craft
 
 ## Same prompt, with and without wellmade
 
-Twelve briefs: eleven pages and pieces of copy, plus one backend API route. Each one went to the same model (Claude Opus) twice, word for word the same. The only difference was one line telling one agent to read the skills first. Neither output was edited. This is the second run, made on 2026-12-02.
+Twelve briefs: eleven pages and pieces of copy, plus one backend API route. Each one went to the same model (Claude Opus) twice, word for word the same. The only difference was one line telling one agent to read the skills first. Neither output was edited. This is the second run, made on 2026-12-02 with the skills as of commit 3394ebf. The build skills were audited and tightened after it.
 
 **What we saw.**
 - The default is often polished. Sometimes it is richer to look at. The dashboard is a near tie.
@@ -145,8 +145,8 @@ Give it a website link and it makes the short style in that site's colors, font,
 | **[landing-pages](skills/landing-pages/SKILL.md)** | Build a landing page that looks made, not generated. Page brief, structure, the hero, section rhythm, the navbar, scroll and hover motion, OG image, performance, and references without copying. |
 | **[writing-that-ships](skills/writing-that-ships/SKILL.md)** | Product copy, microcopy, docs, and outreach that sound human and move the reader. Kills the AI tells. |
 | **[testing-and-verification](skills/testing-and-verification/SKILL.md)** | Prove work actually works before claiming done, and write tests that catch real regressions without locking in bugs. |
-| **[backend-correctness](skills/backend-correctness/SKILL.md)** | Backend and data code that holds under concurrency, time, and change. Races, locks, migrations, data lifetime, authorization. |
-| **[shipping-to-production](skills/shipping-to-production/SKILL.md)** | Branch and PR discipline, CI, the review gate, secrets and environments, safe migrations, rollbacks, and a launch checklist. |
+| **[backend-correctness](skills/backend-correctness/SKILL.md)** | Backend and data code that holds under concurrency, time, and change. Races, retries and idempotency, time and ordering, migrations, object-level authorization, and not leaking which values exist. |
+| **[shipping-to-production](skills/shipping-to-production/SKILL.md)** | An approval gate before production, branch and PR discipline, CI, secrets, lock-safe migrations, honest rollbacks, and a launch checklist. |
 | **[launch-videos](skills/launch-videos/SKILL.md)** | Plan, script, build, score, and audit a launch video in two proven styles: archive cinematic and clean motion graphics. Proposal, motion, sound, pipeline, and a frame-by-frame checklist. |
 | **[collage-reels](skills/collage-reels/SKILL.md)** | Make or edit a 9:16 scrapbook collage reel: photo stickers with a white edge on paper, four type roles, notes, polaroids, whips, all landing on the voice's words. Includes a tested Remotion starter with cutout, voice, plan, sound, mix, and export tools. |
 | **[paper-cutout-stories](skills/paper-cutout-stories/SKILL.md)** | A narrated 60 to 90 s story in a paper-cutout, stop-motion look: the five-part story shape, layered scenes, puppets on twos, a torn caption card that fills word by word, tears, stamps, and date flips. Decoded from a reference frame by frame, with a tested example on the same engine. |
@@ -155,6 +155,8 @@ Give it a website link and it makes the short style in that site's colors, font,
 | **[driving-coding-agents](skills/driving-coding-agents/SKILL.md)** | Get more from an agent with less back-and-forth. Briefs with a finish line, scope control, review, and the habits that cause rework. |
 
 Each skill is one `SKILL.md` with principles, concrete rules, anti-patterns, and a before-you-ship checklist. Some carry a `references/` folder with starter files.
+
+The eight build skills were checked on 2026-12-02 against WCAG 2.2, the OWASP cheat sheets, the PostgreSQL docs, web.dev, and widely used skill repos (anthropics/skills, obra/superpowers, vercel-labs/agent-skills). Three of them have behavior tests: a task that tempts the failure, run with and without the skill. The results, including the one test where the skill made no difference, are in [`examples/behavior-tests/`](examples/behavior-tests/).
 
 ## Install
 
@@ -184,6 +186,7 @@ Works with any agent that reads `SKILL.md`. Point your tool at the `skills/` fol
 Runnable HTML for the images above lives in [`examples/`](examples/). Open any file in a browser:
 
 - [`examples/same-prompt/`](examples/same-prompt/): the two Opus outputs from the comparison above, unedited
+- [`examples/behavior-tests/`](examples/behavior-tests/): three tasks that tempt a failure, run with and without a skill
 - [`examples/design-tokens.html`](examples/design-tokens.html)
 - [`examples/component-states.html`](examples/component-states.html)
 

@@ -176,13 +176,31 @@ if (document.fonts) document.fonts.addEventListener("loadingdone", () => layout(
 
 // ---------- videos: muted loops play only while on screen ----------
 const vids = $$("video[data-src]");
+// "Pause motion" stops every loop (WCAG 2.2.2). The choice is remembered on this device.
+let paused = false;
+try { paused = localStorage.getItem("wm-motion") === "off"; } catch {}
+const onScreen = (v) => { const r = v.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
+const resume = () => { if (!reduce && !paused) vids.forEach((v) => { if (v.src && onScreen(v)) v.play().catch(() => {}); }); };
+const mt = $("[data-motion]");
+if (mt && !reduce) {
+  const sync = () => {
+    const label = paused ? "Play motion" : "Pause motion";
+    mt.setAttribute("aria-pressed", String(paused)); mt.setAttribute("aria-label", label); mt.title = label;
+  };
+  mt.hidden = false; sync();
+  mt.addEventListener("click", () => {
+    paused = !paused; sync();
+    try { localStorage.setItem("wm-motion", paused ? "off" : "on"); } catch {}
+    if (paused) vids.forEach((v) => v.pause()); else resume();
+  });
+}
 if (!reduce) {
   const vio = new IntersectionObserver((entries) => {
     for (const e of entries) {
       const v = e.target;
       if (e.isIntersecting) {
         if (!v.src) { v.src = v.dataset.src; v.preload = "auto"; }
-        v.play().catch(() => {});
+        if (!paused) v.play().catch(() => {});
       } else v.pause();
     }
   }, { threshold: 0.25 });
@@ -211,7 +229,7 @@ player.addEventListener("click", (e) => { if (e.target === player) closePlayer()
 player.addEventListener("close", () => {
   pv.pause(); pv.removeAttribute("src"); pv.load();
   if (opener) opener.focus();
-  if (!reduce) vids.forEach((v) => { const r = v.getBoundingClientRect(); if (v.src && r.bottom > 0 && r.top < innerHeight) v.play().catch(() => {}); });
+  resume();
 });
 
 // ---------- component states: steps through on its own while on screen, stops when you choose ----------

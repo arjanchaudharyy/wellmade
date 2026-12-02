@@ -1,14 +1,19 @@
 /* Starter design tokens. Copy, then change the values to your brand.
-   The point is that every component reads from these, never from a literal. */
+   The point is that every component reads from these, never from a literal.
+   Values marked "placeholder" are this repo's taste. Replace them before use.
+   Every text color below was checked at 4.5:1 or more on --bg and --surface,
+   in both themes. Check again after you change a value. */
 
 :root {
+  color-scheme: light dark;  /* native scrollbars and form controls follow the theme */
+
   /* Type */
-  --font-sans: "Geist", system-ui, -apple-system, sans-serif;
+  --font-sans: "Geist", system-ui, -apple-system, sans-serif;  /* placeholder */
   --font-mono: "Geist Mono", ui-monospace, "SF Mono", monospace;
   /* optional single display accent: */
   --font-display: var(--font-sans);
 
-  /* Modular type scale */
+  /* Type scale: use a named step, never a free number */
   --text-xs: 12px;
   --text-sm: 14px;
   --text-base: 16px;
@@ -17,6 +22,7 @@
   --text-2xl: 34px;
   --text-3xl: 48px;
   --text-4xl: 64px;
+  --text-display: clamp(56px, 8vw, 120px);  /* one hero headline per page */
 
   --leading-tight: 1.05;
   --leading-body: 1.55;
@@ -32,14 +38,20 @@
   --surface: #f7f7f5;
   --ink: #0b0b0a;
   --muted: #5c5b56;
-  --line: #e4e3dd;
+  --line: #e4e3dd;           /* decoration only; not for borders that carry meaning */
 
   /* One accent + semantics (muted, not neon) */
-  --accent: #2a3fff;
+  --accent: #2a3fff;         /* placeholder */
+  --on-accent: #ffffff;      /* text on an accent fill */
   --accent-soft: #eef0ff;
   --success: #176b40;
-  --warning: #9a6a00;
+  --warning: #8a6000;
   --danger: #b0231a;
+
+  /* Interaction states: every component uses these, none invents its own */
+  --focus-ring: 2px solid var(--accent);  /* at least 3:1 against the background */
+  --focus-offset: 2px;
+  --disabled-opacity: 0.5;
 
   /* Spacing scale (4px base) */
   --space-1: 4px;
@@ -53,26 +65,36 @@
   --space-24: 96px;
 
   /* Shape */
-  --radius: 0px;        /* sharp by default; or set one small radius and keep it */
+  --radius: 0px;             /* placeholder: sharp; or set one small radius and keep it */
   --border: 1px solid var(--line);
   --container: 1120px;
+  --measure: 65ch;           /* prose width */
 
   /* Motion */
   --ease: cubic-bezier(0.2, 0.6, 0.2, 1);
-  --dur: 220ms;
+  --dur-ui: 200ms;           /* hover, toggles, menus */
+  --dur-reveal: 600ms;       /* scroll reveals */
 }
 
 @media (prefers-color-scheme: dark) {
+  /* Redefine every color token, including the accent and the semantics. */
   :root {
     --bg: #0b0b0a;
     --surface: #141413;
     --ink: #f3f3f1;
     --muted: #8a8a85;
     --line: #26251f;
+    --accent: #8592ff;
+    --on-accent: #0b0b0a;
     --accent-soft: #10163a;
+    --success: #4cc38a;
+    --warning: #e0a526;
+    --danger: #ff6b5e;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :root { --dur: 0ms; }
+  :root { --dur-ui: 0ms; --dur-reveal: 0ms; }
 }
+
+:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }

@@ -4,6 +4,10 @@ A swipe file. Read it before writing customer-facing copy, then match the voice.
 
 The format is `BAD` (what a model writes by default) then `GOOD` (what a sharp copywriter writes).
 
+Every number, price, limit, time, and policy in a GOOD line is an example of shape and voice. Use one only if the brief or the code gives it to you. If not, write a marked placeholder like `[setup time from brief]`, or cut the claim.
+
+Em dashes, sentence case, and lowercase outreach are this bank's house style. If the project has its own style guide, follow it.
+
 ---
 
 ## 1. The AI tells, with the fix
@@ -12,7 +16,7 @@ Delete these on sight. They are the fastest way to spot machine writing.
 
 | Tell | Fix |
 | --- | --- |
-| Em dash | Use a period or comma, or split the sentence. |
+| Em dash as punctuation | Use a period, comma, or colon, or split the sentence. Keep hyphens in compound words. |
 | "In today's fast-paced world," | Delete it. Start with the point. |
 | "We are thrilled / excited to announce" | Just announce it. "X is live." |
 | unlock, supercharge, elevate, empower | Say the literal thing it does. |
@@ -98,7 +102,7 @@ Say what goes here and give the one action to start. Do not apologize, do not le
 
 ```
 BAD   No data available.
-GOOD  No invoices yet. Your first one takes about a minute.
+GOOD  No invoices yet. Create one and it shows up here.
       [Create invoice]
 
 BAD   You have no projects.
@@ -126,16 +130,38 @@ GOOD  That email is missing an @. Check it and try again.
 BAD   Something went wrong.
 GOOD  The payment did not go through. Your card was not charged.
       [Try a different card]
+      (Say "not charged" only when the payment API confirms no charge. After a
+      timeout the charge state is unknown: "We could not confirm the payment.
+      Check your statement before you try again.")
 
 BAD   Unauthorized.
 GOOD  Your session expired. Sign in again to pick up where you left off.
       [Sign in]
 
 BAD   Failed to save.
-GOOD  We could not save your changes. Your draft is safe. We will retry in a moment.
+GOOD  We could not save your changes. Your draft is still on this page.
+      [Try again]
+      (Promise an automatic retry only if the code does one.)
 ```
 
 Never blame the user, never make them feel stupid, never lose their work without saying so.
+
+Sign-in, reset, and sign-up errors are the exception to "say what happened". Saying which accounts exist lets an attacker list them.
+
+```
+BAD   No account found with that email.
+GOOD  Email or password is incorrect.
+      [Reset password]
+
+BAD   We sent a reset link to sam@example.com.  (only when the account exists)
+GOOD  If an account uses that email, we sent a link to it. Check your inbox.
+
+BAD   That email already has an account.
+GOOD  Check your email to finish signing up.
+      (An existing owner gets a "someone tried to sign up with your email" note.
+      Use "already has an account" only if the product owner accepts the risk
+      and the form is rate-limited.)
+```
 
 ---
 
@@ -214,7 +240,7 @@ Open with what it is and who it is for. Then install, then the smallest working 
 
 ## 11. Cold email and DMs
 
-Short. One real reason you are writing to this person. One ask, one link. No template opener, no dashes, no hype.
+Short. One real reason you are writing to this person. One ask, one link. No template opener, no em dashes, no hype.
 
 ```
 BAD
@@ -232,7 +258,7 @@ Best regards,
 
 ```
 GOOD
-Subject: your signup page
+Subject: your weekly changelog
 
 hey Sam, saw Linear ships a new changelog every week. we built a tool that
 writes the first draft from your merged PRs, in your voice. worth 10 min?
@@ -248,7 +274,9 @@ Rules that make cold outreach work:
 - Write to the person who can say yes (a founder or owner for a founder-level ask), not a generic support inbox.
 - Keep the first touch to two to four sentences. Long outreach gets ignored.
 - Match a casual, lowercase voice if that is the sender's real voice. Do not corporate it up.
-- No dashes, no emoji, no "just circling back" filler.
+- No em dashes, no emoji, no "just circling back" filler.
+- The subject line matches the body. A subject that misleads breaks US law (CAN-SPAM) and loses trust.
+- Any email sent in bulk or as a sequence carries an opt-out line and the sender's postal address. Follow PECR and GDPR for the UK and EU.
 
 ---
 

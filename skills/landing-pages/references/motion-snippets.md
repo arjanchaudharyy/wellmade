@@ -1,6 +1,8 @@
 # Motion snippets
 
-Small, framework-free code for the three motions a landing page needs. Each one respects reduced motion and leaves the page readable when the script does not run. Port them to your framework if you use one; the logic stays the same.
+Small, framework-free code fragments for the motions and scroll moments a landing page uses. Each one respects reduced motion and leaves the page readable when the script does not run. They are fragments: section 5 shows the one `frame()` and `layout()` that the later sections plug into. Port them to your framework if you use one; the logic stays the same.
+
+The CSS uses the tokens from `design-systems/references/starter-tokens.css`, plus three you define for the page: `--faint` (a lighter muted text), `--ghost` (unlit words, near the background), and `--gutter` (the page's side padding).
 
 ## 1. Navbar that hides on scroll down and returns on scroll up
 
@@ -19,6 +21,7 @@ Small, framework-free code for the three motions a landing page needs. Each one 
 .nav.is-scrolled { border-bottom-color: var(--line); }
 .nav.is-hidden { transform: translateY(-100%); }
 html { scroll-padding-top: 80px; } /* anchors land below the bar */
+@media (prefers-reduced-motion: reduce) { .nav { transition: none; } }
 ```
 
 ```js
@@ -52,6 +55,19 @@ Mark each item with `data-reveal`. Items in one group get a stagger from their o
 }
 ```
 
+Never put `data-reveal` on the hero headline or the hero image. An element at opacity 0 does not count as painted, so Largest Contentful Paint waits for the reveal. Add the `js` class from an inline script in `<head>`, so content does not show and then hide.
+
+Where the browser supports it, CSS can drive the same reveal from the scroll with no script. Scroll-driven animations are Baseline since Firefox 159 (2026). Keep the script version as the fallback:
+
+```css
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-reveal-css] { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+  }
+}
+```
+
 ```js
 // the hidden state exists only when this script runs, so no-JS visitors see everything
 document.documentElement.classList.add("js");
@@ -81,15 +97,19 @@ Hover adds detail; it never hides the only way to do something.
 
 ```html
 <div class="cmd"><code id="install">/plugin marketplace add owner/repo</code>
-  <button type="button" data-copy="#install" aria-label="Copy the install command">Copy</button></div>
+  <button type="button" data-copy="#install">Copy<span class="sr-only"> the install command</span></button>
+  <span class="sr-only" aria-live="polite" data-copy-status></span></div>
 ```
 
 ```js
 document.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", async () => {
-  const text = document.querySelector(b.dataset.copy).textContent.trim();
-  try { await navigator.clipboard.writeText(text); b.textContent = "Copied"; }
-  catch { b.textContent = "Press Ctrl+C"; }   // clipboard can be blocked; say what to do
-  setTimeout(() => (b.textContent = "Copy"), 1600);
+  const code = document.querySelector(b.dataset.copy);
+  const status = b.parentElement.querySelector("[data-copy-status]");
+  let msg = "Copied";
+  try { await navigator.clipboard.writeText(code.textContent.trim()); }
+  catch { getSelection().selectAllChildren(code); msg = "Press Cmd+C or Ctrl+C"; } // clipboard can be blocked: select it and say what to do
+  b.firstChild.textContent = msg; status.textContent = msg;
+  setTimeout(() => (b.firstChild.textContent = "Copy"), 1600);
 }));
 ```
 
@@ -105,9 +125,13 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 let pinned = false, ticking = false;
 const setPin = () => { pinned = !reduce && wide.matches; root.classList.toggle("pin", pinned); layout(); };
 const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+function layout() { /* measure once: each section's layout() code from 6 to 11 goes here */ frame(); }
+function frame() { ticking = false; /* each section's frame() code from 6 to 11 goes here */ }
 addEventListener("scroll", onScroll, { passive: true });
 addEventListener("resize", () => requestAnimationFrame(layout));
 wide.addEventListener("change", setPin);
+document.fonts?.addEventListener("loadingdone", layout);
+setPin();
 // progress of a pinned section: 0 when its top reaches the top of the screen, 1 when its end does
 const progress = (el) => { const r = el.getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight)); };
 ```
@@ -170,7 +194,7 @@ count.textContent = String(Math.round(p * (track.children.length - 1)) + 1).padS
 
 ## 8. Word fill (pinned: the scroll-stopper)
 
-On wide screens the section is 230svh tall and its text is sticky in the middle, so the page stops while the scroll fills the words. On phones and with reduced motion, the words fill as the paragraph passes.
+On wide screens the section is 230svh tall and its text is sticky in the middle, so the page stops while the scroll fills the words. On phones the words fill as the paragraph passes. With reduced motion every word is ink at once.
 
 ```css
 .pin .statement { height: 230svh; padding: 0; }
@@ -178,15 +202,11 @@ On wide screens the section is 230svh tall and its text is sticky in the middle,
 ```
 
 ```js
-// pinned: the last 15% of the pin holds the full sentence
-if (pinned) p = clamp(progress(statement) / 0.85);
-```
-
-```js
 // split the text nodes into <span class="w"> words once
 // frame(): starts when the paragraph enters, ends when its last line passes the middle
 const r = para.getBoundingClientRect(), vh = innerHeight;
-const p = reduce ? 1 : clamp((vh * 0.85 - r.top) / (vh * 0.35 + r.height));
+let p = reduce ? 1 : clamp((vh * 0.85 - r.top) / (vh * 0.35 + r.height));
+if (pinned) p = clamp(progress(statement) / 0.85);   // pinned: the last 15% of the pin holds the full sentence
 const lit = Math.round(p * words.length);
 words.forEach((w, i) => w.classList.toggle("is-lit", i < lit));
 ```
@@ -199,7 +219,7 @@ words.forEach((w, i) => w.classList.toggle("is-lit", i < lit));
 ## 9. Video tiles: loop on screen, play on click
 
 ```html
-<a class="wi" href="/media/film.mp4" data-play="/media/film.mp4" data-title="Film title" data-sound="1">
+<a class="wi" href="/media/film.mp4" data-play="/media/film.mp4" data-title="Film title" data-sound="1" aria-label="Play Film title">
   <video muted loop playsinline preload="none" poster="/media/poster-film.jpg" data-src="/media/loop-film.mp4" width="960" height="540"></video>
 </a>
 <dialog class="player" data-player>
@@ -210,9 +230,10 @@ words.forEach((w, i) => w.classList.toggle("is-lit", i < lit));
 
 ```js
 const vids = [...document.querySelectorAll("video[data-src]")];
+let paused = reduce;   // the "Pause motion" button below sets this too
 if (!reduce) {
   const vio = new IntersectionObserver((es) => es.forEach(({ target: v, isIntersecting }) => {
-    if (isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause();
+    if (isIntersecting) { if (!v.src) v.src = v.dataset.src; if (!paused) v.play().catch(() => {}); } else v.pause();
   }), { threshold: 0.25 });
   vids.forEach((v) => vio.observe(v));
 }
@@ -226,6 +247,22 @@ document.querySelectorAll("[data-play]").forEach((a) => a.addEventListener("clic
 }));
 player.addEventListener("click", (e) => { if (e.target === player) player.close(); });
 player.addEventListener("close", () => { pv.pause(); pv.removeAttribute("src"); pv.load(); opener?.focus(); });
+```
+
+Loops longer than 5 seconds next to other content need a way to stop them (WCAG 2.2.2, Level A). The OS reduced-motion setting does not count. Add one "Pause motion" button that stops every loop on the page:
+
+```html
+<button type="button" class="motion-toggle" aria-pressed="false" data-motion-toggle>Pause motion</button>
+```
+
+```js
+const mt = document.querySelector("[data-motion-toggle]");
+const applyMotion = () => {
+  mt.setAttribute("aria-pressed", String(paused));
+  mt.textContent = paused ? "Play motion" : "Pause motion";
+  vids.forEach((v) => (paused ? v.pause() : v.src && v.play().catch(() => {})));
+};
+mt.addEventListener("click", () => { paused = !paused; applyMotion(); });
 ```
 
 Make the loops and posters with ffmpeg. Pick the start time and the poster time by looking at a contact sheet:
@@ -259,6 +296,8 @@ tabs.forEach((t, i) => t.addEventListener("click", () => { auto = false; show(i)
 
 ## 11. Footer wordmark: fit the width, rise in
 
+This example is this repo's own wordmark. Use your brand's name and its own hero detail.
+
 ```html
 <div class="foot-mark" aria-hidden="true"><span class="fm" data-wordmark>well<span class="fm-made">made<span class="sel"><i></i><i></i><i></i><i></i></span></span></span></div>
 ```
@@ -270,7 +309,7 @@ tabs.forEach((t, i) => t.addEventListener("click", () => { auto = false; show(i)
 .fm-made { position: relative; color: var(--accent); }
 /* the hero's selection box, sized in em so it scales with the word */
 .fm .sel { position: absolute; inset: 0.04em -0.03em 0.03em 0; border: max(1.5px, 0.008em) solid var(--accent); }
-.fm .sel i { position: absolute; width: 0.06em; height: 0.06em; background: #fff; border: inherit; }
+.fm .sel i { position: absolute; width: 0.06em; height: 0.06em; background: var(--bg); border: inherit; }
 ```
 
 ```js
@@ -285,7 +324,7 @@ if (!reduce) footer.style.setProperty("--fp", clamp((innerHeight - r.top) / Math
 ## 12. Command boxes that wrap
 
 ```css
-.cmd code { font-family: var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; padding-left: 1.3em; text-indent: -1.3em; }
+.cmd code { font-family: var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; padding-left: 1.3em; text-indent: -1.3em; }
 .cmd code::before { content: "> "; color: var(--faint); }
 ```
 
@@ -296,7 +335,8 @@ if (!reduce) footer.style.setProperty("--fp", clamp((innerHeight - r.top) / Math
 - Disable JavaScript: every item is visible.
 - Tab through the page: the bar comes back when a link in it takes focus.
 - Step through the page one screen at a time at 1440 and 390 px. Something must happen on each screen.
-- At 360 px, `document.documentElement.scrollWidth` equals the window width.
+- At 320 px, `document.documentElement.scrollWidth` equals the window width (WCAG 1.4.10 reflow).
+- "Pause motion" stops every loop, and the loops stay stopped while you scroll.
 - Only the videos on screen play. Opening the player pauses them. Esc closes it and focus returns to the tile.
 - With reduced motion, nothing is pinned and every section shows its final state.
 - With the script removed, the rail scrolls by swipe, the films open as files, and every word is ink.

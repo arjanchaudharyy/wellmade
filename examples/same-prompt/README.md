@@ -21,7 +21,7 @@ Each folder has `without.html` and `with.html` (the generated source, exactly as
 
 ## Method
 
-This is the second run, made on 2026-12-02 with the skills of that day. Right after the run, the proof, install, and footer rules were added to `landing-pages`; the three landing sections ran before that edit. The first run is in the git history.
+This is the second run, made on 2026-12-02 with the skills of that day. Right after the run, the proof, install, and footer rules were added to `landing-pages`; the three landing sections ran before that edit. The skills used are the ones at commit `3394ebf`. After that, an audit against WCAG, OWASP, the PostgreSQL docs, and widely used skill repos tightened all eight build skills. This run has not been repeated with the audited skills. The first run is in the git history.
 
 Every agent got a brief file and the same technical constraints, word for word. Agents worked in matched groups: landing sections (3 briefs), app screens (two groups of 3), copy (2), and the API route (1). Each group ran once without skills and once with them. The only difference was the first instruction:
 

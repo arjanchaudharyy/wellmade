@@ -88,6 +88,11 @@ svg { flex: none; }
 .gh { display: inline-grid; place-items: center; width: 40px; height: 40px; color: var(--muted); }
 .gh:hover { color: var(--ink); }
 .gh svg { width: 20px; height: 20px; }
+.motion { border: 0; background: none; cursor: pointer; padding: 0; }
+.motion[hidden] { display: none; }
+.motion svg * { fill: none; stroke: currentColor; stroke-width: 2.25; stroke-linejoin: round; }
+.motion .i-play, .motion[aria-pressed="true"] .i-pause { display: none; }
+.motion[aria-pressed="true"] .i-play { display: inline; }
 .nav-progress { position: absolute; left: -1px; right: -1px; bottom: -1px; height: 2px; background: var(--accent); transform: scaleX(var(--sp, 0)); transform-origin: left; }
 .menu { display: none; width: 40px; height: 40px; border: 0; background: none; cursor: pointer; position: relative; }
 .menu i { position: absolute; left: 11px; right: 11px; height: 1.5px; background: var(--ink); transition: transform 300ms var(--ease-out); }
@@ -103,7 +108,7 @@ svg { flex: none; }
   .nav-actions { margin-left: auto; }
   .menu { display: inline-block; }
 }
-@media (max-width: 380px) { .gh { display: none; } }
+@media (max-width: 380px) { a.gh { display: none; } }
 
 /* ---------- type ---------- */
 .h-hero {
@@ -248,7 +253,8 @@ svg { flex: none; }
 .proof-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s8); align-items: end; margin-bottom: var(--s12); }
 .proof-head .sec-head { margin-bottom: 0; }
 .tally { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1px solid var(--line); }
-.tally > div { padding: var(--s4) var(--s6); min-width: 168px; }
+.tally > div { padding: var(--s4) var(--s6); min-width: 0; }
+@media (max-width: 360px) { .tally > div { padding: var(--s4); } }
 .tally > div + div { border-left: 1px solid var(--line); }
 .tally dt { font-size: 13px; color: var(--muted); }
 .tally dd { font-size: 15px; color: var(--muted); }
