@@ -1,6 +1,6 @@
 # Same prompt, with and without wellmade
 
-Twelve briefs. Each brief went to the same model (Claude Opus 5.5) twice. Neither output was edited.
+Twelve briefs. Each brief went to the same model (Claude Opus) twice. Neither output was edited.
 
 | Folder | Brief | Skills loaded on the "with" side |
 | --- | --- | --- |
@@ -21,7 +21,7 @@ Each folder has `without.html` and `with.html` (the generated source, exactly as
 
 ## Method
 
-This is the second run, made on 2026-12-02 with the skills as they are in this commit. The first run is in the git history.
+This is the second run, made on 2026-12-02 with the skills of that day. Right after the run, the proof, install, and footer rules were added to `landing-pages`; the three landing sections ran before that edit. The first run is in the git history.
 
 Every agent got a brief file and the same technical constraints, word for word. Agents worked in matched groups: landing sections (3 briefs), app screens (two groups of 3), copy (2), and the API route (1). Each group ran once without skills and once with them. The only difference was the first instruction:
 
@@ -51,7 +51,7 @@ python3 compose.py <dir> <out> captions.json
 ## What we saw
 
 - The default output is often polished. On the mobile screen it is richer to look at. The dashboard is a near tie.
-- What changes reliably is honesty. In 9 of the 11 page and copy briefs the default invented something the brief did not give it: a user count with made-up customer logos and an hourly price, a "Most popular" badge, product features ("works offline"), an "All systems normal" status, integrations, a refund policy, reply-time promises, speed and abuse numbers in the email, and fake likes and views on the post. We found no invented claims in the wellmade runs.
+- What changes reliably is honesty. In 9 of the 11 page and copy briefs the default invented something the brief did not give it: a user count with made-up customer logos and an hourly price, a "Most popular" badge, product features ("works offline"), an "All systems normal" status, integrations, a refund policy, reply-time promises, speed and abuse numbers in the email, and fake likes and views on the post. We found no invented claims in the wellmade runs. A made-up claim here means a number, proof, policy, or promise the brief never gave. The closest call: the wellmade onboarding screen says replies "go out from your support address". We read that as how the screen works, not an invented claim.
 - The wellmade versions are quieter: fewer font families, one accent, buttons that name their outcome, plainer copy.
 - The coupon route went to wellmade. It runs each step as one atomic statement, gives the same answer for unknown, expired, and used codes, rate-limits by user and IP, and makes retries safe. The default sends `BEGIN` and `COMMIT` as separate pooled calls and returns 404, 409, or 410, which tells a caller which codes exist.
 

@@ -18,11 +18,11 @@ None of that is a missing feature. It is missing craft. `wellmade` is that craft
 
 ## Same prompt, with and without wellmade
 
-Twelve briefs: eleven pages and pieces of copy, plus one backend API route. Each one went to the same model (Claude Opus 5.5) twice, word for word the same. The only difference was one line telling one agent to read the skills first. Neither output was edited. This is the second run, made with the skills as they are today.
+Twelve briefs: eleven pages and pieces of copy, plus one backend API route. Each one went to the same model (Claude Opus) twice, word for word the same. The only difference was one line telling one agent to read the skills first. Neither output was edited. This is the second run, made on 2026-12-02.
 
 **What we saw.**
 - The default is often polished. Sometimes it is richer to look at. The dashboard is a near tie.
-- What changes reliably is honesty. In 9 of the 11 page and copy briefs, the default invented something the brief never gave it: a user count with made-up customer logos, a "Most popular" badge, product features, a "systems normal" status, integrations, a refund policy, reply-time promises, speed and abuse numbers, and fake likes and views. We found no invented claims in the wellmade runs.
+- What changes reliably is honesty. In 9 of the 11 page and copy briefs, the default invented something the brief never gave it: a user count with made-up customer logos, a "Most popular" badge, product features, a "systems normal" status, integrations, a refund policy, reply-time promises, speed and abuse numbers, and fake likes and views. We found no invented claims in the wellmade runs. A made-up claim here means a number, proof, policy, or promise the brief never gave. The closest call: the wellmade onboarding screen says replies "go out from your support address". We read that as how the screen works, not an invented claim.
 - The wellmade runs were quieter: fewer fonts, one accent, buttons that name their outcome, plainer copy.
 - The backend route went to wellmade this time: one atomic statement per call, the same answer for unknown, expired, and used codes, rate limits, and safe retries. The default sent `BEGIN` and `COMMIT` as separate pooled calls and told callers which codes exist.
 
