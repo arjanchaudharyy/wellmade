@@ -21,7 +21,7 @@
   --leading-tight: 1.05;
   --leading-body: 1.55;
   --tracking-tight: -0.02em;
-  --tracking-label: 0.08em;
+  --tracking-label: 0;       /* labels: sentence case, same sans, medium weight; not uppercase mono */
 
   --weight-regular: 400;
   --weight-medium: 500;

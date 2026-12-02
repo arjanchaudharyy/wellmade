@@ -33,7 +33,7 @@ Type carries most of the perceived quality. Get it right first.
 - A display serif is a valid second family for a hero, but it is the second family, not a third. Never run three faces.
 - Build a scale, do not pick sizes ad hoc. A simple modular scale works: 12, 14, 16, 20, 26, 34, 48, 64. Use a named step, not a free number.
 - Set line height by role: tight for display (1.0 to 1.1), comfortable for body (1.5 to 1.6).
-- Control tracking: slightly negative on large display, slightly positive and uppercase on small mono labels.
+- Control tracking: slightly negative on large display, zero on body and labels. Set labels in sentence case, not uppercase with wide tracking.
 - Limit weights to two or three (for example 400, 500, 600). More weights look noisy.
 - Body text must be readable: at least 15px, real contrast, never gray text over a busy texture.
 

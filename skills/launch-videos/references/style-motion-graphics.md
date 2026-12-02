@@ -95,7 +95,7 @@ Effects sit 5 dB under the music on average. All of them except the impacts are 
 
 ## What gets rejected
 
-- Background grid lines and corner registration marks. Grain and glow used as decoration. Particle nebulas.
+- A background grid across the whole frame, and corner registration marks. Grain and glow used as decoration. Particle nebulas. (Faint design-file guides that run along one board's text, as in the template, are fine: they mark alignment, not texture.)
 - Gray paper backgrounds that look muddy next to white.
 - Monospace or uppercase letter-spaced labels everywhere.
 - Text that overlaps during a transition.
