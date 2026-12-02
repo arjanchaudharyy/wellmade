@@ -3,400 +3,391 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Create your account · Ledger Notes</title>
+<title>Sign up · Quire</title>
 <style>
-  :root {
-    /* Type: one family, one scale */
-    --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-    --t-12: 12px; --t-14: 14px; --t-16: 16px; --t-20: 20px; --t-26: 26px; --t-34: 34px; --t-48: 48px;
+/* System: Inter only, scale 12/14/16/20/26/34, weights 400/500/600, 4px spacing scale.
+   Warm neutral base, one accent (deep green) for action, muted red only for the error, 8px radius, 1px borders. */
+:root {
+  color-scheme: light;
+  --font: "Inter", system-ui, sans-serif;
 
-    /* Color: warm neutral base, one accent, muted danger */
-    --bg: #FBFAF8;
-    --panel: #F2F0EB;
-    --surface: #FFFFFF;
-    --line: #E3E0D9;
-    --line-strong: #CFCBC2;
-    --text: #1C1B19;
-    --text-2: #55524C;
-    --text-3: #6E6A63;
-    --accent: #2D4BD1;
-    --accent-hover: #233CB0;
-    --accent-soft: #E9EDFB;
-    --danger: #B42318;
-    --danger-soft: #FDF2F1;
-    --focus: rgba(45, 75, 209, 0.28);
+  --bg: #fbfaf8;
+  --surface: #ffffff;
+  --panel: #f1efea;
+  --line: #e3e0d9;
+  --line-strong: #cfcbc2;
+  --ink: #1c1b19;
+  --ink-2: #4a4843;
+  --ink-3: #6b6860;
+  --accent: #1e5b4f;
+  --accent-hover: #174a40;
+  --accent-soft: #e3eeea;
+  --danger: #a8322a;
+  --danger-soft: #fbeeec;
+  --focus: #1e5b4f;
 
-    /* Spacing: 4px base */
-    --s-4: 4px; --s-8: 8px; --s-12: 12px; --s-16: 16px; --s-24: 24px; --s-32: 32px; --s-48: 48px; --s-64: 64px; --s-96: 96px;
+  --t-12: 12px; --t-14: 14px; --t-16: 16px; --t-20: 20px; --t-26: 26px; --t-34: 34px;
+  --s-4: 4px; --s-8: 8px; --s-12: 12px; --s-16: 16px; --s-24: 24px; --s-32: 32px; --s-48: 48px; --s-64: 64px; --s-96: 96px;
+  --r: 8px;
+}
 
-    /* Shape: one small radius */
-    --r: 8px;
-  }
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: var(--t-16);
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-underline-offset: 3px; }
+a:hover { color: var(--accent-hover); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 
-  * { box-sizing: border-box; }
-  html, body { height: 100%; }
-  body {
-    margin: 0;
-    font-family: var(--font);
-    font-size: var(--t-16);
-    line-height: 1.5;
-    color: var(--text);
-    background: var(--bg);
-    -webkit-font-smoothing: antialiased;
-  }
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: 100vh;
+}
 
-  .page {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    min-height: 100vh;
-    min-height: 860px;
-  }
+/* Form side */
+.form-side {
+  display: flex;
+  flex-direction: column;
+  padding: var(--s-32) var(--s-64);
+}
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-8);
+  font-size: var(--t-20);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-decoration: none;
+}
+.top-switch { font-size: var(--t-14); color: var(--ink-3); }
+.top-switch a { font-weight: 500; }
 
-  /* Left: product context */
-  .context {
-    background: var(--panel);
-    border-right: 1px solid var(--line);
-    padding: var(--s-48) var(--s-64);
-    display: flex;
-    flex-direction: column;
-  }
-  .brand {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--s-12);
-    font-size: var(--t-16);
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    color: var(--text);
-    text-decoration: none;
-  }
-  .brand svg { display: block; }
-  .pitch {
-    margin-top: auto;
-    margin-bottom: auto;
-    max-width: 520px;
-    padding: var(--s-48) 0;
-  }
-  .pitch h2 {
-    margin: 0;
-    font-size: var(--t-48);
-    line-height: 1.05;
-    font-weight: 600;
-    letter-spacing: -0.03em;
-  }
-  .pitch p {
-    margin: var(--s-16) 0 0;
-    font-size: var(--t-20);
-    line-height: 1.5;
-    color: var(--text-2);
-    max-width: 440px;
-  }
+.form-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: var(--s-24) 0;
+}
+.form-col { width: 100%; max-width: 400px; margin-left: calc((100% - 400px) / 2); }
 
-  /* Drawn note preview */
-  .note {
-    margin-top: var(--s-48);
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--r);
-    padding: var(--s-24);
-    max-width: 440px;
-  }
-  .note-meta {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-size: var(--t-12);
-    color: var(--text-3);
-  }
-  .note-tag {
-    display: inline-block;
-    padding: 2px var(--s-8);
-    border-radius: 4px;
-    background: var(--accent-soft);
-    color: var(--accent);
-    font-weight: 500;
-  }
-  .note h3 {
-    margin: var(--s-12) 0 var(--s-8);
-    font-size: var(--t-16);
-    font-weight: 600;
-    letter-spacing: -0.01em;
-  }
-  .note ul {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    font-size: var(--t-14);
-    color: var(--text-2);
-  }
-  .note li {
-    position: relative;
-    padding-left: var(--s-16);
-    margin-top: var(--s-4);
-  }
-  .note li::before {
-    content: "";
-    position: absolute;
-    left: 2px;
-    top: 9px;
-    width: 4px;
-    height: 4px;
-    border-radius: 50%;
-    background: var(--line-strong);
-  }
-  .note mark {
-    background: #FFF1B8;
-    color: inherit;
-    padding: 0 2px;
-    border-radius: 2px;
-  }
-  .context-foot {
-    font-size: var(--t-14);
-    color: var(--text-3);
-  }
+h1 {
+  margin: 0;
+  font-size: var(--t-34);
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.lede {
+  margin: var(--s-12) 0 0;
+  font-size: var(--t-16);
+  color: var(--ink-2);
+}
 
-  /* Right: form */
-  .auth {
-    display: flex;
-    flex-direction: column;
-    padding: var(--s-48) var(--s-64);
-  }
-  .auth-top {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    gap: var(--s-8);
-    font-size: var(--t-14);
-    color: var(--text-2);
-  }
-  .auth-main {
-    margin: auto;
-    width: 100%;
-    max-width: 400px;
-    padding: var(--s-32) 0;
-  }
-  h1 {
-    margin: 0;
-    font-size: var(--t-26);
-    line-height: 1.2;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-  }
-  .lede {
-    margin: var(--s-8) 0 0;
-    font-size: var(--t-16);
-    color: var(--text-2);
-  }
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-12);
+  width: 100%;
+  min-height: 48px;
+  padding: 0 var(--s-16);
+  border-radius: var(--r);
+  font: 500 var(--t-16)/1 var(--font);
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn-google {
+  margin-top: var(--s-32);
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+}
+.btn-google:hover { background: var(--bg); border-color: var(--ink-3); color: var(--ink); }
+.btn-primary {
+  margin-top: var(--s-24);
+  background: var(--accent);
+  color: #ffffff;
+  border: 1px solid var(--accent);
+}
+.btn-primary:hover { background: var(--accent-hover); }
 
-  a { color: var(--accent); text-decoration: none; font-weight: 500; }
-  a:hover { text-decoration: underline; text-underline-offset: 2px; }
-  a:focus-visible, button:focus-visible, input:focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 3px var(--focus);
-  }
-  a:focus-visible { border-radius: 4px; }
+.divider {
+  display: flex;
+  align-items: center;
+  gap: var(--s-12);
+  margin: var(--s-24) 0;
+  font-size: var(--t-14);
+  color: var(--ink-3);
+}
+.divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 
-  .btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--s-12);
-    width: 100%;
-    height: 44px;
-    padding: 0 var(--s-16);
-    border-radius: var(--r);
-    font: inherit;
-    font-size: var(--t-16);
-    font-weight: 500;
-    cursor: pointer;
-    transition: background-color 150ms ease-out, border-color 150ms ease-out;
-  }
-  .btn-google {
-    margin-top: var(--s-32);
-    background: var(--surface);
-    color: var(--text);
-    border: 1px solid var(--line-strong);
-  }
-  .btn-google:hover { background: #F7F6F3; }
-  .btn-primary {
-    margin-top: var(--s-24);
-    background: var(--accent);
-    color: #fff;
-    border: 1px solid var(--accent);
-  }
-  .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.field + .field { margin-top: var(--s-16); }
+label {
+  display: block;
+  margin-bottom: var(--s-8);
+  font-size: var(--t-14);
+  font-weight: 500;
+  color: var(--ink);
+}
+input {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 var(--s-12);
+  font: 400 var(--t-16)/1.5 var(--font);
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r);
+}
+input:hover { border-color: var(--ink-3); }
+input:focus-visible { outline: 2px solid var(--focus); outline-offset: 0; border-color: var(--focus); }
+input[aria-invalid="true"] { border-color: var(--danger); box-shadow: 0 0 0 1px var(--danger); }
+input[aria-invalid="true"]:focus-visible { outline-color: var(--danger); }
 
-  .divider {
-    display: flex;
-    align-items: center;
-    gap: var(--s-16);
-    margin: var(--s-24) 0;
-    font-size: var(--t-14);
-    color: var(--text-3);
-  }
-  .divider::before, .divider::after {
-    content: "";
-    flex: 1;
-    height: 1px;
-    background: var(--line);
-  }
+.error {
+  display: flex;
+  gap: var(--s-8);
+  margin-top: var(--s-8);
+  padding: var(--s-12);
+  font-size: var(--t-14);
+  line-height: 1.45;
+  color: var(--danger);
+  background: var(--danger-soft);
+  border-radius: var(--r);
+}
+.error svg { flex: none; margin-top: 2px; }
+.error p { margin: 0; color: var(--ink); }
+.error strong { font-weight: 600; color: var(--danger); display: block; }
+.error a { color: var(--danger); font-weight: 500; }
 
-  .field + .field { margin-top: var(--s-16); }
-  label {
-    display: block;
-    margin-bottom: var(--s-8);
-    font-size: var(--t-14);
-    font-weight: 500;
-    color: var(--text);
-  }
-  .input {
-    display: block;
-    width: 100%;
-    height: 44px;
-    padding: 0 var(--s-12);
-    border: 1px solid var(--line-strong);
-    border-radius: var(--r);
-    background: var(--surface);
-    font: inherit;
-    font-size: var(--t-16);
-    color: var(--text);
-    transition: border-color 150ms ease-out;
-  }
-  .input:hover { border-color: #B9B4AA; }
-  .input[aria-invalid="true"] {
-    border-color: var(--danger);
-    background: var(--surface);
-  }
-  .input[aria-invalid="true"]:focus-visible { box-shadow: 0 0 0 3px rgba(180, 35, 24, 0.2); }
+.terms {
+  margin: var(--s-16) 0 0;
+  font-size: var(--t-12);
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+.terms a { color: var(--ink-2); }
 
-  .error {
-    display: flex;
-    gap: var(--s-8);
-    margin-top: var(--s-8);
-    font-size: var(--t-14);
-    line-height: 1.45;
-    color: var(--danger);
-  }
-  .error svg { flex: none; margin-top: 2px; }
-  .error a { color: var(--danger); text-decoration: underline; text-underline-offset: 2px; font-weight: 600; }
 
-  .hint {
-    margin-top: var(--s-8);
-    font-size: var(--t-14);
-    color: var(--text-3);
-  }
+.foot {
+  display: flex;
+  gap: var(--s-24);
+  font-size: var(--t-12);
+  color: var(--ink-3);
+}
+.foot a { color: var(--ink-3); text-decoration: none; }
+.foot a:hover { color: var(--ink); text-decoration: underline; }
 
-  .legal {
-    margin: var(--s-24) 0 0;
-    font-size: var(--t-14);
-    line-height: 1.5;
-    color: var(--text-3);
-  }
-  .legal a { color: var(--text-2); text-decoration: underline; text-underline-offset: 2px; font-weight: 500; }
-  .legal a:hover { color: var(--text); }
+/* Preview side: a quiet picture of the product, drawn in HTML */
+.preview-side {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--s-64);
+  background: var(--panel);
+  border-left: 1px solid var(--line);
+  overflow: hidden;
+}
+.window {
+  width: 100%;
+  max-width: 560px;
+  display: grid;
+  grid-template-columns: 176px minmax(0, 1fr);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(28, 27, 25, 0.04), 0 16px 40px -16px rgba(28, 27, 25, 0.16);
+  overflow: hidden;
+}
+.w-side {
+  padding: var(--s-16) var(--s-12);
+  background: var(--bg);
+  border-right: 1px solid var(--line);
+  font-size: var(--t-12);
+  color: var(--ink-2);
+}
+.w-side h2 {
+  margin: 0 0 var(--s-8);
+  padding: 0 var(--s-8);
+  font-size: var(--t-12);
+  font-weight: 500;
+  color: var(--ink-3);
+}
+.w-side h2 + ul + h2 { margin-top: var(--s-16); }
+.w-side ul { list-style: none; margin: 0; padding: 0; }
+.w-side li {
+  display: flex;
+  align-items: center;
+  gap: var(--s-8);
+  padding: 6px var(--s-8);
+  border-radius: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.w-side li.on { background: var(--accent-soft); color: var(--accent); font-weight: 500; }
+.w-side li svg { flex: none; }
 
-  @media (max-width: 960px) {
-    .page { grid-template-columns: 1fr; min-height: 0; }
-    .context { display: none; }
-    .auth { padding: var(--s-24) var(--s-16); min-height: 100vh; }
-    .auth-top { justify-content: space-between; }
-    .auth-top .brand-mobile { display: inline-flex; }
-  }
-  .brand-mobile { display: none; margin-right: auto; }
+.w-note { padding: var(--s-24) var(--s-24) var(--s-32); min-width: 0; }
+.w-meta { font-size: var(--t-12); color: var(--ink-3); }
+.w-title {
+  margin: var(--s-8) 0 var(--s-16);
+  font-size: var(--t-20);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.w-note p { margin: 0 0 var(--s-12); font-size: var(--t-14); line-height: 1.6; color: var(--ink-2); }
+.w-note mark { background: #f3e7b8; color: var(--ink); padding: 0 2px; border-radius: 2px; }
+.w-note ul { margin: 0 0 var(--s-12); padding-left: var(--s-16); font-size: var(--t-14); line-height: 1.6; color: var(--ink-2); }
+.w-note li + li { margin-top: var(--s-4); }
+.todo { display: flex; gap: var(--s-8); align-items: flex-start; font-size: var(--t-14); color: var(--ink-2); line-height: 1.6; }
+.todo + .todo { margin-top: var(--s-4); }
+.box { flex: none; width: 14px; height: 14px; margin-top: 4px; border: 1px solid var(--line-strong); border-radius: 4px; background: var(--surface); }
+.box.done { background: var(--accent); border-color: var(--accent); display: grid; place-items: center; }
+.todo.done span { color: var(--ink-3); text-decoration: line-through; }
+.caret { display: inline-block; width: 1px; height: 16px; margin-left: 1px; vertical-align: -3px; background: var(--ink); }
 
-  @media (prefers-reduced-motion: reduce) {
-    * { transition: none !important; }
-  }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+@media (max-width: 960px) {
+  .page { grid-template-columns: 1fr; }
+  .preview-side { display: none; }
+  .form-side { padding: var(--s-24) var(--s-16); }
+  .form-col { margin-left: auto; margin-right: auto; }
+}
 </style>
 </head>
 <body>
-  <div class="page">
-
-    <aside class="context" aria-label="About Ledger Notes">
+<div class="page">
+  <main class="form-side">
+    <header class="top">
       <a class="brand" href="/">
-        <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
-          <rect x="0.5" y="0.5" width="27" height="27" rx="7.5" fill="#1C1B19"/>
-          <path d="M9 8.5h7.5L20 12v7.5H9z" fill="none" stroke="#FBFAF8" stroke-width="1.6" stroke-linejoin="round"/>
-          <path d="M11.5 14h6M11.5 17h4" stroke="#FBFAF8" stroke-width="1.6" stroke-linecap="round"/>
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="2.5" width="15" height="19" rx="3" fill="none" stroke="#1e5b4f" stroke-width="1.75"/>
+          <path d="M7 8h7M7 12h7M7 16h4" stroke="#1e5b4f" stroke-width="1.75" stroke-linecap="round"/>
+          <path d="M18 6.5h1.5a1.5 1.5 0 0 1 1.5 1.5v11.5a2 2 0 0 1-2 2H9" fill="none" stroke="#1e5b4f" stroke-width="1.75" stroke-linecap="round"/>
         </svg>
-        Ledger Notes
+        Quire
       </a>
+      <p class="top-switch">Have an account? <a href="/signin">Sign in</a></p>
+    </header>
 
-      <div class="pitch">
-        <h2>Write it down once. Find it when it counts.</h2>
-        <p>Notes for lectures, meetings and reading. Search every page you have written, the moment you save it.</p>
-
-        <div class="note" aria-hidden="true">
-          <div class="note-meta">
-            <span class="note-tag">Econ 201</span>
-            <span>Tue, 10:40</span>
-          </div>
-          <h3>Week 6: Price elasticity</h3>
-          <ul>
-            <li>Elastic if |E| &gt; 1. Revenue falls when price rises.</li>
-            <li>Insulin, gasoline: <mark>inelastic in the short run</mark></li>
-            <li>Ask in office hours: cross-price example from the reading</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="context-foot">Works in your browser, on Mac, Windows, iOS and Android.</div>
-    </aside>
-
-    <main class="auth">
-      <div class="auth-top">
-        <a class="brand brand-mobile" href="/">Ledger Notes</a>
-        <span>Already have an account?</span>
-        <a href="/signin">Sign in</a>
-      </div>
-
-      <div class="auth-main">
+    <div class="form-wrap">
+      <div class="form-col">
         <h1>Create your account</h1>
-        <p class="lede">Start with Google, or use your email.</p>
+        <p class="lede">Lecture notes, meeting notes, reading notes. Keep them in one place.</p>
 
-        <form action="/signup/google" method="post">
-          <button class="btn btn-google" type="submit">
-            <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
-              <path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.92c1.7-1.57 2.68-3.88 2.68-6.62z"/>
-              <path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.26c-.8.54-1.84.86-3.04.86-2.34 0-4.32-1.58-5.03-3.7H.96v2.33A9 9 0 0 0 9 18z"/>
-              <path fill="#FBBC05" d="M3.97 10.72A5.4 5.4 0 0 1 3.68 9c0-.6.1-1.18.29-1.72V4.95H.96A9 9 0 0 0 0 9c0 1.45.35 2.83.96 4.05l3.01-2.33z"/>
-              <path fill="#EA4335" d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.58A9 9 0 0 0 .96 4.95l3.01 2.33C4.68 5.16 6.66 3.58 9 3.58z"/>
-            </svg>
-            Continue with Google
-          </button>
-        </form>
+        <a class="btn btn-google" href="/auth/google">
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+            <path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.92c1.7-1.57 2.68-3.88 2.68-6.62Z"/>
+            <path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.26c-.8.54-1.84.86-3.04.86-2.34 0-4.32-1.58-5.03-3.7H.96v2.33A9 9 0 0 0 9 18Z"/>
+            <path fill="#FBBC05" d="M3.97 10.72A5.4 5.4 0 0 1 3.68 9c0-.6.1-1.18.29-1.72V4.95H.96A9 9 0 0 0 0 9c0 1.45.35 2.83.96 4.05l3.01-2.33Z"/>
+            <path fill="#EA4335" d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.58A9 9 0 0 0 .96 4.95l3.01 2.33C4.68 5.16 6.66 3.58 9 3.58Z"/>
+          </svg>
+          Continue with Google
+        </a>
 
-        <div class="divider" role="separator">or</div>
+        <div class="divider" role="separator">or sign up with email</div>
 
         <form action="/signup" method="post" novalidate>
           <div class="field">
             <label for="email">Email</label>
-            <input class="input" id="email" name="email" type="email" autocomplete="email"
-                   value="maya.chen@outlook.com" aria-invalid="true" aria-describedby="email-error" required>
-            <p class="error" id="email-error" role="alert" style="margin-bottom:0">
+            <input id="email" name="email" type="email" autocomplete="email" inputmode="email"
+                   value="maya.chen@northfield.edu" aria-invalid="true" aria-describedby="email-error" required>
+            <div class="error" id="email-error" role="alert">
               <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
                 <circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/>
                 <path d="M8 4.5v4.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
                 <circle cx="8" cy="11.25" r="0.9" fill="currentColor"/>
               </svg>
-              <span>This email already has an account. <a href="/signin?email=maya.chen%40outlook.com">Sign in instead</a>, or use a different email.</span>
-            </p>
+              <p><strong>This email already has an account.</strong>
+                <a href="/signin?email=maya.chen%40northfield.edu">Sign in instead</a>, or use a different email.</p>
+            </div>
           </div>
 
           <div class="field">
             <label for="password">Password</label>
-            <input class="input" id="password" name="password" type="password" autocomplete="new-password"
-                   minlength="8" aria-describedby="password-hint" required>
-            <p class="hint" id="password-hint" style="margin-bottom:0">At least 8 characters.</p>
+            <input id="password" name="password" type="password" autocomplete="new-password" value="lecture-notes-fall" required>
           </div>
 
           <button class="btn btn-primary" type="submit">Create account</button>
+
+          <p class="terms">By creating an account, you agree to the
+            <a href="/terms">Terms of Service</a> and <a href="/privacy">Privacy Policy</a>.</p>
         </form>
 
-        <p class="legal">By creating an account, you agree to our <a href="/terms">Terms of Service</a> and <a href="/privacy">Privacy Policy</a>.</p>
       </div>
-    </main>
+    </div>
 
-  </div>
+    <footer class="foot">
+      <span>&copy; 2026 Quire</span>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+      <a href="/help">Help</a>
+    </footer>
+  </main>
+
+  <aside class="preview-side" aria-hidden="true">
+    <div class="window">
+      <div class="w-side">
+        <h2>Fall term</h2>
+        <ul>
+          <li class="on">
+            <svg width="14" height="14" viewBox="0 0 14 14"><rect x="2.5" y="1.5" width="9" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.25"/><path d="M5 5h4M5 7.5h4" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg>
+            Econ 201
+          </li>
+          <li>
+            <svg width="14" height="14" viewBox="0 0 14 14"><rect x="2.5" y="1.5" width="9" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.25"/><path d="M5 5h4M5 7.5h4" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg>
+            Organic chemistry
+          </li>
+          <li>
+            <svg width="14" height="14" viewBox="0 0 14 14"><rect x="2.5" y="1.5" width="9" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.25"/><path d="M5 5h4M5 7.5h4" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg>
+            Thesis reading
+          </li>
+        </ul>
+        <h2>Work</h2>
+        <ul>
+          <li>
+            <svg width="14" height="14" viewBox="0 0 14 14"><rect x="2.5" y="1.5" width="9" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.25"/><path d="M5 5h4M5 7.5h4" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg>
+            Library shifts
+          </li>
+          <li>
+            <svg width="14" height="14" viewBox="0 0 14 14"><rect x="2.5" y="1.5" width="9" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.25"/><path d="M5 5h4M5 7.5h4" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg>
+            Team sync notes
+          </li>
+        </ul>
+      </div>
+      <div class="w-note">
+        <div class="w-meta">Econ 201 &middot; Tuesday</div>
+        <div class="w-title">Week 9: Supply shocks</div>
+        <p>A <mark>negative supply shock</mark> shifts the supply curve left. Price goes up, quantity goes down.</p>
+        <ul>
+          <li>Example: the 1973 oil embargo</li>
+          <li>Short run vs. long run response differs</li>
+        </ul>
+        <div class="todo done"><span class="box done"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M2 5.2 4.1 7.2 8 3" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Read chapter 12</span></div>
+        <div class="todo"><span class="box"></span><span>Ask about elasticity in office hours<span class="caret"></span></span></div>
+      </div>
+    </div>
+  </aside>
+</div>
 </body>
 </html>

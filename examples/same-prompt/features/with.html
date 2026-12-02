@@ -3,550 +3,426 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Features</title>
+<title>Features: alerts, stack traces, replay, releases</title>
+<meta name="description" content="Every error comes with an alert, a source-mapped stack trace, the user's session, and the release that shipped it.">
+<meta name="theme-color" content="#F7F7F8">
 <style>
-  /* System: Geist for everything, JetBrains Mono only inside the code sample.
-     Neutral gray ramp, one blue accent, muted red for errors only. 4px spacing, 8px radius, 1px borders. */
+  /* System: IBM Plex Sans (400/500/600), IBM Plex Mono only inside the code view.
+     Cool neutral base, one accent (blue). Muted red and green carry meaning only (error, fixed).
+     4px spacing scale. One 12px radius for tiles, 6px for inner elements. 1px borders, no shadows. */
   :root {
-    --bg: #FAFAF9;
+    --font: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
+
+    --bg: #F7F7F8;
     --surface: #FFFFFF;
-    --surface-2: #F4F4F2;
-    --line: #E4E4E0;
-    --line-strong: #D4D4CF;
-    --text: #18181B;
-    --text-2: #52525B;
-    --text-3: #71717A;
-    --accent: #2F54D9;
-    --accent-soft: #EEF2FD;
-    --danger: #B4362A;
-    --danger-soft: #FBEDEB;
-    --ok: #2F7A4E;
+    --stage: #EFF0F2;
+    --ink: #121417;
+    --ink-2: #4A4F57;
+    --ink-3: #7B8089;
+    --line: #E1E3E7;
+    --line-2: #CDD0D6;
+    --accent: #2457D6;
+    --accent-soft: #E7EDFC;
+    --err: #B93A2B;
+    --err-soft: #FBECEA;
+    --ok: #2C7450;
+    --ok-soft: #E7F3EC;
 
     --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px;
     --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px;
 
-    --r: 8px;
-    --r-sm: 6px;
+    --t-12: 12px; --t-13: 13px; --t-14: 14px; --t-16: 16px; --t-20: 20px;
+    --t-26: 26px; --t-48: 48px;
 
-    --sans: "Geist", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-    --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #0F0F11;
-      --surface: #17171A;
-      --surface-2: #1E1E22;
-      --line: #2A2A2F;
-      --line-strong: #3A3A40;
-      --text: #F4F4F5;
-      --text-2: #B4B4BC;
-      --text-3: #8E8E98;
-      --accent: #7C97F5;
-      --accent-soft: #1D2440;
-      --danger: #E67466;
-      --danger-soft: #3A1E1B;
-      --ok: #6CC08F;
-    }
+    --r-tile: 12px;
+    --r-inner: 6px;
   }
 
   * { box-sizing: border-box; }
   body {
     margin: 0;
     background: var(--bg);
-    color: var(--text);
-    font-family: var(--sans);
-    font-size: 16px;
-    line-height: 1.55;
+    color: var(--ink);
+    font-family: var(--font);
     -webkit-font-smoothing: antialiased;
   }
 
-  .features {
-    padding: var(--s9) var(--s7);
-  }
-  .wrap {
-    max-width: 1200px;
-    margin: 0 auto;
-  }
+  .features { padding: var(--s9) var(--s8); }
+  .wrap { max-width: 1216px; margin: 0 auto; }
 
-  /* Header: headline left, explanation and link right */
   .head {
     display: grid;
-    grid-template-columns: 7fr 5fr;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
     gap: var(--s8);
     align-items: end;
-    padding-bottom: var(--s7);
     margin-bottom: var(--s7);
-    border-bottom: 1px solid var(--line);
-  }
-  .eyebrow {
-    margin: 0 0 var(--s4);
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--accent);
   }
   h2 {
     margin: 0;
-    font-size: 48px;
-    line-height: 1.06;
-    letter-spacing: -0.025em;
+    font-size: var(--t-48);
+    line-height: 1.08;
     font-weight: 600;
-    max-width: 14ch;
+    letter-spacing: -0.03em;
   }
-  .head p.lede {
-    margin: 0 0 var(--s5);
-    font-size: 20px;
-    line-height: 1.5;
-    color: var(--text-2);
-    max-width: 40ch;
+  .head p {
+    margin: 0;
+    max-width: 420px;
+    font-size: var(--t-16);
+    line-height: 1.6;
+    color: var(--ink-2);
   }
-  .link {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--s2);
-    min-height: 44px;
-    font-size: 16px;
-    font-weight: 500;
-    color: var(--text);
-    text-decoration: none;
-    border-bottom: 1px solid var(--line-strong);
-    transition: border-color 150ms ease-out, color 150ms ease-out;
-  }
-  .link:hover { color: var(--accent); border-color: var(--accent); }
-  .link:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
-  .link svg { transition: transform 150ms ease-out; }
-  .link:hover svg { transform: translateX(2px); }
 
-  /* Bento grid */
+  /* Uneven 2x2: 5/7 then 7/5 */
   .grid {
     display: grid;
-    grid-template-columns: repeat(12, 1fr);
+    grid-template-columns: repeat(12, minmax(0, 1fr));
     gap: var(--s5);
   }
-  .card {
+  .tile {
+    grid-column: span 6;
     display: flex;
     flex-direction: column;
     background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: var(--r);
+    border-radius: var(--r-tile);
     overflow: hidden;
-    min-width: 0;
+    transition: border-color 200ms ease-out;
   }
-  .c-alerts  { grid-column: span 5; }
-  .c-traces  { grid-column: span 7; }
-  .c-replay  { grid-column: span 7; }
-  .c-release { grid-column: span 5; }
+  .tile:hover { border-color: var(--line-2); }
+  .tile--5 { grid-column: span 5; }
+  .tile--7 { grid-column: span 7; }
 
-  .visual {
-    flex: 1;
-    min-height: 280px;
+  .stage {
+    height: 300px;
+    background: var(--stage);
+    border-bottom: 1px solid var(--line);
     padding: var(--s6);
-    background: var(--surface-2);
-    border-bottom: 1px solid var(--line);
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    position: relative;
+    overflow: hidden;
   }
-  .copy {
-    padding: var(--s5) var(--s6) var(--s6);
-  }
-  .copy .tag {
-    display: flex;
-    align-items: center;
-    gap: var(--s2);
-    margin: 0 0 var(--s3);
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--text-3);
-  }
-  .copy .tag svg { color: var(--accent); flex: none; }
-  h3 {
-    margin: 0 0 var(--s2);
-    font-size: 26px;
-    line-height: 1.2;
-    letter-spacing: -0.015em;
-    font-weight: 600;
-  }
-  .copy p.body {
+  .copy { padding: var(--s5) var(--s6) var(--s6); }
+  .kicker {
     margin: 0;
-    font-size: 16px;
-    color: var(--text-2);
-    max-width: 52ch;
-  }
-
-  /* 1. Alert mock */
-  .alert-stack { width: 100%; max-width: 380px; position: relative; }
-  .notif {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--r);
-    padding: var(--s4);
-  }
-  .notif.behind {
-    position: absolute;
-    left: var(--s4); right: var(--s4);
-    top: -10px;
-    height: 40px;
-    opacity: 0.6;
-  }
-  .notif.main { position: relative; box-shadow: 0 8px 24px -12px rgba(24,24,27,0.18); }
-  .notif-top {
-    display: flex; align-items: center; justify-content: space-between;
-    margin-bottom: var(--s3);
-    font-size: 12px; color: var(--text-3);
-  }
-  .notif-src { display: flex; align-items: center; gap: var(--s2); font-weight: 500; color: var(--text-2); }
-  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--danger); }
-  .notif-title { margin: 0 0 var(--s1); font-size: 14px; font-weight: 600; line-height: 1.4; }
-  .notif-sub { margin: 0 0 var(--s3); font-size: 12px; color: var(--text-3); }
-  .chips { display: flex; gap: var(--s2); flex-wrap: wrap; }
-  .chip {
-    font-size: 12px; font-weight: 500;
-    padding: 2px var(--s2);
-    border-radius: 4px;
-    background: var(--surface-2);
-    border: 1px solid var(--line);
-    color: var(--text-2);
-  }
-  .chip.danger { background: var(--danger-soft); border-color: transparent; color: var(--danger); }
-
-  /* 2. Stack trace mock: the one place mono is used */
-  .trace {
-    width: 100%;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--r);
-    overflow: hidden;
-    font-family: var(--mono);
-    font-size: 12px;
-    line-height: 1.7;
-  }
-  .trace-bar {
-    display: flex; align-items: center; gap: var(--s3);
-    padding: var(--s2) var(--s4);
-    border-bottom: 1px solid var(--line);
-    font-family: var(--sans);
-    font-size: 12px;
-    color: var(--text-3);
-  }
-  .trace-bar .min { text-decoration: line-through; text-decoration-color: var(--line-strong); }
-  .trace-bar .arrow { color: var(--text-3); }
-  .trace-bar .src { color: var(--text); font-weight: 500; }
-  .trace-body { padding: var(--s2) 0; }
-  .ln { display: grid; grid-template-columns: 48px 1fr; padding: 0 var(--s4) 0 0; white-space: pre; color: var(--text-2); }
-  .ln .n { text-align: right; padding-right: var(--s4); color: var(--text-3); opacity: 0.7; }
-  .ln.hit { background: var(--danger-soft); color: var(--text); box-shadow: inset 2px 0 0 var(--danger); }
-  .k { color: var(--accent); }
-  .trace-foot {
-    padding: var(--s2) var(--s4);
-    border-top: 1px solid var(--line);
-    font-family: var(--sans);
-    font-size: 12px;
-    color: var(--danger);
+    font-size: var(--t-14);
     font-weight: 500;
+    color: var(--accent);
+  }
+  h3 {
+    margin: var(--s2) 0 0;
+    font-size: var(--t-26);
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+  .copy p:last-child {
+    margin: var(--s2) 0 0;
+    font-size: var(--t-16);
+    line-height: 1.55;
+    color: var(--ink-2);
+    max-width: 520px;
   }
 
-  /* 3. Replay mock */
-  .replay {
-    width: 100%;
+  /* Shared bits */
+  .card {
     background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: var(--r);
-    overflow: hidden;
+    border-radius: var(--r-inner);
   }
-  .replay-chrome {
-    display: flex; align-items: center; gap: var(--s3);
-    padding: var(--s2) var(--s3);
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--t-12);
+    font-weight: 500;
+    padding: 2px var(--s2);
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .pill--err { color: var(--err); background: var(--err-soft); }
+  .pill--ok { color: var(--ok); background: var(--ok-soft); }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+  /* 1. Alerts */
+  .alerts { display: grid; gap: var(--s3); max-width: 400px; margin: 0 auto; padding-top: var(--s2); }
+  .alert { padding: var(--s4); display: grid; grid-template-columns: auto 1fr; gap: var(--s3); align-items: start; }
+  .alert__icon {
+    width: 32px; height: 32px; border-radius: var(--r-inner);
+    display: grid; place-items: center;
+    background: var(--err-soft); color: var(--err);
+  }
+  .alert__top { display: flex; justify-content: space-between; align-items: center; gap: var(--s2); }
+  .alert__title { font-size: var(--t-14); font-weight: 600; }
+  .alert__time { font-size: var(--t-12); color: var(--ink-3); white-space: nowrap; }
+  .alert__msg { margin: var(--s1) 0 0; font-size: var(--t-13); line-height: 1.5; color: var(--ink-2); }
+  .alert__meta { margin-top: var(--s2); display: flex; gap: var(--s2); flex-wrap: wrap; }
+  .alert--new { animation: drop 600ms cubic-bezier(.2,.7,.2,1) 300ms both; border-color: var(--line-2); }
+  .alert--old { opacity: .55; transform: scale(.97); transform-origin: top center; }
+  .chip {
+    font-size: var(--t-12); color: var(--ink-2);
+    border: 1px solid var(--line); border-radius: 4px; padding: 1px var(--s2);
+  }
+
+  /* 2. Stack trace */
+  .trace { padding: 0; overflow: hidden; }
+  .trace__bar {
+    display: flex; justify-content: space-between; align-items: center; gap: var(--s3);
+    padding: var(--s3) var(--s4);
     border-bottom: 1px solid var(--line);
   }
-  .lights { display: flex; gap: 6px; }
-  .lights i { width: 8px; height: 8px; border-radius: 50%; background: var(--line-strong); display: block; }
-  .url {
-    flex: 1;
-    font-size: 12px; color: var(--text-3);
-    background: var(--surface-2);
-    border-radius: 4px;
-    padding: 2px var(--s2);
+  .trace__err { font-size: var(--t-13); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .trace__err span { color: var(--err); }
+  .toggle {
+    display: inline-flex; flex: none;
+    border: 1px solid var(--line); border-radius: var(--r-inner);
+    font-size: var(--t-12); font-weight: 500; overflow: hidden;
   }
-  .screen {
-    position: relative;
-    display: grid;
-    grid-template-columns: 1fr 160px;
-    gap: var(--s4);
-    padding: var(--s4);
-    height: 150px;
+  .toggle span { padding: 3px var(--s2); color: var(--ink-3); }
+  .toggle span.on { background: var(--accent-soft); color: var(--accent); }
+  .code {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: var(--t-13);
+    line-height: 1.7;
+    color: var(--ink-2);
   }
-  .sk { background: var(--surface-2); border-radius: 4px; }
-  .sk-col { display: flex; flex-direction: column; gap: var(--s2); }
+  .frames { padding: var(--s3) var(--s4); border-bottom: 1px solid var(--line); }
+  .frames div { display: flex; justify-content: space-between; gap: var(--s4); }
+  .frames .fn { color: var(--ink); }
+  .frames .was { color: var(--ink-3); text-decoration: line-through; text-decoration-color: var(--line-2); }
+  .src { padding: var(--s2) 0; }
+  .src div { display: grid; grid-template-columns: 48px 1fr; padding: 0 var(--s4) 0 0; white-space: pre; }
+  .src .ln { text-align: right; padding-right: var(--s4); color: var(--ink-3); }
+  .src .hit { background: var(--err-soft); color: var(--ink); box-shadow: inset 2px 0 0 var(--err); }
+  .src .hit .ln { color: var(--err); }
+
+  /* 3. Session replay */
+  .replay { display: grid; grid-template-rows: 1fr auto; gap: var(--s4); height: 100%; }
+  .screen { position: relative; padding: var(--s4); overflow: hidden; }
+  .screen__bar { height: 10px; width: 38%; border-radius: 3px; background: var(--line); }
+  .screen__row { display: grid; grid-template-columns: 1.4fr 1fr; gap: var(--s4); margin-top: var(--s4); }
+  .block { border-radius: 4px; background: var(--stage); }
+  .lines { display: grid; gap: var(--s2); align-content: start; }
+  .lines i { display: block; height: 8px; border-radius: 3px; background: var(--line); }
   .field {
-    height: 28px; border: 1px solid var(--line); border-radius: 4px;
-    display: flex; align-items: center; padding: 0 var(--s2);
-    font-size: 12px; color: var(--text-3); letter-spacing: 0.15em;
+    display: flex; gap: var(--s2); margin-top: var(--s3);
   }
-  .btn-mock {
-    height: 32px; border-radius: 4px; background: var(--text);
-    margin-top: auto;
-  }
-  .cursor { position: absolute; right: 96px; bottom: 22px; }
+  .field .input { flex: 1; height: 28px; border: 1px solid var(--line); border-radius: 4px; padding: 0 var(--s2); font-size: var(--t-12); color: var(--ink-2); display: flex; align-items: center; }
+  .field .apply { height: 28px; padding: 0 var(--s3); border-radius: 4px; background: var(--ink); color: #fff; font-size: var(--t-12); font-weight: 500; display: flex; align-items: center; position: relative; }
   .click-ring {
-    position: absolute; right: 104px; bottom: 26px;
-    width: 22px; height: 22px; border-radius: 50%;
-    border: 1.5px solid var(--danger);
-    opacity: 0.6;
+    position: absolute; right: 18px; top: 50%;
+    width: 22px; height: 22px; margin-top: -11px;
+    border-radius: 50%; border: 1.5px solid var(--accent);
+    animation: ring 1600ms ease-out 900ms 2 both;
   }
-  .timeline {
+  .cursor { position: absolute; right: -4px; top: 17px; color: var(--ink); }
+  .toast {
+    position: absolute; right: var(--s4); bottom: var(--s4);
+    display: flex; align-items: center; gap: var(--s2);
+    padding: 6px var(--s3);
+    background: var(--err-soft); color: var(--err);
+    border-radius: 4px; font-size: var(--t-12); font-weight: 500;
+  }
+  .timeline { padding: var(--s3) var(--s4); }
+  .track { position: relative; height: 4px; border-radius: 2px; background: var(--line); margin: 6px 0 var(--s3); }
+  .track .played { position: absolute; inset: 0 22% 0 0; background: var(--accent); border-radius: 2px; transform-origin: left; animation: play 2200ms linear 400ms both; }
+  .track .mark { position: absolute; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--surface); border: 2px solid var(--ink-3); }
+  .track .mark--err { border-color: var(--err); background: var(--err); }
+  .events { display: flex; justify-content: space-between; font-size: var(--t-12); color: var(--ink-3); }
+  .events b { font-weight: 500; color: var(--err); }
+
+  /* 4. Releases */
+  .releases { padding: 0; }
+  .rel {
+    display: grid; grid-template-columns: 72px 1fr auto; gap: var(--s3); align-items: center;
     padding: var(--s3) var(--s4);
-    border-top: 1px solid var(--line);
-    display: flex; align-items: center; gap: var(--s3);
-    font-size: 12px; color: var(--text-3);
+    font-size: var(--t-13);
   }
-  .play {
-    width: 24px; height: 24px; flex: none;
-    border-radius: 50%; border: 1px solid var(--line-strong);
-    display: grid; place-items: center; color: var(--text);
-  }
-  .track { position: relative; flex: 1; height: 4px; border-radius: 2px; background: var(--line); }
-  .track .done { position: absolute; left: 0; top: 0; bottom: 0; width: 78%; border-radius: 2px; background: var(--accent); }
-  .track .ev { position: absolute; top: -3px; width: 2px; height: 10px; background: var(--text-3); opacity: 0.6; }
-  .track .err { position: absolute; top: -4px; left: 78%; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--danger); border: 2px solid var(--surface); }
-  .events { display: flex; gap: var(--s4); padding: 0 var(--s4) var(--s3); font-size: 12px; color: var(--text-3); }
-  .events b { font-weight: 500; color: var(--text-2); }
-  .events .e-err b { color: var(--danger); }
+  .rel + .rel { border-top: 1px solid var(--line); }
+  .rel__v { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .rel__what { color: var(--ink-2); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rel__when { display: block; font-size: var(--t-12); color: var(--ink-3); }
+  .rel--focus { background: var(--err-soft); background: color-mix(in srgb, var(--err-soft) 60%, var(--surface)); }
 
-  /* 4. Release mock */
-  .release { width: 100%; }
-  .release-legend {
-    display: flex; justify-content: space-between;
-    font-size: 12px; color: var(--text-3);
-    margin-bottom: var(--s3);
+  @keyframes drop {
+    from { opacity: 0; transform: translateY(-12px); }
+    to { opacity: 1; transform: translateY(0); }
   }
-  .release-legend b { color: var(--text); font-weight: 600; }
-  .chart {
-    position: relative;
-    height: 140px;
-    display: flex; align-items: flex-end; gap: 4px;
-    border-bottom: 1px solid var(--line-strong);
+  @keyframes ring {
+    0% { opacity: 0; transform: scale(.4); }
+    30% { opacity: 1; }
+    100% { opacity: 0; transform: scale(1.4); }
   }
-  .bar { flex: 1; background: var(--line-strong); border-radius: 2px 2px 0 0; }
-  .bar.hot { background: var(--danger); opacity: 0.85; }
-  .marker {
-    position: absolute; top: 0; bottom: 0; width: 0;
-    border-left: 1px dashed var(--text-3);
+  @keyframes play {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
   }
-  .marker span {
-    position: absolute; top: -2px; left: 6px;
-    font-size: 12px; font-weight: 500; white-space: nowrap;
-    color: var(--text-2);
-    background: var(--surface-2);
-    padding: 0 var(--s1);
-  }
-  .marker.bad { border-left-color: var(--danger); }
-  .marker.bad span { color: var(--danger); }
-  .release-row {
-    margin-top: var(--s4);
-    display: flex; align-items: center; justify-content: space-between; gap: var(--s3);
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--r-sm);
-    padding: var(--s2) var(--s3);
-    font-size: 12px; color: var(--text-3);
-  }
-  .release-row .v { color: var(--text); font-weight: 600; }
-  .release-row .sha { color: var(--text-2); }
 
-  @media (max-width: 960px) {
-    .features { padding: var(--s8) var(--s4); }
-    .head { grid-template-columns: 1fr; gap: var(--s5); }
-    h2 { font-size: 34px; }
-    .c-alerts, .c-traces, .c-replay, .c-release { grid-column: 1 / -1; }
-    .visual { padding: var(--s5) var(--s4); }
-    .copy { padding: var(--s5) var(--s4); }
-    .screen { grid-template-columns: 1fr; }
-    .screen .sk-col:first-child { display: none; }
-    .ln { font-size: 11px; }
-    .trace-body { overflow-x: auto; }
-  }
   @media (prefers-reduced-motion: reduce) {
-    * { transition: none !important; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .click-ring { opacity: 0; }
+  }
+
+  @media (max-width: 1024px) {
+    .features { padding: var(--s8) var(--s5); }
+    .head { grid-template-columns: 1fr; gap: var(--s4); }
+    h2 { font-size: 36px; }
+    .tile, .tile--5, .tile--7 { grid-column: span 12; }
+    .stage { height: auto; min-height: 260px; padding: var(--s5); }
+    .src div { white-space: pre-wrap; }
   }
 </style>
 </head>
 <body>
-
-<section class="features" aria-labelledby="features-title">
-  <div class="wrap">
-
-    <header class="head">
-      <div>
-        <p class="eyebrow">What you get</p>
-        <h2 id="features-title">Fix the bug before the support ticket arrives.</h2>
+  <section class="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="features-title">See the error, the line,<br>and the session behind it.</h2>
+        <p>Every error comes with an alert, a readable stack trace, the user's session, and the release that shipped it.</p>
       </div>
-      <div>
-        <p class="lede">An error tells you something broke. These four tools tell you where, why, and which deploy did it.</p>
-        <a class="link" href="#setup">
-          Read the setup guide
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
+
+      <div class="grid">
+        <!-- 1. Real-time alerts -->
+        <article class="tile tile--5">
+          <div class="stage" aria-hidden="true">
+            <div class="alerts">
+              <div class="card alert alert--new">
+                <div class="alert__icon">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2.5a3.75 3.75 0 0 0-3.75 3.75V9L3 11h10l-1.25-2V6.25A3.75 3.75 0 0 0 8 2.5zM6.5 13a1.5 1.5 0 0 0 3 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <div>
+                  <div class="alert__top">
+                    <span class="alert__title">New error in production</span>
+                    <span class="alert__time">just now</span>
+                  </div>
+                  <p class="alert__msg">TypeError: Cannot read properties of undefined (reading 'total')</p>
+                  <div class="alert__meta">
+                    <span class="pill pill--err"><span class="dot"></span>New</span>
+                    <span class="chip">discount.ts</span>
+                    <span class="chip">2.14.0</span>
+                  </div>
+                </div>
+              </div>
+              <div class="card alert alert--old">
+                <div class="alert__icon">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2.5a3.75 3.75 0 0 0-3.75 3.75V9L3 11h10l-1.25-2V6.25A3.75 3.75 0 0 0 8 2.5zM6.5 13a1.5 1.5 0 0 0 3 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <div>
+                  <div class="alert__top">
+                    <span class="alert__title">Error rate went up</span>
+                    <span class="alert__time">earlier</span>
+                  </div>
+                  <p class="alert__msg">ChunkLoadError on /settings</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="copy">
+            <p class="kicker">Real-time alerts</p>
+            <h3>Hear about it first.</h3>
+            <p>An alert goes out when a new error reaches production, not when a customer writes to support.</p>
+          </div>
+        </article>
+
+        <!-- 2. Stack traces with source maps -->
+        <article class="tile tile--7">
+          <div class="stage" aria-hidden="true">
+            <div class="card trace">
+              <div class="trace__bar">
+                <span class="trace__err"><span>TypeError</span> Cannot read properties of undefined (reading 'total')</span>
+                <span class="toggle"><span>Minified</span><span class="on">Source</span></span>
+              </div>
+              <div class="frames code">
+                <div><span class="fn">applyDiscount</span><span>src/cart/discount.ts:42:18</span></div>
+                <div><span class="was">e.t</span><span class="was">main.4f2a91.js:1:20418</span></div>
+              </div>
+              <div class="src code">
+                <div><span class="ln">40</span><span>export function applyDiscount(cart, code) {</span></div>
+                <div><span class="ln">41</span><span>  const rule = rules.find((r) =&gt; r.code === code);</span></div>
+                <div class="hit"><span class="ln">42</span><span>  return cart.total - rule.total * rule.rate;</span></div>
+                <div><span class="ln">43</span><span>}</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="copy">
+            <p class="kicker">Stack traces with source maps</p>
+            <h3>Read the code you wrote, not the bundle.</h3>
+            <p>Source maps turn a minified trace back into your own files, function names, and line numbers.</p>
+          </div>
+        </article>
+
+        <!-- 3. Session replay -->
+        <article class="tile tile--7">
+          <div class="stage" aria-hidden="true">
+            <div class="replay">
+              <div class="card screen">
+                <div class="screen__bar"></div>
+                <div class="screen__row">
+                  <div class="block" style="height: 72px;"></div>
+                  <div>
+                    <div class="lines"><i style="width: 90%"></i><i style="width: 60%"></i></div>
+                    <div class="field">
+                      <span class="input">SPRING</span>
+                      <span class="apply">Apply code<span class="click-ring"></span>
+                        <svg class="cursor" width="14" height="18" viewBox="0 0 14 18" fill="none"><path d="M1.5 1.5v13l3.4-3.1 2.3 5 2.2-1-2.3-5h4.6L1.5 1.5z" fill="#FFFFFF" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/></svg>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <span class="toast"><span class="dot"></span>TypeError thrown</span>
+              </div>
+              <div class="card timeline">
+                <div class="track">
+                  <span class="played"></span>
+                  <span class="mark" style="left: 4%"></span>
+                  <span class="mark" style="left: 46%"></span>
+                  <span class="mark mark--err" style="left: 78%"></span>
+                </div>
+                <div class="events"><span>Opened checkout</span><span>Typed a code</span><b>Clicked Apply code, error</b></div>
+              </div>
+            </div>
+          </div>
+          <div class="copy">
+            <p class="kicker">Session replay</p>
+            <h3>Watch what the user did.</h3>
+            <p>Replay the clicks and page changes that led up to the error.</p>
+          </div>
+        </article>
+
+        <!-- 4. Release tracking -->
+        <article class="tile tile--5">
+          <div class="stage" aria-hidden="true">
+            <div class="card releases">
+              <div class="rel">
+                <span class="rel__v">2.14.1</span>
+                <span class="rel__what">Fix discount lookup<span class="rel__when">Latest release</span></span>
+                <span class="pill pill--ok"><span class="dot"></span>Resolved</span>
+              </div>
+              <div class="rel rel--focus">
+                <span class="rel__v">2.14.0</span>
+                <span class="rel__what">Promo codes at checkout<span class="rel__when">Introduced TypeError</span></span>
+                <span class="pill pill--err"><span class="dot"></span>1 new</span>
+              </div>
+              <div class="rel">
+                <span class="rel__v">2.13.2</span>
+                <span class="rel__what">Settings page cleanup<span class="rel__when">No new errors</span></span>
+                <span class="pill" style="color: var(--ink-3);">None</span>
+              </div>
+              <div class="rel">
+                <span class="rel__v">2.13.1</span>
+                <span class="rel__what">Faster cart load<span class="rel__when">No new errors</span></span>
+                <span class="pill" style="color: var(--ink-3);">None</span>
+              </div>
+            </div>
+          </div>
+          <div class="copy">
+            <p class="kicker">Release tracking</p>
+            <h3>Know which deploy broke it.</h3>
+            <p>Each error is tied to the release that introduced it, and you see when a later release resolves it.</p>
+          </div>
+        </article>
       </div>
-    </header>
-
-    <div class="grid">
-
-      <!-- 1. Real-time alerts -->
-      <article class="card c-alerts">
-        <div class="visual" aria-hidden="true">
-          <div class="alert-stack">
-            <div class="notif behind"></div>
-            <div class="notif main">
-              <div class="notif-top">
-                <span class="notif-src"><span class="dot"></span>#eng-alerts</span>
-                <span>just now</span>
-              </div>
-              <p class="notif-title">New error in checkout-web</p>
-              <p class="notif-sub">TypeError: Cannot read properties of undefined (reading 'total')</p>
-              <div class="chips">
-                <span class="chip danger">38 users</span>
-                <span class="chip">first seen 2m ago</span>
-                <span class="chip">v2.14.1</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="copy">
-          <p class="tag">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 11V7a4 4 0 0 1 8 0v4l1 1.5H3L4 11Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M6.5 14h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-            Real-time alerts
-          </p>
-          <h3>Hear about it first.</h3>
-          <p class="body">A new error goes to Slack or PagerDuty as soon as it lands. Repeats are grouped, so one bad deploy sends one alert, not four hundred.</p>
-        </div>
-      </article>
-
-      <!-- 2. Stack traces with source maps -->
-      <article class="card c-traces">
-        <div class="visual" aria-hidden="true">
-          <div class="trace">
-            <div class="trace-bar">
-              <span class="min">app.4f9c2.min.js:1:48213</span>
-              <span class="arrow">
-                <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </span>
-              <span class="src">src/cart/total.ts:42</span>
-            </div>
-            <div class="trace-body">
-              <div class="ln"><span class="n">39</span><span><span class="k">export function</span> cartTotal(cart: Cart) {</span></div>
-              <div class="ln"><span class="n">40</span><span>  <span class="k">const</span> items = cart.items ?? []</span></div>
-              <div class="ln"><span class="n">41</span><span>  <span class="k">const</span> promo = cart.promo</span></div>
-              <div class="ln hit"><span class="n">42</span><span>  <span class="k">return</span> sum(items) - promo.discount.total</span></div>
-              <div class="ln"><span class="n">43</span><span>}</span></div>
-            </div>
-            <div class="trace-foot">promo is undefined when the cart has no code applied</div>
-          </div>
-        </div>
-        <div class="copy">
-          <p class="tag">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Stack traces with source maps
-          </p>
-          <h3>Read the line you wrote, not the minified one.</h3>
-          <p class="body">Upload source maps in your build step. Every stack trace then points to your original file, line, and function, with the code around it.</p>
-        </div>
-      </article>
-
-      <!-- 3. Session replay -->
-      <article class="card c-replay">
-        <div class="visual" aria-hidden="true">
-          <div class="replay">
-            <div class="replay-chrome">
-              <span class="lights"><i></i><i></i><i></i></span>
-              <span class="url">shop.example.com/checkout</span>
-            </div>
-            <div class="screen">
-              <div class="sk-col">
-                <div class="sk" style="height:12px;width:40%"></div>
-                <div class="sk" style="height:44px"></div>
-                <div class="sk" style="height:44px"></div>
-              </div>
-              <div class="sk-col">
-                <div class="field">&bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; 4242</div>
-                <div class="field">&bull;&bull;&bull;</div>
-                <div class="btn-mock"></div>
-              </div>
-              <span class="click-ring"></span>
-              <svg class="cursor" width="16" height="20" viewBox="0 0 16 20" fill="none"><path d="M2 2v14l4-3.5 2.5 5.5 2.2-1-2.4-5.3H14L2 2Z" fill="#18181B" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg>
-            </div>
-            <div class="timeline">
-              <span class="play"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M2.5 1.5v7l6-3.5-6-3.5Z" fill="currentColor"/></svg></span>
-              <span class="track">
-                <span class="done"></span>
-                <span class="ev" style="left:14%"></span>
-                <span class="ev" style="left:31%"></span>
-                <span class="ev" style="left:52%"></span>
-                <span class="ev" style="left:66%"></span>
-                <span class="err"></span>
-              </span>
-              <span>0:47 / 1:02</span>
-            </div>
-            <div class="events">
-              <span><b>Click</b> Apply promo</span>
-              <span><b>XHR</b> POST /cart 200</span>
-              <span class="e-err"><b>Error</b> TypeError</span>
-            </div>
-          </div>
-        </div>
-        <div class="copy">
-          <p class="tag">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2" y="3" width="12" height="10" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 6v4l3-2-3-2Z" fill="currentColor"/></svg>
-            Session replay
-          </p>
-          <h3>Watch the 60 seconds before it broke.</h3>
-          <p class="body">See the clicks, inputs, and network calls that led to the error, in order. Skip the "can you send a screenshot" email. Passwords and card fields are masked by default.</p>
-        </div>
-      </article>
-
-      <!-- 4. Release tracking -->
-      <article class="card c-release">
-        <div class="visual" aria-hidden="true">
-          <div class="release">
-            <div class="release-legend">
-              <span>Errors per hour</span>
-              <span><b>checkout-web</b></span>
-            </div>
-            <div class="chart">
-              <div class="bar" style="height:14%"></div>
-              <div class="bar" style="height:18%"></div>
-              <div class="bar" style="height:12%"></div>
-              <div class="bar" style="height:16%"></div>
-              <div class="bar" style="height:13%"></div>
-              <div class="bar" style="height:15%"></div>
-              <div class="bar hot" style="height:58%"></div>
-              <div class="bar hot" style="height:84%"></div>
-              <div class="bar hot" style="height:76%"></div>
-              <div class="bar" style="height:20%"></div>
-              <div class="bar" style="height:14%"></div>
-              <div class="bar" style="height:12%"></div>
-              <span class="marker" style="left:16%"><span>v2.14.0</span></span>
-              <span class="marker bad" style="left:49.5%"><span>v2.14.1</span></span>
-              <span class="marker" style="left:74.5%"><span>v2.14.2</span></span>
-            </div>
-            <div class="release-row">
-              <span><span class="v">v2.14.1</span> &middot; <span class="sha">a3f9e21</span> &middot; Priya</span>
-              <span style="color:var(--danger);font-weight:500">+412 errors</span>
-            </div>
-          </div>
-        </div>
-        <div class="copy">
-          <p class="tag">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="4" cy="4" r="1.75" stroke="currentColor" stroke-width="1.5"/><circle cx="4" cy="12" r="1.75" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="8" r="1.75" stroke="currentColor" stroke-width="1.5"/><path d="M4 5.75v4.5M5.6 4.6c2.4.6 4.4 1.4 4.8 2.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-            Release tracking
-          </p>
-          <h3>Know which deploy did it.</h3>
-          <p class="body">Tag each release with its commit. When errors spike, you see the deploy, the diff, and who to ask. Then you roll back or ship the fix.</p>
-        </div>
-      </article>
-
     </div>
-  </div>
-</section>
-
+  </section>
 </body>
 </html>

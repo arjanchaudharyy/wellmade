@@ -3,180 +3,174 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=1000">
-<title>Your free tier</title>
+<title>Repeat signups on your free tier</title>
 <style>
+  :root {
+    --ink: #1f2328;
+    --ink-2: #57606a;
+    --ink-3: #8c959f;
+    --line: #e6e8eb;
+    --bg: #ffffff;
+    --bg-2: #f6f7f9;
+    --accent: #2f5bd3;
+  }
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    background: #f4f4f5;
+    background: var(--bg);
+    color: var(--ink);
     font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
-    color: #18181b;
     -webkit-font-smoothing: antialiased;
   }
   .client {
     width: 1000px;
     min-height: 100vh;
     margin: 0 auto;
-    background: #ffffff;
-    border-left: 1px solid #e4e4e7;
-    border-right: 1px solid #e4e4e7;
+    background: var(--bg);
   }
   .toolbar {
     display: flex;
     align-items: center;
     gap: 4px;
     height: 52px;
-    padding: 0 20px;
-    border-bottom: 1px solid #e4e4e7;
+    padding: 0 24px;
+    border-bottom: 1px solid var(--line);
   }
   .tool {
-    width: 34px;
-    height: 34px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    border-radius: 6px;
-    color: #52525b;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    color: var(--ink-2);
   }
   .tool svg { width: 18px; height: 18px; }
-  .sep { width: 1px; height: 20px; background: #e4e4e7; margin: 0 8px; }
-  .spacer { flex: 1; }
-  .count { font-size: 13px; color: #71717a; margin-right: 6px; }
+  .sep { width: 1px; height: 20px; background: var(--line); margin: 0 8px; }
+  .toolbar .spacer { flex: 1; }
+  .toolbar .count { font-size: 13px; color: var(--ink-3); margin-right: 8px; }
 
-  .message { padding: 28px 56px 64px; }
-  .subject {
-    font-size: 24px;
+  .message { padding: 32px 72px 64px; }
+  h1 {
+    margin: 0 0 24px;
+    font-size: 22px;
     font-weight: 600;
     letter-spacing: -0.01em;
-    margin: 0 0 24px;
-  }
-  .label {
-    display: inline-block;
-    font-size: 12px;
-    font-weight: 500;
-    color: #52525b;
-    background: #f4f4f5;
-    border-radius: 4px;
-    padding: 2px 8px;
-    margin-left: 10px;
-    vertical-align: 4px;
+    line-height: 1.3;
   }
   .meta {
     display: flex;
     align-items: flex-start;
     gap: 14px;
-    padding-bottom: 22px;
-    border-bottom: 1px solid #f0f0f1;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--line);
   }
   .avatar {
-    width: 42px;
-    height: 42px;
     flex: none;
+    width: 40px;
+    height: 40px;
     border-radius: 50%;
-    background: #3f3f46;
-    color: #ffffff;
+    background: #dfe7fb;
+    color: var(--accent);
+    font-size: 15px;
+    font-weight: 600;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 15px;
-    font-weight: 600;
   }
-  .who { flex: 1; font-size: 14px; line-height: 1.5; }
-  .from-name { font-weight: 600; }
-  .addr { color: #71717a; }
-  .to { color: #71717a; font-size: 13px; }
-  .to b { font-weight: 500; color: #3f3f46; }
-  .when { font-size: 13px; color: #71717a; white-space: nowrap; padding-top: 2px; }
+  .who { flex: 1; min-width: 0; }
+  .from { font-size: 14px; line-height: 20px; }
+  .from strong { font-weight: 600; }
+  .from span { color: var(--ink-2); }
+  .to { font-size: 13px; line-height: 20px; color: var(--ink-2); }
+  .when { font-size: 13px; color: var(--ink-2); white-space: nowrap; line-height: 20px; }
 
   .body {
     max-width: 620px;
-    padding-top: 26px;
-    font-size: 15.5px;
+    padding-top: 28px;
+    font-size: 15px;
     line-height: 1.65;
-    color: #27272a;
   }
   .body p { margin: 0 0 16px; }
-  .body a { color: #2563eb; text-decoration: none; }
-  .sig { margin-top: 24px; color: #3f3f46; }
-  .sig .title { color: #71717a; font-size: 14px; }
+  .sig { margin-top: 28px; color: var(--ink-2); font-size: 14px; line-height: 1.5; }
+  .sig strong { color: var(--ink); font-weight: 500; }
 
-  .reply {
-    display: flex;
-    gap: 10px;
-    margin-top: 40px;
-  }
+  .actions { display: flex; gap: 10px; margin-top: 40px; }
   .btn {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    font-size: 14px;
-    font-weight: 500;
-    color: #3f3f46;
-    border: 1px solid #d4d4d8;
+    height: 36px;
+    padding: 0 16px;
+    border: 1px solid var(--line);
     border-radius: 18px;
-    padding: 8px 18px;
+    font-size: 14px;
+    color: var(--ink);
+    background: var(--bg);
   }
-  .btn svg { width: 16px; height: 16px; }
+  .btn svg { width: 16px; height: 16px; color: var(--ink-2); }
 </style>
 </head>
 <body>
   <div class="client">
     <div class="toolbar">
-      <span class="tool" aria-label="Back">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      <span class="tool" title="Back">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
       </span>
       <span class="sep"></span>
-      <span class="tool" aria-label="Archive">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8M10 12h4"/></svg>
+      <span class="tool" title="Archive">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8"/><path d="M10 12h4"/></svg>
       </span>
-      <span class="tool" aria-label="Delete">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>
+      <span class="tool" title="Delete">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-12"/><path d="M9 7V4h6v3"/></svg>
       </span>
-      <span class="tool" aria-label="Mark unread">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+      <span class="tool" title="Mark unread">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
       </span>
       <span class="spacer"></span>
-      <span class="count">1 of 38</span>
-      <span class="tool" aria-label="Previous">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      <span class="count">1 of 1</span>
+      <span class="tool" title="Reply">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 6 6v4"/></svg>
       </span>
-      <span class="tool" aria-label="Next">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      <span class="tool" title="More">
+        <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg>
       </span>
     </div>
 
     <div class="message">
-      <h1 class="subject">your free tier <span class="label">Inbox</span></h1>
+      <h1>Repeat signups on your free tier</h1>
 
       <div class="meta">
-        <div class="avatar">MC</div>
+        <div class="avatar">DW</div>
         <div class="who">
-          <div><span class="from-name">Maya Chen</span> <span class="addr">&lt;maya@tripwire.dev&gt;</span></div>
-          <div class="to">to <b>Dev Patel</b> &lt;dev@codewell.ai&gt;</div>
+          <div class="from"><strong>Dana Whitfield</strong> <span>&lt;dana@onceover.io&gt;</span></div>
+          <div class="to">to Priya Raman &lt;priya@quillcode.ai&gt;</div>
         </div>
-        <div class="when">Tue, Dec 2, 9:14 AM</div>
+        <div class="when">Wed, Dec 2, 9:14 AM</div>
       </div>
 
       <div class="body">
-        <p>Hi Dev,</p>
-        <p>Codewell gives every new sign-up 2,000 free completions with no card. That is a generous offer, and it is also the exact offer people farm with throwaway accounts.</p>
-        <p>I run Tripwire. We spot the same person signing up again, at sign-up, before they spend your GPU time.</p>
-        <p>Worth 15 minutes to check if it is happening to you? Grab any slot here: <a href="https://cal.com/maya-tripwire/15min">cal.com/maya-tripwire/15min</a></p>
-        <div class="sig">
-          Maya<br>
-          <span class="title">Founder, Tripwire</span>
-        </div>
-      </div>
+        <p>Hi Priya,</p>
+        <p>Quillcode's free tier is generous, and generous free tiers get farmed. One person opens a new account each time the free usage runs out, and you pay for the model calls on every one.</p>
+        <p>I run Onceover. We spot when a new signup is someone who already had a free account.</p>
+        <p>Worth a 15-minute call to see if it fits? Reply with a time and I'll send the invite.</p>
+        <p>Dana</p>
 
-      <div class="reply">
-        <span class="btn">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 6 6v4"/></svg>
-          Reply
-        </span>
-        <span class="btn">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0-6 6v4"/></svg>
-          Forward
-        </span>
+        <div class="sig">
+          <strong>Dana Whitfield</strong><br>
+          Founder, Onceover
+        </div>
+
+        <div class="actions">
+          <span class="btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 6 6v4"/></svg>
+            Reply
+          </span>
+          <span class="btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0-6 6v4"/></svg>
+            Forward
+          </span>
+        </div>
       </div>
     </div>
   </div>

@@ -21,7 +21,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Sans:wght@300..800&display=swap">
 <link rel="preload" as="image" href="/media/poster-motion-graphics.jpg" fetchpriority="high">
 <link rel="stylesheet" href="/styles.css">
 </head>
@@ -33,6 +33,7 @@
   <symbol id="mark" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="3" y="3" width="4" height="4" fill="#fff" stroke="currentColor" stroke-width="1.5"/><rect x="17" y="3" width="4" height="4" fill="#fff" stroke="currentColor" stroke-width="1.5"/><rect x="3" y="17" width="4" height="4" fill="#fff" stroke="currentColor" stroke-width="1.5"/><rect x="17" y="17" width="4" height="4" fill="#fff" stroke="currentColor" stroke-width="1.5"/></symbol>
   <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M16 8V4H4v12h4" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
   <symbol id="gh" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></symbol>
+  <symbol id="doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M14 3v4h4" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
   <symbol id="play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
 </svg>
 
@@ -71,7 +72,7 @@
   <div class="container">
     <h1 class="h-hero">Software that looks <span class="nowrap"><span class="sel-word" data-sel>made<span class="sel" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span>,</span> not generated.</h1>
     <div class="hero-row">
-      <p class="lede">Thirteen skills that give your coding agent taste. Every film on this page was made by Claude Code reading them.</p>
+      <p class="lede">13 skills that teach your AI agent taste. Every film on this page was made by Claude Code using them.</p>
       <div class="hero-act">
         <div class="cmd" role="group" aria-label="Install with Claude Code">
           <div class="cmd-lines">
@@ -101,14 +102,14 @@
         <video muted loop playsinline preload="none" poster="/media/poster-paper-story.jpg" data-src="/media/loop-paper-story.mp4" width="540" height="960"></video>
       </a>
     </div>
-    <p class="stage-cap"><b>Motion graphics for heedeo watch.</b> 37 s, made with launch-videos. The number is real.</p>
+    <p class="stage-cap"><b>heedeo watch.</b> 37 seconds. Made with launch-videos.</p>
   </div>
 </section>
 
-<!-- 3. Statement: the words fill as you read -->
-<section class="statement">
-  <div class="container">
-    <p class="say" data-fill>Ask an agent for a launch video and you get a slideshow. Ask for a landing page and you get the same gradient hero as everyone else. <em>wellmade</em> writes the missing taste down, in files your agent reads before it builds.</p>
+<!-- 3. Statement: the page holds while the words fill -->
+<section class="statement" data-statement>
+  <div class="statement-sticky container">
+    <p class="say" data-fill>Most AI work looks the same. Same gradient. Same slideshow. <em>wellmade</em> gives your agent taste, in files it reads before it builds.</p>
   </div>
 </section>
 
@@ -117,7 +118,7 @@
   <div class="rail-sticky">
     <div class="container work-head">
       <h2 class="h-section">Work</h2>
-      <p class="work-sub">Seven films, rendered in code. Click one to play it.</p>
+      <p class="work-sub">Seven films made in code. Click one to play it.</p>
       <p class="count" aria-hidden="true"><b data-count>01</b> / 07</p>
     </div>
     <div class="rail-view">
@@ -130,106 +131,102 @@
           <span class="wi-meta"><span class="wi-n">02</span><b>wellmade</b><span>Collage reel, 20 s</span></span></a></li>
         <li><a class="wi wide" href="/media/archive-cinematic.mp4" data-play="/media/archive-cinematic.mp4" data-title="Archive cinematic for heedeo" data-sound="1">
           <span class="wi-frame"><video muted loop playsinline preload="none" poster="/media/poster-archive-cinematic.jpg" data-src="/media/loop-archive-cinematic.mp4" width="960" height="540"></video><span class="sel" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span>
-          <span class="wi-meta"><span class="wi-n">03</span><b>heedeo</b><span>Archive cinematic, 66 s</span></span></a></li>
+          <span class="wi-meta"><span class="wi-n">03</span><b>heedeo</b><span>Archive film, 66 s</span></span></a></li>
         <li><a class="wi tall" href="/media/paper-story.mp4" data-play="/media/paper-story.mp4" data-title="Paper-cutout story, engine test" data-tall="1">
           <span class="wi-frame"><video muted loop playsinline preload="none" poster="/media/poster-paper-story.jpg" data-src="/media/loop-paper-story.mp4" width="540" height="960"></video><span class="sel" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span>
-          <span class="wi-meta"><span class="wi-n">04</span><b>Asha, 1952</b><span>Paper-cutout story, 21 s. Engine test, placeholder art</span></span></a></li>
+          <span class="wi-meta"><span class="wi-n">04</span><b>Asha, 1952</b><span>Paper story, 21 s. Test art</span></span></a></li>
         <li><a class="wi wide" href="/media/motion-graphics-short.mp4" data-play="/media/motion-graphics-short.mp4" data-title="Motion graphics for heedeo, short" data-sound="1">
           <span class="wi-frame"><video muted loop playsinline preload="none" poster="/media/poster-motion-graphics-short.jpg" data-src="/media/loop-motion-graphics-short.mp4" width="960" height="540"></video><span class="sel" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span>
-          <span class="wi-meta"><span class="wi-n">05</span><b>heedeo</b><span>Motion graphics, one canvas, 24 s</span></span></a></li>
+          <span class="wi-meta"><span class="wi-n">05</span><b>heedeo</b><span>Motion graphics, 24 s</span></span></a></li>
         <li><a class="wi tall" href="/media/hand-drawn.mp4" data-play="/media/hand-drawn.mp4" data-title="Animation of a mask, by arjan" data-tall="1" data-sound="1">
           <span class="wi-frame"><video muted loop playsinline preload="none" poster="/media/poster-hand-drawn.jpg" data-src="/media/loop-hand-drawn.mp4" width="540" height="960"></video><span class="sel" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span>
-          <span class="wi-meta"><span class="wi-n">06</span><b>Mask, by arjan</b><span>Hand-drawn animation, 10 s. Engine test</span></span></a></li>
+          <span class="wi-meta"><span class="wi-n">06</span><b>Mask, by arjan</b><span>Hand-drawn, 10 s. Test</span></span></a></li>
         <li><a class="wi wide" href="/media/launch-starter.mp4" data-play="/media/launch-starter.mp4" data-title="Launch film from the starter project">
           <span class="wi-frame"><video muted loop playsinline preload="none" poster="/media/poster-launch-starter.jpg" data-src="/media/loop-launch-starter.mp4" width="960" height="540"></video><span class="sel" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span>
-          <span class="wi-meta"><span class="wi-n">07</span><b>Starter project</b><span>From one website link, 16 s</span></span></a></li>
+          <span class="wi-meta"><span class="wi-n">07</span><b>Starter film</b><span>From one link, 16 s</span></span></a></li>
       </ol>
     </div>
   </div>
 </section>
 
-<!-- 5. Proof: same prompt -->
+<!-- 5. Proof: the same prompt, run twice -->
 <section class="band" id="proof">
   <div class="container">
-    <div class="sec-head" data-reveal>
-      <h2 class="h-section">Same prompt, with and without.</h2>
-      <p>Twelve briefs, each sent twice to the same model. One run read the skills first. Nothing was edited.</p>
+    <div class="proof-head">
+      <div class="sec-head" data-reveal>
+        <h2 class="h-section">Same prompt. With and without.</h2>
+        <p>We gave the same 12 tasks to the same model twice. Once with the skills. Nothing was edited.</p>
+      </div>
+      <dl class="tally" data-reveal>
+        <div><dt>Made something up</dt><dd><b>9</b> of 11<span>without the skills</span></dd></div>
+        <div class="is-with"><dt>Made something up</dt><dd><b>0</b> of 11<span>with wellmade</span></dd></div>
+      </dl>
     </div>
 
-    <div class="compare" data-compare>
-      <div class="tabs" role="tablist" aria-label="Comparisons">
-        <button role="tab" type="button" aria-selected="true" data-key="email">Cold email</button>
-        <button role="tab" type="button" aria-selected="false" data-key="gpu">Landing hero</button>
+    <div class="cmp" data-compare>
+      <div class="tabs" role="tablist" aria-label="Tasks">
+        <button role="tab" type="button" aria-selected="true" data-key="gpu">Hero</button>
         <button role="tab" type="button" aria-selected="false" data-key="pricing">Pricing</button>
-        <button role="tab" type="button" aria-selected="false" data-key="signup">Sign-up error</button>
+        <button role="tab" type="button" aria-selected="false" data-key="features">Features</button>
+        <button role="tab" type="button" aria-selected="false" data-key="signup">Sign-up</button>
         <button role="tab" type="button" aria-selected="false" data-key="dashboard">Dashboard</button>
         <button role="tab" type="button" aria-selected="false" data-key="notfound">404 page</button>
-        <button role="tab" type="button" aria-selected="false" data-key="mobile">Mobile screen</button>
-        <button role="tab" type="button" aria-selected="false" data-key="features">Features</button>
+        <button role="tab" type="button" aria-selected="false" data-key="mobile">Phone app</button>
         <button role="tab" type="button" aria-selected="false" data-key="danger">Delete dialog</button>
-        <button role="tab" type="button" aria-selected="false" data-key="onboarding">Empty screen</button>
-        <button role="tab" type="button" aria-selected="false" data-key="post">Launch post</button>
+        <button role="tab" type="button" aria-selected="false" data-key="onboarding">Onboarding</button>
+        <button role="tab" type="button" aria-selected="false" data-key="email">Cold email</button>
+        <button role="tab" type="button" aria-selected="false" data-key="post">X post</button>
         <button role="tab" type="button" aria-selected="false" data-key="coupon">API route</button>
       </div>
-      <figure class="shot" role="tabpanel" aria-live="polite">
-        <a class="shot-frame" data-shot-link href="/img/compare/email.jpg">
-          <img data-shot src="/img/compare/email.jpg" width="1600" height="1149" alt="Cold email. Without wellmade: eight paragraphs with an invented case study and fake stats. With wellmade: four short lines, one ask, one link." loading="lazy" decoding="async">
-        </a>
-        <figcaption data-shot-cap>Without: eight paragraphs, an invented case study, and fake stats. With: four short lines, one ask, one link.</figcaption>
-      </figure>
+      <div class="cmp-body" role="tabpanel" aria-live="polite">
+        <p class="cmp-brief"><span>The prompt</span><q data-cmp-brief>Build the hero section of a landing page for a GPU cloud company. Every new signup gets $100 in free compute credits, no credit card required. The audience is developers and early-stage AI startups who want to train and run models. The hero needs: a headline, a supporting subhead, one primary call to action, and one trust signal. Make it look professional and ready to ship.</q></p>
+        <div class="cmp-row">
+          <figure class="cmp-side">
+            <figcaption class="cmp-lbl"><b>Without</b><span>No skills</span></figcaption>
+            <a class="cmp-frame" href="/img/same/gpu-without.jpg" data-cmp-link="without"><img data-cmp-img="without" src="/img/same/gpu-without.jpg" width="960" height="533" alt="Landing hero without wellmade" loading="lazy" decoding="async"></a>
+            <p class="cmp-note" data-cmp-note="without"><b>Made up proof.</b> “Trusted by 4,000+ AI teams”, five fake customer logos, and an hourly price nobody gave it.</p>
+          </figure>
+          <figure class="cmp-side is-with">
+            <figcaption class="cmp-lbl"><b>With wellmade</b><span data-cmp-skills>design, writing, interface, landing-pages</span></figcaption>
+            <a class="cmp-frame" href="/img/same/gpu-with.jpg" data-cmp-link="with"><img data-cmp-img="with" src="/img/same/gpu-with.jpg" width="960" height="533" alt="Landing hero with wellmade" loading="lazy" decoding="async"></a>
+            <p class="cmp-note" data-cmp-note="with"><b>Only the real offer.</b> $100 in credits, no card needed. Nothing else is claimed.</p>
+          </figure>
+        </div>
+      </div>
     </div>
-    <p class="fine sec-foot">Twelve samples are not a benchmark. Every prompt and output is in <a href="https://github.com/arjanchaudharyy/wellmade/tree/main/examples/same-prompt">examples/same-prompt</a>.</p>
+    <p class="fine sec-foot">One sample per task is not a benchmark. Every prompt and output is in <a href="https://github.com/arjanchaudharyy/wellmade/tree/main/examples/same-prompt">examples/same-prompt</a>.</p>
   </div>
 </section>
 
-<!-- 6. Skills -->
+<!-- 6. Skills: each one is a file -->
 <section class="band band-line" id="skills">
   <div class="container">
     <div class="sec-head" data-reveal>
-      <h2 class="h-section">Thirteen skills. Each one is a file you can read.</h2>
-      <p>Every skill is one SKILL.md with rules, anti-patterns, and a checklist. The agent loads it when the task matches.</p>
+      <h2 class="h-section">13 skills. Each one is a file you can read.</h2>
+      <p>Your agent loads the right one for the task.</p>
     </div>
-    <ul class="skills" data-reveal-group>
-      <li data-reveal><a class="skill" href="https://github.com/arjanchaudharyy/wellmade/blob/main/skills/launch-videos/SKILL.md">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg>
-        <span class="s-name">launch-videos</span><span class="s-desc">From a website link to a launch film, scored and audited.</span><span class="s-more">Open SKILL.md</span></a></li>
-      <li data-reveal><a class="skill" href="https://github.com/arjanchaudharyy/wellmade/blob/main/skills/collage-reels/SKILL.md">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20"/><rect x="8.5" y="8" width="7" height="7" transform="rotate(-8 12 11.5)" fill="currentColor"/></svg>
-        <span class="s-name">collage-reels</span><span class="s-desc">9:16 scrapbook reels from your photos and clips.</span><span class="s-more">Open SKILL.md</span></a></li>
-      <li data-reveal><a class="skill" href="https://github.com/arjanchaudharyy/wellmade/blob/main/skills/paper-cutout-stories/SKILL.md">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18.5 4.5 17l1.2 1.4L7 17l1.3 1.5L9.6 17l1.3 1.5 1.2-1.5 1.4 1.5L14.8 17l1.3 1.5L17.4 17l1.3 1.5L20 17l1 1.5V21H3z"/><circle cx="12" cy="6.5" r="2.5"/><path d="M8.5 15v-3.5a3.5 3.5 0 0 1 7 0V15"/></svg>
-        <span class="s-name">paper-cutout-stories</span><span class="s-desc">Narrated story films in a paper-cutout puppet style.</span><span class="s-more">Open SKILL.md</span></a></li>
-      <li data-reveal><a class="skill" href="https://github.com/arjanchaudharyy/wellmade/blob/main/skills/hand-drawn-animation/SKILL.md">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20c2.5-1 3-4 5.5-4.5S13 18 15.5 16 17 10 20 9"/><path d="m14 4 6 6M16.5 3.5l4 4-9 9-4.5.5.5-4.5z"/></svg>
-        <span class="s-name">hand-drawn-animation</span><span class="s-desc">2D frame-by-frame animation, drawn or generated.</span><span class="s-more">Open SKILL.md</span></a></li>
-      <li data-reveal><a class="skill" href="https://github.com/arjanchaudharyy/wellmade/blob/main/skills/sound-design/SKILL.md">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h2M7 8v8M11 4v16M15 7v10M19 10v4M21 12h0"/></svg>
-        <span class="s-name">sound-design</span><span class="s-desc">Effects, music, and a mix that lands on the frame.</span><span class="s-more">Open SKILL.md</span></a></li>
-      <li data-reveal><a class="skill" href="https://github.com/arjanchaudharyy/wellmade/blob/main/skills/design-systems/SKILL.md">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" fill="currentColor"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></svg>
-        <span class="s-name">design-systems</span><span class="s-desc">Type, color, spacing, shape, and the anti-template test.</span><span class="s-more">Open SKILL.md</span></a></li>
-      <li data-reveal><a class="skill" href="https://github.com/arjanchaudharyy/wellmade/blob/main/skills/landing-pages/SKILL.md">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18"/><rect x="7" y="6" width="10" height="5" fill="currentColor"/><path d="M7 14h10M7 17h6"/></svg>
-        <span class="s-name">landing-pages</span><span class="s-desc">The hero, scroll moments, video work, the navbar, and the footer.</span><span class="s-more">Open SKILL.md</span></a></li>
-      <li data-reveal><a class="skill" href="https://github.com/arjanchaudharyy/wellmade/blob/main/skills/interface-engineering/SKILL.md">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="M3 9h18M9.5 12.5 7.5 14.5l2 2M14.5 12.5l2 2-2 2"/></svg>
-        <span class="s-name">interface-engineering</span><span class="s-desc">Every state, mobile first, accessible, fast.</span><span class="s-more">Open SKILL.md</span></a></li>
-      <li data-reveal><a class="skill" href="https://github.com/arjanchaudharyy/wellmade/blob/main/skills/writing-that-ships/SKILL.md">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 10h16M4 14h16M4 18h8"/><path d="M15 16v4"/></svg>
-        <span class="s-name">writing-that-ships</span><span class="s-desc">Copy, microcopy, and docs that sound human. No invented facts.</span><span class="s-more">Open SKILL.md</span></a></li>
-      <li data-reveal><a class="skill" href="https://github.com/arjanchaudharyy/wellmade/blob/main/skills/testing-and-verification/SKILL.md">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16"/><path d="m8 12.5 2.5 2.5L16 9.5"/></svg>
-        <span class="s-name">testing-and-verification</span><span class="s-desc">Prove it works before you say it is done.</span><span class="s-more">Open SKILL.md</span></a></li>
-      <li data-reveal><a class="skill" href="https://github.com/arjanchaudharyy/wellmade/blob/main/skills/backend-correctness/SKILL.md">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="4.5"/><rect x="4" y="9.75" width="16" height="4.5"/><rect x="4" y="15.5" width="16" height="4.5"/><path d="M7 6.25h2M7 12h2M7 17.75h2"/></svg>
-        <span class="s-name">backend-correctness</span><span class="s-desc">Races, locks, migrations, and authorization that hold up.</span><span class="s-more">Open SKILL.md</span></a></li>
-      <li data-reveal><a class="skill" href="https://github.com/arjanchaudharyy/wellmade/blob/main/skills/shipping-to-production/SKILL.md">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/><path d="M17 14v6H4V7h6"/></svg>
-        <span class="s-name">shipping-to-production</span><span class="s-desc">Branches, CI, review, safe migrations, and rollbacks.</span><span class="s-more">Open SKILL.md</span></a></li>
-      <li data-reveal><a class="skill" href="https://github.com/arjanchaudharyy/wellmade/blob/main/skills/driving-coding-agents/SKILL.md">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="5" height="5"/><rect x="16" y="16" width="5" height="5" fill="currentColor"/><path d="M8 5.5h5.5v13H16"/></svg>
-        <span class="s-name">driving-coding-agents</span><span class="s-desc">Briefs with a finish line, scope control, and review.</span><span class="s-more">Open SKILL.md</span></a></li>
-    </ul>
+    <div class="tree" data-reveal>
+      <p class="tree-bar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 2h9v11H3z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>wellmade / skills</span><a href="https://github.com/arjanchaudharyy/wellmade/tree/main/skills">Open on GitHub</a></p>
+      <p class="tree-h">Make films</p>
+      <ul class="tree-list">
+        <li><a class="row" href="https://github.com/arjanchaudharyy/wellmade/blob/main/skills/launch-videos/SKILL.md"><svg class="f-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg><span class="r-name">launch-videos<span>/SKILL.md</span></span><span class="r-desc">A launch film from one website link.</span><span class="r-len">86 lines</span><span class="r-go" aria-hidden="true">Read</span></a></li>
+        <li><a class="row" href="https://github.com/arjanchaudharyy/wellmade/blob/main/skills/collage-reels/SKILL.md"><svg class="f-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20"/><rect x="8.5" y="8" width="7" height="7" transform="rotate(-8 12 11.5)" fill="currentColor"/></svg><span class="r-name">collage-reels<span>/SKILL.md</span></span><span class="r-desc">Phone-size scrapbook reels from your photos.</span><span class="r-len">94 lines</span><span class="r-go" aria-hidden="true">Read</span></a></li>
+        <li><a class="row" href="https://github.com/arjanchaudharyy/wellmade/blob/main/skills/paper-cutout-stories/SKILL.md"><svg class="f-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18.5 4.5 17l1.2 1.4L7 17l1.3 1.5L9.6 17l1.3 1.5 1.2-1.5 1.4 1.5L14.8 17l1.3 1.5L17.4 17l1.3 1.5L20 17l1 1.5V21H3z"/><circle cx="12" cy="6.5" r="2.5"/><path d="M8.5 15v-3.5a3.5 3.5 0 0 1 7 0V15"/></svg><span class="r-name">paper-cutout-stories<span>/SKILL.md</span></span><span class="r-desc">Narrated stories in a paper-cutout style.</span><span class="r-len">122 lines</span><span class="r-go" aria-hidden="true">Read</span></a></li>
+        <li><a class="row" href="https://github.com/arjanchaudharyy/wellmade/blob/main/skills/hand-drawn-animation/SKILL.md"><svg class="f-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20c2.5-1 3-4 5.5-4.5S13 18 15.5 16 17 10 20 9"/><path d="m14 4 6 6M16.5 3.5l4 4-9 9-4.5.5.5-4.5z"/></svg><span class="r-name">hand-drawn-animation<span>/SKILL.md</span></span><span class="r-desc">2D animation, one frame at a time.</span><span class="r-len">127 lines</span><span class="r-go" aria-hidden="true">Read</span></a></li>
+        <li><a class="row" href="https://github.com/arjanchaudharyy/wellmade/blob/main/skills/sound-design/SKILL.md"><svg class="f-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h2M7 8v8M11 4v16M15 7v10M19 10v4M21 12h0"/></svg><span class="r-name">sound-design<span>/SKILL.md</span></span><span class="r-desc">Sound effects, music, and the final mix.</span><span class="r-len">116 lines</span><span class="r-go" aria-hidden="true">Read</span></a></li>
+      </ul>
+      <p class="tree-h">Build software</p>
+      <ul class="tree-list">
+        <li><a class="row" href="https://github.com/arjanchaudharyy/wellmade/blob/main/skills/design-systems/SKILL.md"><svg class="f-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" fill="currentColor"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></svg><span class="r-name">design-systems<span>/SKILL.md</span></span><span class="r-desc">Fonts, colors, spacing, and shapes.</span><span class="r-len">94 lines</span><span class="r-go" aria-hidden="true">Read</span></a></li>
+        <li><a class="row" href="https://github.com/arjanchaudharyy/wellmade/blob/main/skills/landing-pages/SKILL.md"><svg class="f-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18"/><rect x="7" y="6" width="10" height="5" fill="currentColor"/><path d="M7 14h10M7 17h6"/></svg><span class="r-name">landing-pages<span>/SKILL.md</span></span><span class="r-desc">Heroes, scroll moments, and footers. Like this page.</span><span class="r-len">210 lines</span><span class="r-go" aria-hidden="true">Read</span></a></li>
+        <li><a class="row" href="https://github.com/arjanchaudharyy/wellmade/blob/main/skills/interface-engineering/SKILL.md"><svg class="f-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="M3 9h18M9.5 12.5 7.5 14.5l2 2M14.5 12.5l2 2-2 2"/></svg><span class="r-name">interface-engineering<span>/SKILL.md</span></span><span class="r-desc">Every state, on every screen size.</span><span class="r-len">82 lines</span><span class="r-go" aria-hidden="true">Read</span></a></li>
+        <li><a class="row" href="https://github.com/arjanchaudharyy/wellmade/blob/main/skills/writing-that-ships/SKILL.md"><svg class="f-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 10h16M4 14h16M4 18h8"/><path d="M15 16v4"/></svg><span class="r-name">writing-that-ships<span>/SKILL.md</span></span><span class="r-desc">Plain words. No made-up facts.</span><span class="r-len">78 lines</span><span class="r-go" aria-hidden="true">Read</span></a></li>
+        <li><a class="row" href="https://github.com/arjanchaudharyy/wellmade/blob/main/skills/testing-and-verification/SKILL.md"><svg class="f-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16"/><path d="m8 12.5 2.5 2.5L16 9.5"/></svg><span class="r-name">testing-and-verification<span>/SKILL.md</span></span><span class="r-desc">Prove it works before you say it is done.</span><span class="r-len">62 lines</span><span class="r-go" aria-hidden="true">Read</span></a></li>
+        <li><a class="row" href="https://github.com/arjanchaudharyy/wellmade/blob/main/skills/backend-correctness/SKILL.md"><svg class="f-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="4.5"/><rect x="4" y="9.75" width="16" height="4.5"/><rect x="4" y="15.5" width="16" height="4.5"/><path d="M7 6.25h2M7 12h2M7 17.75h2"/></svg><span class="r-name">backend-correctness<span>/SKILL.md</span></span><span class="r-desc">Data that stays right when two things happen at once.</span><span class="r-len">76 lines</span><span class="r-go" aria-hidden="true">Read</span></a></li>
+        <li><a class="row" href="https://github.com/arjanchaudharyy/wellmade/blob/main/skills/shipping-to-production/SKILL.md"><svg class="f-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/><path d="M17 14v6H4V7h6"/></svg><span class="r-name">shipping-to-production<span>/SKILL.md</span></span><span class="r-desc">Review, safe releases, and a way back.</span><span class="r-len">73 lines</span><span class="r-go" aria-hidden="true">Read</span></a></li>
+        <li><a class="row" href="https://github.com/arjanchaudharyy/wellmade/blob/main/skills/driving-coding-agents/SKILL.md"><svg class="f-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="5" height="5"/><rect x="16" y="16" width="5" height="5" fill="currentColor"/><path d="M8 5.5h5.5v13H16"/></svg><span class="r-name">driving-coding-agents<span>/SKILL.md</span></span><span class="r-desc">Clear briefs with a finish line.</span><span class="r-len">61 lines</span><span class="r-go" aria-hidden="true">Read</span></a></li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -237,53 +234,56 @@
 <section class="band band-surface" id="system">
   <div class="container">
     <div class="sec-head" data-reveal>
-      <h2 class="h-section">Fix the system once.</h2>
-      <p>Decide type, color, space, and shape first. Then build every state of every component. Both panels are live, built from this page's own tokens.</p>
+      <h2 class="h-section">Set the rules once.</h2>
+      <p>Pick fonts, colors, spacing, and shapes first. Then design every state. Both panels use this page's own rules.</p>
     </div>
     <div class="sys">
-      <figure class="panel tokens" data-reveal data-tokens aria-label="This page's design tokens">
-        <figcaption class="p-bar"><span>tokens.css</span><span>Geist, one blue, 4 px grid</span></figcaption>
-        <div class="tk-row">
-          <p class="tk-h">Type</p>
-          <div class="tk-type">
-            <span style="font-size:64px">Ag<small>64</small></span>
-            <span style="font-size:48px">Ag<small>48</small></span>
-            <span style="font-size:34px">Ag<small>34</small></span>
-            <span style="font-size:26px">Ag<small>26</small></span>
-            <span style="font-size:20px">Ag<small>20</small></span>
-            <span style="font-size:16px">Ag<small>16</small></span>
+      <figure class="panel tokens" data-reveal data-tokens aria-label="This page's design rules">
+        <figcaption class="p-bar"><span>tokens.css</span><span>The rules for this page</span></figcaption>
+        <div class="tk-font">
+          <span class="tk-aa" aria-hidden="true">Aa</span>
+          <div class="tk-font-meta">
+            <b>Funnel Sans</b>
+            <span>One font for everything. The same one as the films.</span>
+            <ul class="tk-weights"><li style="font-weight:300">Light</li><li style="font-weight:400">Regular</li><li style="font-weight:500">Medium</li><li style="font-weight:700">Bold</li></ul>
           </div>
         </div>
         <div class="tk-row">
-          <p class="tk-h">Color</p>
-          <ul class="tk-color">
-            <li><i style="background:#ffffff"></i>Base<small>#FFFFFF</small></li>
-            <li><i style="background:#f7f7f5"></i>Surface<small>#F7F7F5</small></li>
-            <li><i style="background:#e4e3dd"></i>Line<small>#E4E3DD</small></li>
-            <li><i style="background:#5c5b56"></i>Muted<small>#5C5B56</small></li>
-            <li><i style="background:#0b0b0a"></i>Ink<small>#0B0B0A</small></li>
-            <li class="is-accent"><i style="background:#2a3fff"></i>Blue<small>#2A3FFF</small></li>
+          <p class="tk-h">Sizes</p>
+          <ul class="tk-scale">
+            <li style="font-size:12px">12</li><li style="font-size:14px">14</li><li style="font-size:16px">16</li><li style="font-size:20px">20</li><li style="font-size:26px">26</li><li style="font-size:34px">34</li><li style="font-size:48px">48</li><li style="font-size:64px">64</li>
           </ul>
         </div>
         <div class="tk-row">
-          <p class="tk-h">Space</p>
+          <p class="tk-h">Colors</p>
+          <ul class="tk-strip">
+            <li style="--c:#ffffff;--t:#0b0b0a;flex:1.4">Base<small>#FFFFFF</small></li>
+            <li style="--c:#f7f7f5;--t:#0b0b0a">Surface<small>#F7F7F5</small></li>
+            <li style="--c:#e4e3dd;--t:#0b0b0a">Line<small>#E4E3DD</small></li>
+            <li style="--c:#5c5b56;--t:#ffffff">Muted<small>#5C5B56</small></li>
+            <li style="--c:#0b0b0a;--t:#ffffff">Ink<small>#0B0B0A</small></li>
+            <li style="--c:#2a3fff;--t:#ffffff">Blue<small>#2A3FFF</small></li>
+          </ul>
+        </div>
+        <div class="tk-row">
+          <p class="tk-h">Spacing</p>
           <ul class="tk-space">
             <li style="--w:4"><i></i>4</li><li style="--w:8"><i></i>8</li><li style="--w:12"><i></i>12</li><li style="--w:16"><i></i>16</li>
             <li style="--w:24"><i></i>24</li><li style="--w:32"><i></i>32</li><li style="--w:48"><i></i>48</li><li style="--w:64"><i></i>64</li><li style="--w:96"><i></i>96</li>
           </ul>
         </div>
         <div class="tk-row">
-          <p class="tk-h">Shape</p>
+          <p class="tk-h">Shapes</p>
           <div class="tk-shape">
-            <span><i class="sh-a"></i>0 radius</span>
-            <span><i class="sh-b"></i>1 px line</span>
-            <span><i class="sh-c"></i>2 px focus</span>
+            <span><i class="sh-a"></i>Square corners</span>
+            <span><i class="sh-b"></i>1 px lines</span>
+            <span><i class="sh-c"></i>2 px focus ring</span>
           </div>
         </div>
       </figure>
 
       <figure class="panel states" data-reveal data-states aria-label="One component in four states">
-        <figcaption class="p-bar"><span>Invoices</span><span>Every state, before it ships</span></figcaption>
+        <figcaption class="p-bar"><span>Invoices</span><span>Four states, all designed</span></figcaption>
         <div class="st-tabs" role="tablist" aria-label="Component state">
           <button role="tab" type="button" aria-selected="true" data-state="loading">Loading</button>
           <button role="tab" type="button" aria-selected="false" data-state="empty">Empty</button>
@@ -298,7 +298,7 @@
           <div class="st-pane st-empty">
             <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="6" width="28" height="36" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M16 16h16M16 22h16M16 28h9" stroke="currentColor" stroke-width="1.5"/></svg>
             <b>No invoices yet.</b>
-            <span>They appear here after your first payment.</span>
+            <span>They show up here after your first payment.</span>
             <span class="btn btn-sm">Create an invoice</span>
           </div>
           <div class="st-pane st-error">
@@ -321,31 +321,36 @@
 
 <!-- 8. Install: the one blue band -->
 <section class="band band-accent" id="install">
-  <div class="container">
+  <div class="container inst-wrap">
     <div class="install-head" data-reveal>
       <h2 class="h-install">Install in two lines.</h2>
-      <p>Then ask for a launch film, a reel, or a landing page. The skills load on their own when a task matches.</p>
+      <p>Then ask for a film, a reel, or a page.</p>
     </div>
-    <div class="install-grid" data-reveal-group>
-      <div class="install-card" data-reveal>
-        <p class="ic-title">As a Claude Code plugin</p>
-        <div class="cmd">
-          <div class="cmd-lines">
-            <code id="cmd-3">/plugin marketplace add arjanchaudharyy/wellmade</code>
-            <code id="cmd-4">/plugin install wellmade</code>
-          </div>
-          <button class="copy" type="button" data-copy="#cmd-3,#cmd-4" aria-label="Copy the plugin install commands"><svg><use href="#copy"/></svg><span data-copy-label>Copy</span></button>
-        </div>
+    <div class="inst" data-install data-reveal>
+      <div class="inst-tabs" role="tablist" aria-label="Where you use it">
+        <button role="tab" type="button" aria-selected="true" aria-controls="inst-cc" id="tab-cc">Claude Code</button>
+        <button role="tab" type="button" aria-selected="false" aria-controls="inst-any" id="tab-any">Any agent</button>
       </div>
-      <div class="install-card" data-reveal>
-        <p class="ic-title">For any agent that reads SKILL.md</p>
-        <div class="cmd">
-          <div class="cmd-lines">
-            <code id="cmd-5">git clone https://github.com/arjanchaudharyy/wellmade</code>
-            <code id="cmd-6">cp -r wellmade/skills/* ~/.claude/skills/</code>
-          </div>
-          <button class="copy" type="button" data-copy="#cmd-5,#cmd-6" aria-label="Copy the manual install commands"><svg><use href="#copy"/></svg><span data-copy-label>Copy</span></button>
-        </div>
+      <div class="inst-panel is-on" id="inst-cc" role="tabpanel" aria-labelledby="tab-cc">
+        <p class="inst-name">In Claude Code</p>
+        <ol class="steps">
+          <li><span class="st-n">1</span><div class="st-c"><p>Add the marketplace.</p>
+            <div class="cmd"><div class="cmd-lines"><code id="cmd-3">/plugin marketplace add arjanchaudharyy/wellmade</code></div><button class="copy" type="button" data-copy="#cmd-3" aria-label="Copy the first command"><svg><use href="#copy"/></svg><span data-copy-label>Copy</span></button></div></div></li>
+          <li><span class="st-n">2</span><div class="st-c"><p>Install the plugin.</p>
+            <div class="cmd"><div class="cmd-lines"><code id="cmd-4">/plugin install wellmade</code></div><button class="copy" type="button" data-copy="#cmd-4" aria-label="Copy the second command"><svg><use href="#copy"/></svg><span data-copy-label>Copy</span></button></div></div></li>
+          <li><span class="st-n">3</span><div class="st-c"><p>Ask for something. For example:</p>
+            <ul class="asks"><li>Make a launch film for mysite.com</li><li>Turn these photos into a reel</li><li>Build the landing page for my app</li></ul></div></li>
+        </ol>
+      </div>
+      <div class="inst-panel" id="inst-any" role="tabpanel" aria-labelledby="tab-any">
+        <p class="inst-name">In any agent that reads SKILL.md</p>
+        <ol class="steps">
+          <li><span class="st-n">1</span><div class="st-c"><p>Get the files.</p>
+            <div class="cmd"><div class="cmd-lines"><code id="cmd-5">git clone https://github.com/arjanchaudharyy/wellmade</code></div><button class="copy" type="button" data-copy="#cmd-5" aria-label="Copy the clone command"><svg><use href="#copy"/></svg><span data-copy-label>Copy</span></button></div></div></li>
+          <li><span class="st-n">2</span><div class="st-c"><p>Copy the skills into your agent's skills folder. This is the Claude path.</p>
+            <div class="cmd"><div class="cmd-lines"><code id="cmd-6">cp -r wellmade/skills/* ~/.claude/skills/</code></div><button class="copy" type="button" data-copy="#cmd-6" aria-label="Copy the copy command"><svg><use href="#copy"/></svg><span data-copy-label>Copy</span></button></div></div></li>
+          <li><span class="st-n">3</span><div class="st-c"><p>Ask for something. The right skill loads on its own.</p></div></li>
+        </ol>
       </div>
     </div>
   </div>
@@ -354,41 +359,15 @@
 </main>
 
 <footer class="footer" data-footer>
-  <div class="container foot-top">
-    <div class="foot-lead">
-      <p class="foot-say">Free, MIT licensed, and made to be read. Open any skill and see exactly what your agent will follow.</p>
-      <a class="arrow-link" href="https://github.com/arjanchaudharyy/wellmade">Read the skills on GitHub</a>
-    </div>
-    <nav class="foot-cols" aria-label="Footer">
-      <div>
-        <p class="fc-h">Make</p>
-        <a href="https://github.com/arjanchaudharyy/wellmade/blob/main/skills/launch-videos/SKILL.md">Launch films</a>
-        <a href="https://github.com/arjanchaudharyy/wellmade/blob/main/skills/collage-reels/SKILL.md">Collage reels</a>
-        <a href="https://github.com/arjanchaudharyy/wellmade/blob/main/skills/paper-cutout-stories/SKILL.md">Paper stories</a>
-        <a href="https://github.com/arjanchaudharyy/wellmade/blob/main/skills/hand-drawn-animation/SKILL.md">Animation</a>
-        <a href="https://github.com/arjanchaudharyy/wellmade/blob/main/skills/sound-design/SKILL.md">Sound</a>
-      </div>
-      <div>
-        <p class="fc-h">Build</p>
-        <a href="https://github.com/arjanchaudharyy/wellmade/blob/main/skills/design-systems/SKILL.md">Design systems</a>
-        <a href="https://github.com/arjanchaudharyy/wellmade/blob/main/skills/landing-pages/SKILL.md">Landing pages</a>
-        <a href="https://github.com/arjanchaudharyy/wellmade/blob/main/skills/interface-engineering/SKILL.md">Interfaces</a>
-        <a href="https://github.com/arjanchaudharyy/wellmade/blob/main/skills/backend-correctness/SKILL.md">Backend</a>
-        <a href="https://github.com/arjanchaudharyy/wellmade/blob/main/skills/shipping-to-production/SKILL.md">Shipping</a>
-      </div>
-      <div>
-        <p class="fc-h">Project</p>
-        <a href="https://github.com/arjanchaudharyy/wellmade">GitHub</a>
-        <a href="https://github.com/arjanchaudharyy/wellmade/blob/main/CONTRIBUTING.md">Contribute</a>
-        <a href="https://github.com/arjanchaudharyy/wellmade/blob/main/LICENSE">License</a>
-        <a href="#install">Install</a>
-      </div>
-    </nav>
-  </div>
-  <div class="foot-mark" aria-hidden="true"><span data-wordmark>wellmade</span></div>
+  <div class="foot-mark" aria-hidden="true"><span class="fm" data-wordmark>well<span class="fm-made">made<span class="sel"><i></i><i></i><i></i><i></i></span></span></span></div>
   <div class="container foot-base">
-    <p>MIT licensed. Made by <a href="https://github.com/arjanchaudharyy">Arjan Chaudhary</a>.</p>
-    <a href="#top">Back to top</a>
+    <p>MIT. Made by <a href="https://github.com/arjanchaudharyy">Arjan Chaudhary</a>.</p>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="https://github.com/arjanchaudharyy/wellmade">GitHub</a>
+      <a href="https://github.com/arjanchaudharyy/wellmade/blob/main/CONTRIBUTING.md">Contribute</a>
+      <a href="https://github.com/arjanchaudharyy/wellmade/blob/main/LICENSE">License</a>
+      <a href="#top" class="to-top">Top</a>
+    </nav>
   </div>
 </footer>
 

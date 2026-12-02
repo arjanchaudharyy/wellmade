@@ -36,7 +36,7 @@ A good default for a product or tool. Cut any section the brief cannot fill.
 | 5 | Detail | The list (features, integrations, skills), dense and scannable |
 | 6 | Second proof | A different kind of proof: video, a real example, a case |
 | 7 | Action again | The same action as the hero, with the install or sign-up inline |
-| 8 | Footer | Links, license or legal, who made it |
+| 8 | Footer | The name, license, who made it, and a few links |
 
 - Five to seven sections is enough for most products. A serious page is short.
 - Do not add a section because templates have one. FAQ, pricing, testimonials, and stats appear only when they are real and needed.
@@ -70,14 +70,15 @@ A visitor who scrolls must get a reward for each scroll. Plan one moment for eac
 | --- | --- | --- |
 | Pinned scrub | The section holds while the scroll drives one change: a film grows to fill the screen, pieces move apart | The hero's product, once per page |
 | Sideways rail | Vertical scroll moves a row of work sideways, with a counter (01 / 07) | A portfolio, a gallery, a timeline |
-| Word fill | A large statement goes from pale to ink, word by word, as it passes | One sentence that carries the argument |
+| Pinned word fill | The page stops. The statement holds in the middle of the screen and goes from pale to ink, word by word, as the visitor scrolls. The page moves on only when the sentence is full | One sentence that carries the argument: the scroll-stopper |
 | Live state | A component steps through its states while on screen (loading, empty, error, done) | A system or UI section |
 | Build-up | Bars, swatches, or items grow in, one at a time | Tokens, numbers, lists |
 | Wordmark rise | The footer wordmark rises into place | The end of the page |
 | Reveal | Items fade in and rise 8 to 16 px, staggered | Everything else |
 
 Rules:
-- Pin two sections at most. More pins make the page long and the scroll feel heavy.
+- Pin three sections at most. A pin must change something on every step of its scroll, or it reads as a broken page. Hold the finished state for the last 10 to 15% of the pin, so the visitor sees it complete before the page moves on.
+- A pin that stops the page (a "scroll-stopper") is the strongest moment on the page. Use it for the one sentence or the one piece of work the visitor must not skip.
 - Pin only on wide screens (1024 px and up) with no reduced-motion setting. On phones, a rail is a native swipe rail with scroll snap, and a scrub section is a plain stack.
 - Never take over the wheel or slow the scroll. The scroll position drives the effect, never the other way.
 - Animate `transform` and `opacity` only. Read layout once per frame in one `requestAnimationFrame` loop.
@@ -103,10 +104,27 @@ When the product makes videos, animation, or visuals, the page is a portfolio. S
 ## Copy density
 
 - Each section gets a heading of three to eight words and at most two short lines under it. Let the visual carry the rest.
+- Write for a reader who skims. Use short, common words and one idea per sentence. "We gave the same 12 tasks to the same model twice" beats "a controlled comparison across twelve briefs".
 - Cut every sentence that would fit on a competitor's page.
 - Buttons name the outcome. Links say where they go.
 - No hype adjectives, no em dashes, no "unlock", "supercharge", "seamless", or "revolutionary". Run every line through `writing-that-ships`.
 - Never invent product facts: no numbers, customers, reviews, prices, or features the brief did not give you.
+
+## Proof that convinces: same task, with and without
+
+A before-and-after is the strongest proof for a tool that changes output. Build it so a skimmer gets it in one look.
+
+- **Run it fairly.** The same task, the same model, the same constraints, run twice. Change only one thing. Edit nothing. Publish every prompt and output.
+- **Lead with one true count.** For example "made something up: 9 of 11 without, 0 of 11 with". Count it by reading every output yourself. If the count is not flattering, show it anyway or do not show a count.
+- **Show the prompt as text** above the two results, so the reader judges the same thing you did.
+- **Two framed columns, labeled.** "Without" and "With", each a scrollable frame of the real render, each with one short verdict under it: a bold two-word judgment, then the specific thing, quoted. Stack the columns on a phone.
+- **One row of tabs** for the tasks, with short names. Never a separate page per task.
+- **Say where it is a tie.** A near tie reported honestly makes the wins believable.
+
+## Install: steps, not a code dump
+
+- Number the steps. One command per step, each with its own copy button. The last step shows what to ask for next, with two or three real example requests.
+- If there are two ways to install, use two tabs. Without JavaScript, show both, each with its own title.
 
 ## The navbar
 
@@ -162,7 +180,7 @@ Every page needs these, or links shared on X, Slack, and iMessage look broken.
 
 - **LCP.** The hero must render fast. Do not lazy-load the hero image. Give it `fetchpriority="high"`. Keep it under about 200 KB.
 - **CLS.** Every image and video has `width` and `height` (or `aspect-ratio`), so nothing jumps.
-- **Fonts.** One family, two or three weights, `display=swap`, and `preconnect` to the font host.
+- **Fonts.** One family, two or three weights, `display=swap`, and `preconnect` to the font host. Use a free family the page may embed (Google Fonts is the safe default). A system font such as Helvetica Neue looks different on each device. If the product's films or brand use a free font, use the same one on the page.
 - **Images.** Resize to the largest size shown at 2x, compress (WebP or quality-80 JPEG), and lazy-load everything below the fold.
 - **JavaScript.** A landing page needs very little. A static page with a few small scripts is often the right answer. Do not ship a framework only for a scroll effect.
 
@@ -179,11 +197,12 @@ Every page needs these, or links shared on X, Slack, and iMessage look broken.
 
 The footer is the last screen. Give it the same care as the hero.
 
-- **Three layers.** A closing line with one action, then the links in two to four labeled groups, then the name as a wordmark across the full width, then a thin base row with the license, who made it, and "Back to top".
+- **Keep it brief: two layers.** The name as a wordmark across the full width, then one thin row with the license, who made it, and three or four links ("GitHub", "Contribute", "License", "Top").
+- **Make the wordmark the brand's own.** Reuse one detail from the hero, for example the accent color on half the word, or the same selection box. Size its details in `em`, so they scale with the word.
 - **The wordmark fits the width exactly.** Measure it once the font has loaded and set the font size so it spans the container. Give it a CSS fallback in `vw`. It can rise into place as the footer enters.
-- **Responsive.** Groups sit side by side on desktop, two columns on a phone, and the last group wraps into one row. Every link is at least 36 px tall, and the base links are 44 px.
-- One line of small links is not a footer. Neither is a dark slab the brief did not ask for.
-- No newsletter box, social icon row, or sitemap unless the brief needs them.
+- **Responsive.** The base row wraps on a phone. Every link is at least 44 px tall.
+- Add link groups only when a site has many pages that people look for. A small product does not need a sitemap.
+- No closing paragraph, newsletter box, social icon row, or dark slab unless the brief needs them.
 
 ## Using references without copying
 
@@ -193,7 +212,7 @@ The footer is the last screen. Give it the same care as the hero.
 
 ## Anti-patterns to reject on sight
 
-Gradient hero with a glow blob. Pill badge above a centered headline as the only idea. A hero with a code or checklist card and nothing moving. Native video controls on every tile in a grid. A poster frame caught mid-transition. A paragraph under every video. A horizontal scrollbar inside a command box. A footer that is one line of links. A page where nothing happens when you scroll. Three identical feature cards with stock icons. A logo wall, a star rating, a user count, or a testimonial that is not real. A stats row of invented numbers. A dark section, a gradient, or a second accent nobody asked for. Uppercase letter-spaced mono labels on every section. Dot grids and particles. A navbar that changes between pages. Big empty gaps. A hero with no product in it. A 4 MB hero image.
+Gradient hero with a glow blob. Pill badge above a centered headline as the only idea. A hero with a code or checklist card and nothing moving. Native video controls on every tile in a grid. A poster frame caught mid-transition. A paragraph under every video. A horizontal scrollbar inside a command box. A footer with a paragraph and three link columns for a one-page product. A page where nothing happens when you scroll. Three identical feature cards with stock icons. A logo wall, a star rating, a user count, or a testimonial that is not real. A stats row of invented numbers. A dark section, a gradient, or a second accent nobody asked for. Uppercase letter-spaced mono labels on every section. Dot grids and particles. A navbar that changes between pages. Big empty gaps. A hero with no product in it. A 4 MB hero image.
 
 ## Before you ship
 

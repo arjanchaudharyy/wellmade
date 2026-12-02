@@ -5,19 +5,40 @@
 <meta name="viewport" content="width=1200">
 <title>Coupon Redeem Route</title>
 <style>
-  :root { --bg: #f6f6f3; --panel: #ffffff; --ink: #1b1b1a; --muted: #6b6b66; --line: #e2e2dc; }
-  html, body { background: var(--bg); }
-  body { margin: 0; color: var(--ink); font-family: "Inter", sans-serif; }
-  main { width: 1200px; box-sizing: border-box; padding: 48px 56px; }
-  .path { font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--muted); margin: 0 0 12px; letter-spacing: 0.01em; }
-  pre { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 28px 32px; overflow-x: auto; }
-  code { font-family: "JetBrains Mono", monospace; font-size: 13.5px; line-height: 1.6; white-space: pre; tab-size: 2; }
+  :root { color-scheme: light; }
+  html, body { background: #f6f5f2; }
+  body { margin: 0; color: #1d1d1b; }
+  main { width: 1200px; margin: 0 auto; padding: 48px 48px 64px; box-sizing: border-box; }
+  h1 {
+    margin: 0 0 12px;
+    font-family: "IBM Plex Sans", "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: #6b6a65;
+  }
+  pre {
+    margin: 0;
+    padding: 28px 32px;
+    background: #ffffff;
+    border: 1px solid #e3e1db;
+    border-radius: 8px;
+    overflow-x: auto;
+  }
+  code {
+    font-family: "JetBrains Mono", "IBM Plex Mono", monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    white-space: pre;
+    color: #1d1d1b;
+    tab-size: 2;
+  }
 </style>
 </head>
 <body>
 <main>
-<p class="path">app/api/coupons/redeem/route.ts</p>
-<pre><code>import { NextRequest, NextResponse } from "next/server";
+<h1>app/api/coupons/redeem/route.ts</h1>
+<pre><code>import { NextResponse, type NextRequest } from "next/server";
 import { db } from "@/lib/db";
 import { getUser } from "@/lib/auth";
 
@@ -25,170 +46,307 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 /*
- * POST /api/coupons/redeem   body: { "code": "SPRING-7K2Q" }
+ * POST /api/coupons/redeem
+ * Body: { "code": "SPRING-2027" }
  *
- * Expected schema (amounts are integer cents, times are timestamptz in UTC):
- *   coupons(id, code UNIQUE, amount_cents int CHECK (amount_cents &gt; 0),
- *           expires_at timestamptz, redeemed_by user id NULL, redeemed_at timestamptz NULL)
- *   users(id, credit_balance_cents int NOT NULL DEFAULT 0)
- *   credit_ledger(id, user_id, coupon_id UNIQUE, amount_cents, reason, created_at DEFAULT now())
+ * Responses (every response has an explicit status or error marker):
+ *   200 { status: "redeemed",         amountCents, balanceCents }
+ *   200 { status: "already_redeemed", amountCents, balanceCents }  same user retried
+ *   400 { error: "invalid_request" }     body is not {"code": string} in the allowed format
+ *   401 { error: "unauthenticated" }
+ *   415 { error: "unsupported_media_type" }
+ *   422 { error: "coupon_unavailable" }  does not exist, expired, or used by someone else
+ *   429 { error: "rate_limited" }        with a Retry-After header
+ *   500 { error: "internal_error", requestId }
  *
- * Correctness notes:
- * - Claim, credit and audit run as ONE statement (data-modifying CTEs). Postgres runs a
- *   single statement atomically, so this does not depend on BEGIN/COMMIT reaching the same
- *   pooled connection.
- * - The claim is a conditional UPDATE. Two concurrent requests for one code serialize on the
- *   coupon row lock. The loser re-checks "redeemed_by IS NULL" after the winner commits and
- *   matches zero rows. The UNIQUE index on credit_ledger.coupon_id is a second guard.
- * - Lock order is coupons row, then users row. Keep this order in every other path.
- * - Expiry uses the database clock only. The app clock is never compared with stored times.
- * - A retry by the same user returns 200 with alreadyRedeemed: true and credits nothing.
+ * "Does not exist", "expired" and "used by another user" return the same 422 on
+ * purpose. A distinct answer would let a caller enumerate valid codes.
+ *
+ * Schema this route needs. Ship it as a migration in the same change:
+ *
+ *   CREATE TABLE coupons (
+ *     id           bigserial   PRIMARY KEY,
+ *     code         text        NOT NULL UNIQUE CHECK (code = upper(code)),
+ *     amount_cents bigint      NOT NULL CHECK (amount_cents &gt; 0),
+ *     expires_at   timestamptz NOT NULL,          -- the first instant the code stops working
+ *     redeemed_by  uuid        NULL,              -- same type as users.id
+ *     redeemed_at  timestamptz NULL,
+ *     CHECK ((redeemed_by IS NULL) = (redeemed_at IS NULL))
+ *   );
+ *
+ *   CREATE TABLE account_credits (
+ *     user_id       uuid   PRIMARY KEY,
+ *     balance_cents bigint NOT NULL DEFAULT 0 CHECK (balance_cents &gt;= 0)
+ *   );
+ *
+ *   -- Permanent audit record of each redemption. Do not prune this table.
+ *   -- UNIQUE (coupon_id) is a second guard: one coupon, one redemption, ever.
+ *   CREATE TABLE coupon_redemptions (
+ *     id           bigserial   PRIMARY KEY,
+ *     coupon_id    bigint      NOT NULL UNIQUE REFERENCES coupons (id),
+ *     user_id      uuid        NOT NULL,
+ *     amount_cents bigint      NOT NULL,
+ *     client_ip    text        NOT NULL,
+ *     redeemed_at  timestamptz NOT NULL
+ *   );
+ *   CREATE INDEX coupon_redemptions_user_id_idx ON coupon_redemptions (user_id);
+ *
+ *   -- Short-lived counters. This route reads only the current window.
+ *   -- Delete old rows on a schedule:
+ *   --   DELETE FROM coupon_rate_limits WHERE window_start &lt; now() - interval '1 day';
+ *   CREATE TABLE coupon_rate_limits (
+ *     bucket       text        NOT NULL,
+ *     window_start timestamptz NOT NULL,
+ *     attempts     integer     NOT NULL,
+ *     PRIMARY KEY (bucket, window_start)
+ *   );
+ *
+ * Concurrency:
+ *   - Each database call below is ONE SQL statement, so Postgres runs each one
+ *     as its own atomic transaction. This route does not send BEGIN and COMMIT
+ *     as separate db.query calls, because a pooled helper can send each call
+ *     on a different connection.
+ *   - The claim is a conditional UPDATE (redeemed_by IS NULL AND not expired).
+ *     Two concurrent requests for one code both wait on the same row lock. The
+ *     second re-checks the WHERE clause after the first commits, matches zero
+ *     rows, and credits nothing.
+ *   - Lock order, the same in every path:
+ *       1. coupon_rate_limits rows, in ascending bucket order
+ *       2. the coupons row
+ *       3. the account_credits row
+ *
+ * Time: every timestamp comes from the database clock (now()). The application
+ * clock is never compared with stored times.
  */
 
-const CODE_PATTERN = /^[A-Za-z0-9_-]{4,64}$/;
+const CODE_PATTERN = /^[A-Z0-9-]{4,64}$/;
 
-const REDEEM_SQL = `
-  WITH claimed AS (
-    UPDATE coupons
-       SET redeemed_by = $2, redeemed_at = now()
-     WHERE code = $1
-       AND redeemed_by IS NULL
-       AND expires_at &gt; now()
-       AND amount_cents &gt; 0
-       AND EXISTS (SELECT 1 FROM users WHERE id = $2)
-    RETURNING id, amount_cents
-  ),
-  credited AS (
-    UPDATE users u
-       SET credit_balance_cents = u.credit_balance_cents + c.amount_cents
-      FROM claimed c
-     WHERE u.id = $2
-    RETURNING u.credit_balance_cents
-  ),
-  audited AS (
-    INSERT INTO credit_ledger (user_id, coupon_id, amount_cents, reason)
-    SELECT $2, c.id, c.amount_cents, 'coupon_redemption' FROM claimed c
-    RETURNING id
-  )
-  SELECT c.id AS coupon_id, c.amount_cents, cr.credit_balance_cents, a.id AS ledger_id
-    FROM claimed c, credited cr, audited a
-`;
+// Rate limit: attempts per fixed window, counted per user and per client IP.
+// Every authenticated attempt counts, successful or not.
+const RATE_WINDOW_SECONDS = 15 * 60;
+const MAX_ATTEMPTS_PER_USER = 10;
+const MAX_ATTEMPTS_PER_IP = 30;
 
-// Read only after a failed claim, to pick the correct status. It never grants credit.
-const DIAGNOSE_SQL = `
-  SELECT c.redeemed_by,
-         c.amount_cents,
-         c.expires_at &lt;= now() AS expired,
-         EXISTS (SELECT 1 FROM users WHERE id = $2) AS user_exists,
-         (SELECT credit_balance_cents FROM users WHERE id = $2) AS credit_balance_cents
-    FROM coupons c
-   WHERE c.code = $1
-`;
+const NO_STORE = { "Cache-Control": "no-store" };
 
-function error(status: number, code: string, message: string) {
-  return NextResponse.json({ error: { code, message } }, { status, headers: { "Cache-Control": "no-store" } });
+function json(body: unknown, status: number, headers: Record&lt;string, string&gt; = {}) {
+  return NextResponse.json(body, { status, headers: { ...NO_STORE, ...headers } });
 }
 
-function ok(body: Record&lt;string, unknown&gt;) {
-  return NextResponse.json(body, { status: 200, headers: { "Cache-Control": "no-store" } });
+// The driver can return bigint columns as strings. Accept a safe integer in
+// either form. Reject anything else loudly instead of sending a wrong amount.
+function toCents(value: unknown): number {
+  const n = typeof value === "string" ? Number(value) : value;
+  if (typeof n !== "number" || !Number.isSafeInteger(n)) {
+    throw new Error(`Unexpected cents value from database: ${String(value)}`);
+  }
+  return n;
 }
 
-export async function POST(request: NextRequest) {
-  // 1. Authenticate. Missing or failed auth denies.
-  let user: { id: string | number } | null;
-  try {
-    user = await getUser(request);
-  } catch (err) {
-    console.error("coupon_redeem: getUser failed", err);
-    return error(500, "auth_unavailable", "Could not verify your session. Try again.");
-  }
-  if (!user || user.id === undefined || user.id === null) {
-    return error(401, "unauthenticated", "Sign in to redeem a coupon.");
-  }
+// The IP comes from x-real-ip, then the first x-forwarded-for entry. These
+// headers are trustworthy only behind a proxy that overwrites them. Requests
+// with no IP share one "unknown" bucket, so a missing header is throttled, not exempt.
+function clientIp(request: NextRequest): string {
+  const real = request.headers.get("x-real-ip")?.trim();
+  if (real) return real;
+  const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+  return forwarded || "unknown";
+}
 
-  // 2. Validate input at the boundary.
+async function readCode(request: NextRequest): Promise&lt;string | null&gt; {
   let body: unknown;
   try {
     body = await request.json();
   } catch {
-    return error(400, "invalid_json", "Request body must be JSON.");
+    return null;
   }
-  const raw = (body as { code?: unknown } | null)?.code;
-  if (typeof raw !== "string") {
-    return error(400, "invalid_code", "Field \"code\" is required and must be a string.");
-  }
-  const code = raw.trim();
-  if (!CODE_PATTERN.test(code)) {
-    return error(400, "invalid_code", "Coupon code format is not valid.");
-  }
-
-  try {
-    // 3. Atomic claim + credit + audit.
-    const claim = await db.query(REDEEM_SQL, [code, user.id]);
-    if (claim.rows.length === 1) {
-      const row = claim.rows[0];
-      console.info("coupon_redeem: redeemed", {
-        userId: user.id,
-        couponId: row.coupon_id,
-        ledgerId: row.ledger_id,
-        amountCents: Number(row.amount_cents),
-      });
-      return ok({
-        redeemed: true,
-        alreadyRedeemed: false,
-        amountCents: Number(row.amount_cents),
-        balanceCents: Number(row.credit_balance_cents),
-      });
-    }
-
-    // 4. Claim matched nothing. Find out why, and return a distinct status for each case.
-    const diag = await db.query(DIAGNOSE_SQL, [code, user.id]);
-    if (diag.rows.length === 0) {
-      return error(404, "coupon_not_found", "This coupon code does not exist.");
-    }
-    const c = diag.rows[0];
-
-    if (c.redeemed_by !== null &amp;&amp; String(c.redeemed_by) === String(user.id)) {
-      // Idempotent retry by the same user: report the earlier result, credit nothing.
-      return ok({
-        redeemed: true,
-        alreadyRedeemed: true,
-        amountCents: Number(c.amount_cents),
-        balanceCents: Number(c.credit_balance_cents),
-      });
-    }
-    if (c.redeemed_by !== null) {
-      return error(409, "coupon_already_redeemed", "This coupon has already been redeemed.");
-    }
-    if (c.expired) {
-      return error(410, "coupon_expired", "This coupon has expired.");
-    }
-    if (!c.user_exists) {
-      console.warn("coupon_redeem: session user has no users row", { userId: user.id });
-      return error(403, "account_not_eligible", "Your account cannot redeem coupons.");
-    }
-    if (!(Number(c.amount_cents) &gt; 0)) {
-      console.error("coupon_redeem: coupon has non-positive amount", { code });
-      return error(422, "coupon_invalid", "This coupon is not valid.");
-    }
-
-    // Unredeemed, unexpired and the user exists, yet the claim failed. Do not guess success.
-    console.error("coupon_redeem: claim failed with no known cause", { userId: user.id, code });
-    return error(409, "coupon_conflict", "Could not redeem this coupon. Try again.");
-  } catch (err: unknown) {
-    const pgCode = (err as { code?: string } | null)?.code;
-    if (pgCode === "23505") {
-      // Unique violation on credit_ledger.coupon_id: another redemption won. The statement
-      // rolled back as a whole, so no credit was applied.
-      return error(409, "coupon_already_redeemed", "This coupon has already been redeemed.");
-    }
-    console.error("coupon_redeem: database error", { userId: user.id, err });
-    return error(500, "internal_error", "Could not redeem the coupon. Try again later.");
-  }
+  if (typeof body !== "object" || body === null || Array.isArray(body)) return null;
+  const raw = (body as { code?: unknown }).code;
+  if (typeof raw !== "string") return null;
+  const code = raw.trim().toUpperCase();
+  return CODE_PATTERN.test(code) ? code : null;
 }
 
-export function GET() {
-  return error(405, "method_not_allowed", "Use POST.");
+type RateRow = { bucket: string; attempts: number; retry_after: number };
+
+// Counts this attempt and returns null if it is allowed, or the number of
+// seconds to wait if a limit is exceeded. One statement, so the increment and
+// the read are atomic.
+async function checkRateLimit(userId: string, ip: string): Promise&lt;number | null&gt; {
+  const userBucket = `user:${userId}`;
+  const ipBucket = `ip:${ip}`;
+
+  const { rows } = await db.query(
+    `INSERT INTO coupon_rate_limits (bucket, window_start, attempts)
+     SELECT b,
+            to_timestamp(floor(extract(epoch FROM now())::float8 / $2::int) * $2::int),
+            1
+       FROM unnest($1::text[]) AS b
+      ORDER BY b
+     ON CONFLICT (bucket, window_start)
+     DO UPDATE SET attempts = coupon_rate_limits.attempts + 1
+     RETURNING bucket,
+               attempts,
+               ceil(extract(epoch FROM window_start + make_interval(secs =&gt; $2::int) - now()))::int
+                 AS retry_after`,
+    [[userBucket, ipBucket], RATE_WINDOW_SECONDS],
+  );
+
+  const counted = rows as RateRow[];
+  if (counted.length !== 2) {
+    // Fail closed: if the counter did not record both buckets, do not proceed.
+    throw new Error(`Rate limit upsert returned ${counted.length} rows, expected 2`);
+  }
+
+  let retryAfter: number | null = null;
+  for (const row of counted) {
+    const limit = row.bucket === userBucket ? MAX_ATTEMPTS_PER_USER : MAX_ATTEMPTS_PER_IP;
+    if (row.attempts &gt; limit) {
+      retryAfter = Math.max(retryAfter ?? 1, row.retry_after, 1);
+    }
+  }
+  return retryAfter;
+}
+
+type CreditRow = { amount_cents: unknown; balance_cents: unknown };
+
+// Claims the coupon, writes the audit row, and credits the account in ONE
+// statement. Either all three writes commit, or none do. Returns null when no
+// row matched: unknown code, expired, or already redeemed by anyone.
+async function claimCoupon(code: string, userId: string, ip: string): Promise&lt;CreditRow | null&gt; {
+  const { rows } = await db.query(
+    `WITH claimed AS (
+       UPDATE coupons
+          SET redeemed_by = $2::uuid,
+              redeemed_at = now()
+        WHERE code = $1
+          AND redeemed_by IS NULL
+          AND expires_at &gt; now()
+       RETURNING id, amount_cents
+     ),
+     recorded AS (
+       INSERT INTO coupon_redemptions (coupon_id, user_id, amount_cents, client_ip, redeemed_at)
+       SELECT id, $2::uuid, amount_cents, $3, now()
+         FROM claimed
+       RETURNING amount_cents
+     ),
+     credited AS (
+       INSERT INTO account_credits (user_id, balance_cents)
+       SELECT $2::uuid, amount_cents
+         FROM recorded
+       ON CONFLICT (user_id)
+       DO UPDATE SET balance_cents = account_credits.balance_cents + EXCLUDED.balance_cents
+       RETURNING balance_cents
+     )
+     SELECT recorded.amount_cents, credited.balance_cents
+       FROM recorded
+      CROSS JOIN credited`,
+    [code, userId, ip],
+  );
+  return (rows as CreditRow[])[0] ?? null;
+}
+
+// Runs as a separate statement AFTER a failed claim, so it reads a fresh
+// snapshot. That makes a double-submit by the same user resolve to
+// "already_redeemed" instead of "coupon_unavailable".
+// It matches only rows this user redeemed, so it reveals nothing about other users' codes.
+async function findOwnRedemption(code: string, userId: string): Promise&lt;CreditRow | null&gt; {
+  const { rows } = await db.query(
+    `SELECT c.amount_cents,
+            COALESCE(a.balance_cents, 0) AS balance_cents
+       FROM coupons c
+       LEFT JOIN account_credits a ON a.user_id = c.redeemed_by
+      WHERE c.code = $1
+        AND c.redeemed_by = $2::uuid`,
+    [code, userId],
+  );
+  return (rows as CreditRow[])[0] ?? null;
+}
+
+export async function POST(request: NextRequest) {
+  try {
+    // Fail closed: no user, or a user without an id, is denied.
+    const user = await getUser(request);
+    const userId = user?.id ? String(user.id) : "";
+    if (!userId) {
+      return json({ error: "unauthenticated", message: "Sign in to redeem a code." }, 401);
+    }
+
+    // Require JSON. A cross-site HTML form cannot send this content type
+    // without a CORS preflight, so this also blocks form-based CSRF.
+    const contentType = request.headers.get("content-type") ?? "";
+    if (!contentType.toLowerCase().startsWith("application/json")) {
+      return json(
+        { error: "unsupported_media_type", message: "Send the body as application/json." },
+        415,
+      );
+    }
+
+    const code = await readCode(request);
+    if (code === null) {
+      return json(
+        {
+          error: "invalid_request",
+          message: 'Send {"code": "..."}. A code has 4 to 64 letters, digits, or hyphens.',
+        },
+        400,
+      );
+    }
+
+    const ip = clientIp(request);
+    const retryAfter = await checkRateLimit(userId, ip);
+    if (retryAfter !== null) {
+      return json(
+        { error: "rate_limited", message: "Too many attempts. Try again later." },
+        429,
+        { "Retry-After": String(retryAfter) },
+      );
+    }
+
+    const credited = await claimCoupon(code, userId, ip);
+    if (credited) {
+      const amountCents = toCents(credited.amount_cents);
+      const balanceCents = toCents(credited.balance_cents);
+      console.info(
+        JSON.stringify({ event: "coupon_redeemed", userId, amountCents, ip }),
+      );
+      return json({ status: "redeemed", amountCents, balanceCents }, 200);
+    }
+
+    const prior = await findOwnRedemption(code, userId);
+    if (prior) {
+      return json(
+        {
+          status: "already_redeemed",
+          amountCents: toCents(prior.amount_cents),
+          balanceCents: toCents(prior.balance_cents),
+        },
+        200,
+      );
+    }
+
+    return json(
+      {
+        error: "coupon_unavailable",
+        message: "This code is not valid, has expired, or has already been used.",
+      },
+      422,
+    );
+  } catch (err) {
+    // Log the real error with an id. Never report success after a failure.
+    const requestId = crypto.randomUUID();
+    console.error(
+      JSON.stringify({
+        event: "coupon_redeem_failed",
+        requestId,
+        error: err instanceof Error ? { message: err.message, stack: err.stack } : String(err),
+      }),
+    );
+    return json(
+      { error: "internal_error", message: "Something went wrong. Try again.", requestId },
+      500,
+    );
+  }
 }
 </code></pre>
 </main>

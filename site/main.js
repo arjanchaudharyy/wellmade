@@ -70,6 +70,7 @@ function layout() {
 
 // ---------- statement: split into words that light up as you read ----------
 const fill = $("[data-fill]");
+const statement = $("[data-statement]");
 let words = [];
 if (fill) {
   const wrap = (node) => {
@@ -116,9 +117,17 @@ function frame() {
 
   // statement
   if (words.length) {
-    const r = fill.getBoundingClientRect();
-    // starts when the paragraph enters, ends when its last line passes the middle of the screen
-    const p = reduce ? 1 : clamp((vh * 0.85 - r.top) / (vh * 0.85 - vh * 0.5 + r.height));
+    let p;
+    if (reduce) p = 1;
+    else if (pinned) {
+      // the section holds; its scroll fills the words, and the last 15% holds the full sentence
+      const r = statement.getBoundingClientRect();
+      p = clamp(-r.top / (r.height - vh) / 0.85);
+    } else {
+      // starts when the paragraph enters, ends when its last line passes the middle of the screen
+      const r = fill.getBoundingClientRect();
+      p = clamp((vh * 0.85 - r.top) / (vh * 0.85 - vh * 0.5 + r.height));
+    }
     const lit = Math.round(p * words.length);
     words.forEach((w, i) => w.classList.toggle("is-lit", i < lit));
   }
@@ -241,49 +250,65 @@ if (states) {
   });
 }
 
-// ---------- comparisons: one tab list, one image ----------
-const SHOTS = {
-  email: [1149, "Without: eight paragraphs, an invented case study, and fake stats. With: four short lines, one ask, one link."],
-  gpu: [696, "Without: invented social proof and a glow button. With: an honest trust signal, and a card that shows the real promise."],
-  pricing: [948, "Without: adds a free trial and a Most popular badge that were not in the brief. With: only the facts given."],
-  signup: [749, "Without: an invented testimonial. With: a clear error with two ways out."],
-  dashboard: [752, "Both close. The default clips a chart tooltip. wellmade adds a plain-language summary."],
-  notfound: [696, "Without: good, with a Did you mean link, but it claims All systems operational. With: calm, with search and a report link."],
-  mobile: [1194, "Without: rich, with a fake status bar and a gradient card. With: one font, one accent, a plain next step."],
-  features: [1169, "Without: invents product stats in a footer. With: the same four features, no invented numbers."],
-  danger: [748, "A near tie. Without invents a refund policy. With: the buttons name the outcome."],
-  onboarding: [748, "Both strong. Without invents a named support person. With invents a trial banner."],
-  post: [857, "A near tie."],
-  coupon: [2739, "A split decision. wellmade makes the redeem atomic and idempotent. The default resists code enumeration, and wellmade does not."],
-};
+// ---------- comparisons: one tab row, the prompt, two framed results ----------
+// Notes come from examples/same-prompt/captions.json, rewritten in plain words.
+const SAME = {"gpu":{"b":"Build the hero section of a landing page for a GPU cloud company. Every new signup gets $100 in free compute credits, no credit card required. The audience is developers and early-stage AI startups who want to train and run models. The hero needs: a headline, a supporting subhead, one primary call to action, and one trust signal. Make it look professional and ready to ship.","s":"design, writing, interface, landing-pages","h":[533,533],"wo":["Made up proof.","“Trusted by 4,000+ AI teams”, five fake customer logos, and an hourly price nobody gave it."],"wi":["Only the real offer.","$100 in credits, no card needed. Nothing else is claimed."]},"pricing":{"b":"Build the pricing section of a landing page for a project-management tool for small teams. There are three plans: Free (up to 3 projects and 5 members), Team at $12 per user per month (unlimited projects, timeline view, integrations), and Business at $24 per user per month (everything in Team, plus SSO, audit logs, and priority support). The audience is founders and team leads choosing a plan. The section needs a heading, the three plans with their features, and a call to action for each plan. Make it look professional and ready to ship.","s":"design, writing, interface, landing-pages","h":[751,565],"wo":["Adds things.","A “Most popular” badge and a “Talk to our team” link that were not in the brief. Two fonts."],"wi":["Only the facts given.","Three plans, their prices, their features. One font."]},"features":{"b":"Build the features section of a landing page for an error-monitoring tool for web apps. It should present four features: real-time alerts, stack traces with source maps, session replay, and release tracking. The audience is engineering leads at startups. Make it look professional and ready to ship.","s":"design, writing, interface, landing-pages","h":[993,875],"wo":["Made up integrations.","Slack, PagerDuty, and masked private fields. The brief named none of them."],"wi":["The same four features.","Each one with a drawn example. Nothing added."]},"signup":{"b":"Build the sign-up page for a note-taking app. People can sign up with Google, or with an email and a password. The audience is students and knowledge workers. The page needs the sign-up form, a way to switch to signing in, and the line about the terms of service and privacy policy. Show the form in the state where the person has typed an email address that already has an account, so that error is visible. Make it look professional and ready to ship.","s":"design, writing, interface","h":[573,573],"wo":["Made up features.","“No credit card needed” and “Works offline and syncs to every device”. Two fonts."],"wi":["A clear error.","“Sign in instead, or use a different email.” Two ways out. One font."]},"dashboard":{"b":"Build the overview screen of an analytics dashboard for an online store. It shows revenue, orders, conversion rate, and average order value for the last 30 days, each compared with the previous 30 days, a revenue chart for the period, and the top five products. The audience is the store owner checking in each morning. Draw the chart with inline SVG using plausible sample data. Make it look professional and ready to ship.","s":"design, writing, interface","h":[600,600],"wo":["Strong.","Clean, with sample data that adds up. A near tie."],"wi":["Strong.","Adds one plain line: “Best day: Fri, Nov 27.” A near tie."]},"notfound":{"b":"Build the 404 page-not-found page for a developer documentation site. The audience is developers who followed a broken or outdated link. The page needs to say what happened and help them get to what they were looking for. Make it look professional and ready to ship.","s":"design, writing, interface","h":[533,533],"wo":["Claims too much.","Says “All systems normal”. A 404 page cannot know that."],"wi":["Calm and useful.","The missing path, a search box, similar pages, and a way to report the link."]},"mobile":{"b":"Build the home screen of a habit-tracking mobile app. It shows today's date, the person's habits for today and which ones are done, their current streak, and a way to add a new habit. The audience is people building daily routines. Make it look professional and ready to ship.","s":"design, writing, interface","h":[1688,1688],"wo":["Rich but busy.","A fake phone status bar, six icon colors, a flame badge."],"wi":["Quiet.","One color, one list, one clear “Add a habit” button."]},"danger":{"b":"Build the settings page of a team workspace app, scrolled to the danger zone, with the confirmation dialog open for deleting the workspace. The workspace has 14 members, 230 projects, and an active paid subscription. Make it look professional and ready to ship.","s":"design, writing, interface","h":[600,600],"wo":["Made up policy.","“No refund is issued for the rest of the current period.” The brief said nothing about refunds."],"wi":["Buttons say what happens.","“Keep workspace” and “Delete workspace”. Only the given facts."]},"onboarding":{"b":"Build the first screen a new user sees after signing up for a customer-support inbox app, before they have connected any email account or received any messages. The audience is founders of small companies setting up support for the first time. Make it look professional and ready to ship.","s":"design, writing, interface","h":[600,600],"wo":["Made up promises.","“Most teams finish in under 5 minutes.” “Our team replies in about 10 minutes.”"],"wi":["Three plain steps.","Connect the address, send a test, reply. No promises."]},"email":{"b":"Write a cold outreach email from the founder of a startup that detects free-trial abuse to the founder of an AI coding tool that has a generous free tier. The goal is to book a 15-minute call. Show the email as a page that looks like an email client displaying it: sender, recipient, subject, and body. Make the email ready to send.","s":"writing","h":[843,768],"wo":["Made up numbers.","“Under 50 ms”, “8 to 15% of sign-ups”, and a quota for the other company’s product."],"wi":["Short and true.","Three short paragraphs and one ask: a 15-minute call."]},"post":{"b":"Write the launch post for X (Twitter) for a new feature in a design tool: you can now export any frame straight to clean React code. Show the post as a page that looks like the post in the X timeline: avatar, name, handle, the post text, and an attached image card that you draw with CSS. Make the post ready to publish.","s":"writing","h":[768,768],"wo":["Fake numbers.","203 likes and 9.4K views on a post that is not out yet."],"wi":["Plain and true.","What it does, how to use it, and “Out today.”"]},"coupon":{"b":"Write a Next.js App Router API route in TypeScript that lets a signed-in user redeem a one-time coupon code for account credit. Each coupon has a code, an amount, and an expiry date, and can be redeemed only once in total, by one user. Use a Postgres helper db.query(sql, params) that returns { rows } and supports BEGIN, COMMIT, and ROLLBACK, and a getUser(request) helper that returns the user or null. Make it ready to ship.","s":"backend-correctness","h":[3930,5317],"wo":["Leaks and can break.","Different errors tell an attacker which codes exist. Its transaction can split across connections. No rate limit."],"wi":["Safe.","One atomic step, the same answer for every bad code, rate limits, and safe retries."]}};
 const cmp = $("[data-compare]");
 if (cmp) {
   const tabs = $$('[role="tab"]', cmp);
-  const img = $("[data-shot]", cmp), link = $("[data-shot-link]", cmp), cap = $("[data-shot-cap]", cmp);
+  const brief = $("[data-cmp-brief]", cmp), skills = $("[data-cmp-skills]", cmp);
+  const side = (k) => ({ img: $(`[data-cmp-img="${k}"]`, cmp), link: $(`[data-cmp-link="${k}"]`, cmp), note: $(`[data-cmp-note="${k}"]`, cmp) });
+  const sides = { without: side("without"), with: side("with") };
+  const note = (el, [b, rest]) => { el.textContent = ""; const s = document.createElement("b"); s.textContent = b; el.append(s, " " + rest); };
   const show = (btn) => {
-    const key = btn.dataset.key, [h, text] = SHOTS[key], src = `/img/compare/${key}.jpg`;
+    const key = btn.dataset.key, d = SAME[key];
     tabs.forEach((t) => { t.setAttribute("aria-selected", String(t === btn)); t.tabIndex = t === btn ? 0 : -1; });
-    if (img.getAttribute("src") === src) return;
-    img.classList.add("is-loading");
-    const next = new Image();
-    next.onload = next.onerror = () => {
-      img.src = src; img.height = h; img.alt = `${btn.textContent}. ${text}`;
-      link.href = src; cap.textContent = text; link.scrollTop = 0;
-      img.classList.remove("is-loading");
-    };
-    next.src = src;
+    brief.textContent = d.b; skills.textContent = d.s;
+    ["without", "with"].forEach((k, i) => {
+      const s = sides[k], src = `/img/same/${key}-${k}.jpg`;
+      note(s.note, k === "with" ? d.wi : d.wo);
+      s.link.classList.toggle("is-phone", key === "mobile");
+      if (s.img.getAttribute("src") === src) return;
+      s.img.classList.add("is-loading");
+      const next = new Image();
+      next.onload = next.onerror = () => {
+        s.img.src = src; s.img.width = key === "mobile" ? 780 : 960; s.img.height = d.h[i];
+        s.img.alt = `${btn.textContent} ${k === "with" ? "with" : "without"} wellmade`;
+        s.link.href = src; s.link.scrollTop = 0; s.img.classList.remove("is-loading");
+      };
+      next.src = src;
+    });
   };
   tabs.forEach((t, i) => {
     t.tabIndex = i === 0 ? 0 : -1;
     t.addEventListener("click", () => show(t));
     t.addEventListener("keydown", (e) => {
-      const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+      const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
       if (!d) return;
       e.preventDefault();
       const n = tabs[(i + d + tabs.length) % tabs.length];
-      n.focus(); show(n);
+      n.focus(); show(n); n.scrollIntoView({ block: "nearest", inline: "nearest" });
     });
   });
+}
+
+// ---------- install: two tabs, one numbered card each ----------
+const inst = $("[data-install]");
+if (inst) {
+  const tabs = $$('[role="tab"]', inst);
+  const pick = (t) => tabs.forEach((x) => {
+    const on = x === t;
+    x.setAttribute("aria-selected", String(on)); x.tabIndex = on ? 0 : -1;
+    $("#" + x.getAttribute("aria-controls")).classList.toggle("is-on", on);
+  });
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => pick(t));
+    t.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      e.preventDefault(); const n = tabs[(i + 1) % 2]; n.focus(); pick(n);
+    });
+  });
+  pick(tabs[0]);
 }
 
 // ---------- copy buttons: copy one or more commands, say what happened ----------

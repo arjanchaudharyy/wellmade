@@ -1,53 +1,62 @@
 {
  "gpu": {
-  "without": "<i>Invented social proof</i>: \"Trusted by 12,000+ developers at 900+ AI startups\", five stars, avatar initials. Glow button.",
-  "with": "<u>Honest trust signal</u>: \"No card on file, so no surprise bill.\" The card shows the real promise: $100.00 credit, card on file: none."
+  "skills": "design-systems, writing, interface, landing-pages skills",
+  "without": "<i>Invented social proof</i>: \"Trusted by 4,000+ AI teams\", five made-up customer logos, an hourly price the brief never gave.",
+  "with": "<u>Only the real promise</u>: $100 in credits, no card required. The card shows the balance and \"Credit card: not required\"."
  },
  "pricing": {
-  "without": "Polished, but <i>adds facts that are not in the brief</i>: a \"14-day free trial\" on paid plans and a \"Most popular\" badge. Two font families.",
-  "with": "<u>Uses only the facts it was given</u>. One font. The headline says how pricing works: \"Start free. Pay when your team outgrows it.\""
+  "skills": "design-systems, writing, interface, landing-pages skills",
+  "without": "<i>Adds a \"Most popular\" badge</i> and a \"Talk to our team\" link the brief never gave. Two font families.",
+  "with": "<u>Only the facts given</u>: three plans, their prices, their features. One font."
  },
  "signup": {
-  "without": "Strong error state, but <i>an invented testimonial</i> from a named person (\"Priya Raman, PhD candidate\"), and a serif plus sans pairing.",
-  "with": "<u>Clear error with two ways out</u> (\"Sign in instead, or use a different email\"). One font. No invented quote."
+  "skills": "design-systems, writing, interface skills",
+  "without": "<i>Invents product claims</i>: \"No credit card needed\", \"Works offline and syncs to every device\". Serif plus sans.",
+  "with": "<u>A clear error with two ways out</u>: \"Sign in instead, or use a different email.\" One font, no invented features."
  },
  "dashboard": {
-  "without": "Close. This one adds a useful status strip, but <i>the chart tooltip is clipped</i> (\"lack Friday · $7,24\").",
-  "with": "<u>A one-line summary in plain words</u> of what changed and why (\"Conversion slipped to 2.84%, so more visitors left without buying\")."
+  "skills": "design-systems, writing, interface skills",
+  "without": "Strong. Sample data is consistent. A near tie.",
+  "with": "Strong. Adds one plain line: \"Best day: Fri, Nov 27, with $2,601.\" A near tie."
  },
  "notfound": {
-  "without": "Genuinely good: it shows the broken path and a \"Did you mean\" link. But <i>it claims \"All systems operational\"</i> and shows a made-up request ID.",
-  "with": "<u>Calm, one font</u>, a search with a hint, and \"Report this broken link\". No status claims it cannot know."
+  "skills": "design-systems, writing, interface skills",
+  "without": "Good, but <i>claims \"All systems normal\"</i>. A 404 page cannot know that.",
+  "with": "<u>Calm and useful</u>: the requested path, a search box, similar pages, and \"Report the broken link\"."
  },
  "mobile": {
-  "without": "Rich and app-like, but <i>draws a fake status bar</i>, uses two fonts, a gradient card, and a different color for every icon.",
-  "with": "<u>One font, one accent</u>, and a plain next step: \"Finish today's habits to make it 13.\" Simpler; less decorated."
- },
- "email": {
-  "skills": "writing skill and copy bank",
-  "without": "Eight paragraphs. <i>Invents a case study with fake results</i> (\"4% of their free users held 40 or more accounts... 31% of the GPU bill\"), puts a made-up stat in the subject, and asks a stranger for a CSV of user emails and IPs.",
-  "with": "<u>Four short lines, one ask, one link</u>. Specific about the prospect's offer. Claims nothing it cannot back up."
+  "skills": "design-systems, writing, interface skills",
+  "without": "Rich, but busy: <i>a fake phone status bar</i>, six icon colours, a flame badge.",
+  "with": "<u>Quiet</u>: one colour, one list, one clear \"Add a habit\" button."
  },
  "features": {
-  "without": "Strong layout, but <i>invents product stats</i> in a footer (\"&lt;10s from exception to alert\", \"5 min to install\", \"30+ frameworks\") that the brief never gave.",
-  "with": "<u>Same four features, no invented numbers</u>. Each leads with the outcome: \"Read the line you wrote, not the minified one.\""
+  "skills": "design-systems, writing, interface, landing-pages skills",
+  "without": "<i>Names integrations the brief never gave</i>: Slack, PagerDuty, masked private fields.",
+  "with": "<u>The same four features</u>, each with a drawn example. No invented integrations or numbers."
  },
  "danger": {
-  "without": "Very good: clear consequences and type-to-confirm. But <i>it invents billing policy</i> (\"No refund for the current period\", a renewal date) and uses a generic \"Cancel\".",
-  "with": "<u>Buttons name the outcome</u> (\"Keep workspace\", \"Delete Northwind\") and it says when the button turns on. A near tie."
+  "skills": "design-systems, writing, interface skills",
+  "without": "Very good, but <i>invents a refund policy</i>: \"No refund is issued for the rest of the current period.\" Generic \"Cancel\".",
+  "with": "<u>Buttons name the outcome</u>: \"Keep workspace\" and \"Delete workspace\". States only the given facts."
  },
  "onboarding": {
-  "without": "Excellent setup flow, but <i>invents a named support person</i> offering free setup calls (\"Dana on our team... No charge on any plan\").",
-  "with": "Clear three-step setup with a labeled example email. <i>It also invents</i> \"14 days left in your trial\". Not a clean win."
+  "skills": "design-systems, writing, interface skills",
+  "without": "<i>Invents promises</i>: \"Most teams finish this in under 5 minutes\", \"Our team replies in about 10 minutes\".",
+  "with": "<u>Three plain setup steps</u>: connect the address, send a test, reply. No invented promises."
+ },
+ "email": {
+  "skills": "writing skill",
+  "without": "<i>Invents numbers</i>: \"under 50 ms\", \"between 8 and 15% of free sign-ups\", a quota for the recipient's product. Seven paragraphs.",
+  "with": "<u>Three short paragraphs, one ask</u>: a 15-minute call. Nothing made up."
  },
  "post": {
-  "skills": "writing skill and copy bank",
-  "without": "Tight and specific, with a bullet list and a verified badge. A near tie.",
-  "with": "Plainer, one idea per line: \"Code a developer will keep, not rewrite.\" A near tie."
+  "skills": "writing skill",
+  "without": "Tight, but <i>shows fake engagement</i> (203 likes, 9.4K views) and invents feature details: \"Variants become props\".",
+  "with": "<u>Plain and true</u>: what it does, how to use it, \"Out today.\" No fake counts."
  },
  "coupon": {
   "skills": "backend-correctness skill",
-  "without": "Race-safe conditional claim, but <i>relies on BEGIN and COMMIT through a helper that may use a different pooled connection per call</i>. Better against guessing: unknown and used codes get the same error, and it asks for a rate limit.",
-  "with": "<u>Claim, credit, and audit in one atomic statement</u>, idempotent retries, documented lock order. But <i>a 404 for unknown codes lets an attacker enumerate valid codes</i>."
+  "without": "Race-safe claim, but <i>BEGIN and COMMIT go through separate pooled calls</i>, and distinct 404/409/410 answers let a caller guess valid codes. No rate limit.",
+  "with": "<u>One atomic statement per call</u>, the same answer for unknown, expired, or used codes, rate limits per user and per IP, and safe retries."
  }
 }

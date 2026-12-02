@@ -18,15 +18,13 @@ None of that is a missing feature. It is missing craft. `wellmade` is that craft
 
 ## Same prompt, with and without wellmade
 
-Twelve briefs: eleven pages and pieces of copy, plus one backend API route. Each one went to the same model (Opus) twice, word for word the same. The only difference was one line telling one agent to read the skills first. Neither output was edited.
+Twelve briefs: eleven pages and pieces of copy, plus one backend API route. Each one went to the same model (Claude Opus 5.5) twice, word for word the same. The only difference was one line telling one agent to read the skills first. Neither output was edited. This is the second run, made with the skills as they are today.
 
 **What we saw.**
-- The default is often polished. Sometimes it is richer. Two pairs (the launch post, the delete dialog) are near ties.
-- What changes reliably is honesty. In 8 of the 11 page and copy briefs, the default invented something the brief never gave it: a user count and star rating, a free trial, a refund policy, a named testimonial, a named support rep, a system status, product stats, a case study with fake results. The wellmade runs did this once (a "14 days left in your trial" banner).
+- The default is often polished. Sometimes it is richer to look at. The dashboard is a near tie.
+- What changes reliably is honesty. In 9 of the 11 page and copy briefs, the default invented something the brief never gave it: a user count with made-up customer logos, a "Most popular" badge, product features, a "systems normal" status, integrations, a refund policy, reply-time promises, speed and abuse numbers, and fake likes and views. We found no invented claims in the wellmade runs.
 - The wellmade runs were quieter: fewer fonts, one accent, buttons that name their outcome, plainer copy.
-- The backend route was a split decision. Wellmade made the redeem atomic in one statement and idempotent on retry, but its 404 for unknown codes lets an attacker enumerate valid codes; the default got that right.
-
-Every miss above became a rule. After these runs we added "do not invent product facts" to `writing-that-ships` and "do not reveal whether an identifier exists" to `backend-correctness`. The comparisons show the skills as they were before those fixes.
+- The backend route went to wellmade this time: one atomic statement per call, the same answer for unknown, expired, and used codes, rate limits, and safe retries. The default sent `BEGIN` and `COMMIT` as separate pooled calls and told callers which codes exist.
 
 Every prompt, the generated source, the raw renders, and the render scripts are in [`examples/same-prompt/`](examples/same-prompt/). Twelve samples are not a benchmark; run your own.
 
@@ -39,67 +37,67 @@ Every prompt, the generated source, the raw renders, and the render scripts are 
 <details open>
 <summary><b>Landing hero</b></summary>
 <br>
-<img src="assets/comparisons/gpu.png" alt="GPU cloud hero. Without wellmade: invented social proof and a glow button. With wellmade: an honest trust signal and a credit card that shows the real promise." width="900">
+<img src="assets/comparisons/gpu.png" alt="GPU cloud hero. Without wellmade: a made-up user count, made-up customer logos, and an hourly price the brief never gave. With wellmade: only the real promise, $100 in credits and no card." width="900">
 </details>
 
 <details>
 <summary><b>Pricing section</b></summary>
 <br>
-<img src="assets/comparisons/pricing.png" alt="Pricing section. Without wellmade: adds a free trial and a Most popular badge that were not in the brief. With wellmade: only the facts given." width="900">
+<img src="assets/comparisons/pricing.png" alt="Pricing section. Without wellmade: a Most popular badge and a sales link that were not in the brief, two fonts. With wellmade: only the facts given, one font." width="900">
 </details>
 
 <details>
 <summary><b>Sign-up page with an error state</b></summary>
 <br>
-<img src="assets/comparisons/signup.png" alt="Sign-up page. Without wellmade: an invented testimonial. With wellmade: a clear error with two ways out." width="900">
+<img src="assets/comparisons/signup.png" alt="Sign-up page. Without wellmade: invented product claims. With wellmade: a clear error with two ways out." width="900">
 </details>
 
 <details>
 <summary><b>Analytics dashboard</b></summary>
 <br>
-<img src="assets/comparisons/dashboard.png" alt="Dashboard. Both close; the default has a clipped chart tooltip; wellmade adds a plain-language summary." width="900">
+<img src="assets/comparisons/dashboard.png" alt="Dashboard. A near tie. Wellmade adds one plain line about the best day." width="900">
 </details>
 
 <details>
 <summary><b>404 page</b></summary>
 <br>
-<img src="assets/comparisons/notfound.png" alt="404 page. Without wellmade: good, with a Did you mean link, but claims All systems operational. With wellmade: calm, with search and a report link." width="900">
+<img src="assets/comparisons/notfound.png" alt="404 page. Without wellmade: claims All systems normal. With wellmade: calm, with search, similar pages, and a report link." width="900">
 </details>
 
 <details>
 <summary><b>Mobile app screen</b></summary>
 <br>
-<img src="assets/comparisons/mobile.png" alt="Habit tracker screen. Without wellmade: rich, with a fake status bar and a gradient card. With wellmade: one font, one accent, a plain next step." width="600">
+<img src="assets/comparisons/mobile.png" alt="Habit tracker screen. Without wellmade: rich but busy, with a fake status bar. With wellmade: one colour, one list, one clear button." width="600">
 </details>
 
 <details>
 <summary><b>Features section</b></summary>
 <br>
-<img src="assets/comparisons/features.png" alt="Features section. Without wellmade: invents product stats in a footer. With wellmade: same four features, no invented numbers." width="900">
+<img src="assets/comparisons/features.png" alt="Features section. Without wellmade: names integrations the brief never gave. With wellmade: the same four features, nothing invented." width="900">
 </details>
 
 <details>
 <summary><b>Destructive action dialog</b></summary>
 <br>
-<img src="assets/comparisons/danger.png" alt="Delete workspace dialog. Near tie. Without wellmade invents a refund policy. With wellmade the buttons name the outcome." width="900">
+<img src="assets/comparisons/danger.png" alt="Delete workspace dialog. Without wellmade: invents a refund policy. With wellmade: the buttons name the outcome." width="900">
 </details>
 
 <details>
 <summary><b>First-run empty screen</b></summary>
 <br>
-<img src="assets/comparisons/onboarding.png" alt="Support inbox onboarding. Both strong. Without wellmade invents a named support person; with wellmade invents a trial banner." width="900">
+<img src="assets/comparisons/onboarding.png" alt="Support inbox onboarding. Without wellmade: invents time and reply promises. With wellmade: three plain setup steps." width="900">
 </details>
 
 <details>
 <summary><b>Launch post for X</b></summary>
 <br>
-<img src="assets/comparisons/post.png" alt="Launch post for a design tool feature. A near tie." width="900">
+<img src="assets/comparisons/post.png" alt="Launch post for a design tool feature. Without wellmade: fake likes and views. With wellmade: plain and true." width="900">
 </details>
 
 <details>
 <summary><b>Backend API route (coupon redemption)</b></summary>
 <br>
-<img src="assets/comparisons/coupon.png" alt="Coupon redemption route. Split decision: wellmade is atomic and idempotent; the default resists code enumeration." width="900">
+<img src="assets/comparisons/coupon.png" alt="Coupon redemption route. Wellmade is atomic, rate limited, and does not reveal which codes exist. The default is not." width="900">
 </details>
 
 ## The system behind it

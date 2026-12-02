@@ -3,237 +3,279 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=1000">
-<title>Frame to React launch post</title>
+<title>Plinth: export to React</title>
 <style>
-  :root {
-    --bg: #ffffff;
-    --line: #eff3f4;
-    --text: #0f1419;
-    --muted: #536471;
-    --blue: #1d9bf0;
-  }
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    background: var(--bg);
-    color: var(--text);
+    background: #ffffff;
+    color: #0f1419;
     font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
     -webkit-font-smoothing: antialiased;
   }
-  .column {
+  .timeline {
     width: 600px;
-    margin: 0 auto;
     min-height: 100vh;
-    border-left: 1px solid var(--line);
-    border-right: 1px solid var(--line);
+    margin: 0 auto;
+    border-left: 1px solid #eff3f4;
+    border-right: 1px solid #eff3f4;
   }
   .post {
-    display: grid;
-    grid-template-columns: 40px 1fr;
+    display: flex;
     gap: 12px;
     padding: 14px 16px 6px;
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid #eff3f4;
   }
+
+  /* avatar: the Plinth mark */
   .avatar {
-    width: 40px; height: 40px; border-radius: 50%;
-    background: #111318;
-    display: grid; place-items: center;
+    flex: none;
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: #111418;
+    display: flex; align-items: center; justify-content: center;
   }
+  .avatar svg { width: 22px; height: 22px; }
+
+  .main { flex: 1; min-width: 0; }
   .head {
     display: flex; align-items: center; gap: 4px;
-    font-size: 15px; line-height: 20px; white-space: nowrap;
+    font-size: 15px; line-height: 20px;
+    white-space: nowrap;
   }
-  .name { font-weight: 700; }
-  .badge { width: 18px; height: 18px; flex: none; }
-  .muted { color: var(--muted); }
-  .more { margin-left: auto; color: var(--muted); display: flex; }
+  .head .name { font-weight: 700; }
+  .head .badge { width: 18px; height: 18px; flex: none; }
+  .head .muted { color: #536471; }
+  .head .more { margin-left: auto; color: #536471; display: flex; }
+  .head .more svg { width: 18px; height: 18px; }
+
   .text {
     margin: 2px 0 12px;
-    font-size: 15px; line-height: 20px;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
+    font-size: 15px;
+    line-height: 20px;
+    white-space: pre-line;
+    overflow-wrap: break-word;
   }
-  .text a { color: var(--blue); text-decoration: none; }
+  .kbd {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 13px;
+  }
 
-  /* Attached image card */
+  /* attached image card */
   .media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
     border: 1px solid #cfd9de;
     border-radius: 16px;
     overflow: hidden;
-    aspect-ratio: 16 / 9;
-    background: #0d0f14;
-    position: relative;
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 44% 56%;
+    background: #f4f2ee;
   }
   .canvas {
     position: relative;
-    background-color: #eceef2;
-    background-image: radial-gradient(#c9cdd6 1px, transparent 1px);
-    background-size: 14px 14px;
-    display: grid; place-items: center;
+    background-color: #f4f2ee;
+    background-image: radial-gradient(#d9d5cc 1px, transparent 1px);
+    background-size: 12px 12px;
+    display: flex; align-items: center; justify-content: center;
   }
   .frame-label {
-    position: absolute; top: 34px; left: 40px;
-    font-size: 9px; font-weight: 600; color: #5b6170;
+    position: absolute;
+    left: -4px; top: -19px;
+    font-size: 8px; font-weight: 600;
+    color: #2b6cf6;
   }
   .frame {
-    width: 188px;
+    position: relative;
+    width: 128px;
+    padding: 12px;
     background: #fff;
     border-radius: 10px;
-    padding: 12px;
-    box-shadow: 0 1px 2px rgba(16,24,40,.06), 0 6px 16px rgba(16,24,40,.08);
-    outline: 1.5px solid #6d5dfc;
-    outline-offset: 4px;
-    position: relative;
+    box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 6px 16px rgba(0,0,0,.06);
+    outline: 1.5px solid #2b6cf6;
+    outline-offset: 3px;
   }
   .handle {
-    position: absolute; width: 7px; height: 7px;
-    background: #fff; border: 1.5px solid #6d5dfc; border-radius: 1px;
+    position: absolute;
+    width: 6px; height: 6px;
+    background: #fff;
+    border: 1.5px solid #2b6cf6;
   }
-  .h1 { top: -8px; left: -8px; } .h2 { top: -8px; right: -8px; }
-  .h3 { bottom: -8px; left: -8px; } .h4 { bottom: -8px; right: -8px; }
-  .f-row { display: flex; align-items: center; gap: 8px; }
-  .f-av { width: 26px; height: 26px; border-radius: 50%; background: linear-gradient(135deg,#ffb86b,#ff6b8b); }
-  .f-name { font-size: 10.5px; font-weight: 700; color: #111; }
-  .f-role { font-size: 8.5px; color: #7a8090; margin-top: 1px; }
-  .f-stats { display: flex; gap: 6px; margin: 11px 0; }
-  .f-stat { flex: 1; background: #f4f5f8; border-radius: 6px; padding: 6px 7px; }
-  .f-stat b { display: block; font-size: 11px; color: #111; }
-  .f-stat span { font-size: 7.5px; color: #7a8090; }
+  .h1 { left: -7px; top: -7px; }
+  .h2 { right: -7px; top: -7px; }
+  .h3 { left: -7px; bottom: -7px; }
+  .h4 { right: -7px; bottom: -7px; }
+  .f-tag {
+    display: inline-block;
+    font-size: 7px; font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 99px;
+    background: #ece8ff; color: #5b3fd6;
+  }
+  .f-price { margin: 8px 0 2px; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+  .f-price small { font-size: 8px; font-weight: 500; color: #6b7280; letter-spacing: 0; }
+  .f-line { height: 4px; border-radius: 2px; background: #eceef1; margin-top: 5px; }
+  .f-line.short { width: 62%; }
   .f-btn {
-    background: #6d5dfc; color: #fff; border-radius: 6px;
-    font-size: 9px; font-weight: 600; text-align: center; padding: 6px 0;
+    margin-top: 10px;
+    height: 20px;
+    border-radius: 6px;
+    background: #111418;
+    color: #fff;
+    font-size: 7.5px; font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
   }
-  .size-tag {
-    position: absolute; bottom: -26px; left: 50%; transform: translateX(-50%);
-    background: #6d5dfc; color: #fff; font-size: 8px; font-weight: 600;
-    padding: 2px 5px; border-radius: 3px; white-space: nowrap;
+  .shortcut {
+    position: absolute;
+    left: 50%; bottom: 18px;
+    transform: translateX(-50%);
+    display: flex; gap: 3px;
   }
-  .export-chip {
-    position: absolute; right: -15px; top: 50%; transform: translateY(-50%);
-    z-index: 2;
-    width: 30px; height: 30px; border-radius: 50%;
-    background: #6d5dfc; display: grid; place-items: center;
-    box-shadow: 0 0 0 4px #0d0f14;
+  .shortcut span {
+    min-width: 17px; height: 17px;
+    padding: 0 4px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 8px; color: #374151;
+    background: #fff;
+    border: 1px solid #d6d3cc;
+    border-bottom-width: 2px;
+    border-radius: 4px;
   }
+
   .code {
-    padding: 18px 16px 16px 26px;
-    font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
-    font-size: 9.6px; line-height: 15px;
-    color: #c9d1e0;
-    display: flex; flex-direction: column;
+    position: relative;
+    background: #15171c;
+    color: #d5d8de;
+    padding: 30px 14px 12px 24px;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 7.6px;
+    line-height: 12.4px;
+    white-space: pre;
+    overflow: hidden;
   }
-  .tabbar { display: flex; align-items: center; gap: 6px; margin-bottom: 12px; }
-  .dot { width: 7px; height: 7px; border-radius: 50%; background: #2a2f3a; }
-  .file {
-    margin-left: 6px; font-size: 9px; color: #e6e9ef;
-    background: #1a1e27; padding: 2px 8px; border-radius: 4px;
+  .tab {
+    position: absolute;
+    left: 0; top: 0; right: 0;
+    height: 22px;
+    display: flex; align-items: center;
+    padding: 0 10px;
+    gap: 6px;
+    background: #1c1f26;
+    border-bottom: 1px solid #262a33;
+    font-family: "Inter", system-ui, sans-serif;
+    font-size: 8px;
+    color: #9aa1ad;
   }
-  pre { margin: 0; font: inherit; white-space: pre; }
-  .k { color: #c792ea; } .t { color: #7fdbca; } .s { color: #c3e88d; }
-  .a { color: #ffcb6b; } .p { color: #8a93a6; } .f { color: #82aaff; }
-  .footer-note {
-    margin-top: auto; display: flex; gap: 10px;
-    font-size: 8.5px; color: #8a93a6;
+  .tab .file { color: #e6e8ec; }
+  .tab .dot { width: 6px; height: 6px; border-radius: 50%; background: #61dafb; }
+  .ln { display: inline-block; width: 14px; color: #4b5160; }
+  .k { color: #c792ea; }
+  .f { color: #82aaff; }
+  .t { color: #f07178; }
+  .a { color: #ffcb6b; }
+  .s { color: #c3e88d; }
+  .p { color: #89ddff; }
+
+  .arrow {
+    position: absolute;
+    left: 44%; top: 50%;
+    transform: translate(-50%, -50%);
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: #2b6cf6;
+    box-shadow: 0 0 0 3px #f4f2ee;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 2;
   }
-  .footer-note span::before { content: "\2713  "; color: #7fdbca; }
+  .arrow svg { width: 13px; height: 13px; }
 
   .actions {
-    display: flex; justify-content: space-between; align-items: center;
-    margin: 4px 0 0; max-width: 100%;
-    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    margin: 12px 0 4px;
+    max-width: 430px;
+    color: #536471;
+    font-size: 13px;
   }
-  .act { display: flex; padding: 8px; margin-left: -8px; }
-  .act svg { width: 18.75px; height: 18.75px; fill: currentColor; }
-  .act-r { display: flex; gap: 4px; }
+  .actions span { display: inline-flex; align-items: center; gap: 4px; }
+  .actions svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .actions .end { display: inline-flex; gap: 14px; }
 </style>
 </head>
 <body>
-<main class="column">
+<div class="timeline">
   <article class="post">
-    <div class="avatar" aria-label="Plane avatar">
-      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
-        <rect x="3" y="3" width="8" height="8" rx="2" fill="#6d5dfc"/>
-        <rect x="13" y="3" width="8" height="8" rx="4" fill="#ffffff"/>
-        <rect x="3" y="13" width="8" height="8" rx="4" fill="#ffffff"/>
-        <rect x="13" y="13" width="8" height="8" rx="2" fill="#6d5dfc" opacity=".55"/>
-      </svg>
+    <div class="avatar" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><rect x="5" y="15" width="14" height="4" rx="1" fill="#ffffff"/><rect x="8" y="5" width="8" height="9" rx="1" fill="#ffffff" opacity=".55"/></svg>
     </div>
-    <div>
+
+    <div class="main">
       <div class="head">
-        <span class="name">Plane</span>
-        <svg class="badge" viewBox="0 0 22 22" aria-label="Verified account"><path fill="#1d9bf0" d="M20.4 11c0-1.3-.8-2.5-2-3 .4-1.3.1-2.7-.8-3.6-.9-.9-2.3-1.2-3.6-.8-.5-1.2-1.7-2-3-2s-2.5.8-3 2c-1.3-.4-2.7-.1-3.6.8-.9.9-1.2 2.3-.8 3.6-1.2.5-2 1.7-2 3s.8 2.5 2 3c-.4 1.3-.1 2.7.8 3.6.9.9 2.3 1.2 3.6.8.5 1.2 1.7 2 3 2s2.5-.8 3-2c1.3.4 2.7.1 3.6-.8.9-.9 1.2-2.3.8-3.6 1.2-.5 2-1.7 2-3z"/><path fill="#fff" d="M9.6 14.6 6.8 11.8l1.1-1.1 1.7 1.7 4.5-4.5 1.1 1.1z"/></svg>
-        <span class="muted">@planedesign</span>
+        <span class="name">Plinth</span>
+        <svg class="badge" viewBox="0 0 24 24" aria-label="Verified"><path fill="#e2b719" d="M12 2l2.4 1.8 3-.2.9 2.9 2.5 1.7-1 2.8 1 2.8-2.5 1.7-.9 2.9-3-.2L12 22l-2.4-1.8-3 .2-.9-2.9-2.5-1.7 1-2.8-1-2.8 2.5-1.7.9-2.9 3 .2z"/><path d="M8.5 12.2l2.4 2.4 4.6-5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="muted">@plinthdesign</span>
         <span class="muted">·</span>
-        <span class="muted">now</span>
-        <span class="more" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></span>
+        <span class="muted">1m</span>
+        <span class="more" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></span>
       </div>
-<p class="text">New: export any frame straight to React.
 
-Select a frame, press ⌘⇧E, and get a clean component:
-• Typed props from your variants
-• Flexbox from your auto layout
-• Tokens as CSS variables
+<p class="text">New in Plinth: export any frame to React.
 
-No div soup. No absolute positioning. Code you'd actually commit.
+Select a frame, press <span class="kbd">⌘⇧E</span>, get a clean component. Layer names carry over. Auto layout becomes flexbox. Variants become props.
 
-Live today on every plan → <a href="#">plane.design/react</a></p>
+No absolute positioning. No div soup. Paste it into your repo and ship.
 
-      <div class="media" role="img" aria-label="A profile card frame on the canvas, beside the React component it exports to">
+Live for everyone today.</p>
+
+      <div class="media" role="img" aria-label="A pricing card frame selected on the Plinth canvas, next to the PlanCard.jsx React component it exports to">
         <div class="canvas">
-          <div class="frame-label">ProfileCard</div>
           <div class="frame">
+            <span class="frame-label">PlanCard</span>
             <i class="handle h1"></i><i class="handle h2"></i><i class="handle h3"></i><i class="handle h4"></i>
-            <div class="f-row">
-              <div class="f-av"></div>
-              <div><div class="f-name">Maya Chen</div><div class="f-role">Product Designer</div></div>
-            </div>
-            <div class="f-stats">
-              <div class="f-stat"><b>128</b><span>Projects</span></div>
-              <div class="f-stat"><b>4.2k</b><span>Followers</span></div>
-            </div>
-            <div class="f-btn">Follow</div>
-            <div class="size-tag">Hug × 212</div>
+            <span class="f-tag">Pro</span>
+            <div class="f-price">$24<small> /mo</small></div>
+            <div class="f-line"></div>
+            <div class="f-line short"></div>
+            <div class="f-btn">Start trial</div>
           </div>
-          <div class="export-chip" aria-hidden="true">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </div>
+          <div class="shortcut"><span>⌘</span><span>⇧</span><span>E</span></div>
         </div>
-        <div class="code">
-          <div class="tabbar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="file">ProfileCard.tsx</span></div>
-<pre><span class="k">type</span> <span class="t">Props</span> <span class="p">= {</span>
-  name<span class="p">:</span> <span class="t">string</span><span class="p">;</span>
-  role<span class="p">:</span> <span class="t">string</span><span class="p">;</span>
-  variant<span class="p">?:</span> <span class="s">"default"</span> <span class="p">|</span> <span class="s">"compact"</span><span class="p">;</span>
-<span class="p">};</span>
 
-<span class="k">export function</span> <span class="f">ProfileCard</span><span class="p">({</span> name<span class="p">,</span> role <span class="p">}:</span> <span class="t">Props</span><span class="p">) {</span>
-  <span class="k">return</span> <span class="p">(</span>
-    <span class="p">&lt;</span><span class="t">article</span> <span class="a">className</span><span class="p">=</span><span class="s">"card"</span><span class="p">&gt;</span>
-      <span class="p">&lt;</span><span class="t">Avatar</span> <span class="a">size</span><span class="p">=</span><span class="s">"md"</span> <span class="p">/&gt;</span>
-      <span class="p">&lt;</span><span class="t">h3</span><span class="p">&gt;{</span>name<span class="p">}&lt;/</span><span class="t">h3</span><span class="p">&gt;</span>
-      <span class="p">&lt;</span><span class="t">p</span><span class="p">&gt;{</span>role<span class="p">}&lt;/</span><span class="t">p</span><span class="p">&gt;</span>
-      <span class="p">&lt;</span><span class="t">Button</span><span class="p">&gt;</span>Follow<span class="p">&lt;/</span><span class="t">Button</span><span class="p">&gt;</span>
-    <span class="p">&lt;/</span><span class="t">article</span><span class="p">&gt;</span>
-  <span class="p">);</span>
-<span class="p">}</span></pre>
-          <div class="footer-note"><span>TypeScript</span><span>Flexbox</span><span>Your tokens</span></div>
+        <div class="arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </div>
+
+<div class="code"><div class="tab"><span class="dot"></span><span class="file">PlanCard.jsx</span></div><span class="ln">1</span><span class="k">export function</span> <span class="f">PlanCard</span><span class="p">({</span>
+<span class="ln">2</span>  tier <span class="p">=</span> <span class="s">"Pro"</span><span class="p">,</span> price<span class="p">,</span> onStart
+<span class="ln">3</span><span class="p">})</span> <span class="p">{</span>
+<span class="ln">4</span>  <span class="k">return</span> <span class="p">(</span>
+<span class="ln">5</span>    <span class="p">&lt;</span><span class="t">div</span> <span class="a">className</span><span class="p">=</span><span class="s">"plan-card"</span><span class="p">&gt;</span>
+<span class="ln">6</span>      <span class="p">&lt;</span><span class="t">span</span> <span class="a">className</span><span class="p">=</span><span class="s">"tag"</span><span class="p">&gt;{</span>tier<span class="p">}&lt;/</span><span class="t">span</span><span class="p">&gt;</span>
+<span class="ln">7</span>      <span class="p">&lt;</span><span class="t">p</span> <span class="a">className</span><span class="p">=</span><span class="s">"price"</span><span class="p">&gt;</span>
+<span class="ln">8</span>        <span class="p">{</span>price<span class="p">}</span> <span class="p">&lt;</span><span class="t">small</span><span class="p">&gt;</span>/mo<span class="p">&lt;/</span><span class="t">small</span><span class="p">&gt;</span>
+<span class="ln">9</span>      <span class="p">&lt;/</span><span class="t">p</span><span class="p">&gt;</span>
+<span class="ln">10</span>      <span class="p">&lt;</span><span class="t">button</span> <span class="a">onClick</span><span class="p">={</span>onStart<span class="p">}&gt;</span>
+<span class="ln">11</span>        Start trial
+<span class="ln">12</span>      <span class="p">&lt;/</span><span class="t">button</span><span class="p">&gt;</span>
+<span class="ln">13</span>    <span class="p">&lt;/</span><span class="t">div</span><span class="p">&gt;</span>
+<span class="ln">14</span>  <span class="p">);</span>
+<span class="ln">15</span><span class="p">}</span></div>
       </div>
 
       <div class="actions" aria-hidden="true">
-        <span class="act"><svg viewBox="0 0 24 24"><path d="M1.75 10c0-4.42 3.58-8 8-8h4.37c4.42 0 8.13 3.58 8.13 8 0 4.42-3.71 8-8.13 8H12l-5.5 3.5V18c-2.7-.9-4.75-4.4-4.75-8zm8-6C6.44 4 3.75 6.69 3.75 10c0 2.98 2.07 5.37 4.75 5.86v2.04L11.43 16h2.69c3.32 0 6.13-2.69 6.13-6s-2.81-6-6.13-6H9.75z"/></svg></span>
-        <span class="act"><svg viewBox="0 0 24 24"><path d="M4.5 3.88l4.43 4.14-1.36 1.46L5.5 7.55V16c0 1.1.9 2 2 2H13v2H7.5c-2.21 0-4-1.79-4-4V7.55L1.43 9.48.07 8.02 4.5 3.88zM16.5 6H11V4h5.5c2.21 0 4 1.79 4 4v8.45l2.07-1.93 1.36 1.46-4.43 4.14-4.43-4.14 1.36-1.46 2.07 1.93V8c0-1.1-.9-2-2-2z"/></svg></span>
-        <span class="act"><svg viewBox="0 0 24 24"><path d="M16.7 5.5c-1.12-.05-2.33.48-3.33 1.84L12 9.18l-1.37-1.84C9.63 5.98 8.42 5.45 7.3 5.5 6.2 5.55 5.15 6.13 4.6 7.2c-.53 1.06-.6 2.58.38 4.47.94 1.82 2.9 3.94 6.99 6.38 4.1-2.44 6.05-4.56 7-6.38.98-1.89.9-3.41.37-4.47-.54-1.07-1.6-1.65-2.64-1.7zM12 20.35l-.5-.29c-4.53-2.6-6.84-5-7.95-7.13-1.12-2.17-1.07-4.13-.33-5.6C4 5.86 5.47 5.05 7.2 4.97c1.7-.08 3.42.67 4.8 2.17 1.38-1.5 3.1-2.25 4.8-2.17 1.73.08 3.2.89 3.97 2.36.75 1.47.8 3.43-.32 5.6-1.11 2.13-3.42 4.53-7.95 7.13l-.5.29z"/></svg></span>
-        <span class="act"><svg viewBox="0 0 24 24"><path d="M8.75 21V3h2v18h-2zM18 21V8.5h2V21h-2zM4 21l.004-10h2L6 21H4zm9.248 0v-7h2v7h-2z"/></svg></span>
-        <span class="act-r">
-          <span class="act"><svg viewBox="0 0 24 24"><path d="M4 4.5C4 3.12 5.12 2 6.5 2h11C18.88 2 20 3.12 20 4.5v18.44l-8-5.71-8 5.71V4.5zM6.5 4c-.28 0-.5.22-.5.5v14.56l6-4.29 6 4.29V4.5c0-.28-.22-.5-.5-.5h-11z"/></svg></span>
-          <span class="act"><svg viewBox="0 0 24 24"><path d="M12 2.59l5.7 5.7-1.41 1.42L13 6.41V16h-2V6.41l-3.3 3.3-1.41-1.42L12 2.59zM21 15l-.02 3.51c0 1.38-1.12 2.49-2.5 2.49H5.5C4.11 21 3 19.88 3 18.5V15h2v3.5c0 .28.22.5.5.5h12.98c.28 0 .5-.22.5-.5L19 15h2z"/></svg></span>
+        <span><svg viewBox="0 0 24 24"><path d="M4 12a7 7 0 0 1 7-7h2a7 7 0 0 1 0 14h-1l-5 3v-4a7 7 0 0 1-3-6z"/></svg>12</span>
+        <span><svg viewBox="0 0 24 24"><path d="M7 4L4 7l3 3"/><path d="M4 7h11a4 4 0 0 1 4 4v1"/><path d="M17 20l3-3-3-3"/><path d="M20 17H9a4 4 0 0 1-4-4v-1"/></svg>48</span>
+        <span><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>203</span>
+        <span><svg viewBox="0 0 24 24"><path d="M5 20V12M10 20V5M15 20v-9M20 20v-5"/></svg>9.4K</span>
+        <span class="end">
+          <svg viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4-6 4z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 14v5h14v-5"/></svg>
         </span>
       </div>
     </div>
   </article>
-</main>
+</div>
 </body>
 </html>

@@ -3,337 +3,409 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Page not found · Docs</title>
+<meta name="robots" content="noindex">
+<title>Page not found · Relay Docs</title>
 <style>
   :root {
-    --bg: #fbfbfa;
-    --surface: #ffffff;
-    --ink: #16181d;
-    --ink-2: #4a505c;
-    --ink-3: #7c828e;
-    --line: #e6e6e3;
-    --line-2: #efefec;
-    --accent: #2f5bea;
-    --accent-ink: #1d3fb3;
-    --accent-soft: #eef2fe;
-    --code-bg: #f4f4f1;
-    --red: #c93c3c;
-    --green: #2f8a57;
+    --bg: #ffffff;
+    --bg-2: #f7f8fa;
+    --ink: #101418;
+    --ink-2: #48505a;
+    --ink-3: #7b838d;
+    --line: #e4e7eb;
+    --line-2: #eef0f3;
+    --accent: #0a66c2;
+    --accent-ink: #ffffff;
+    --accent-soft: #e8f1fb;
+    --code-bg: #f3f4f6;
+    --del: #b42318;
   }
   * { box-sizing: border-box; }
-  html, body { height: 100%; }
   body {
     margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
     font-size: 15px;
     line-height: 1.55;
+    color: var(--ink);
+    background: var(--bg);
     -webkit-font-smoothing: antialiased;
-    min-height: 760px;
-    display: flex;
-    flex-direction: column;
   }
-  a { color: inherit; text-decoration: none; }
-  .mono { font-family: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .mono { font-family: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace; }
+  kbd {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 11.5px;
+    color: var(--ink-3);
+    border: 1px solid var(--line);
+    border-bottom-width: 2px;
+    border-radius: 5px;
+    padding: 0 5px;
+    background: #fff;
+  }
 
-  /* Header */
-  header {
+  /* ---------- Header ---------- */
+  .top {
     height: 60px;
     border-bottom: 1px solid var(--line);
-    background: var(--surface);
-    display: flex;
-    align-items: center;
-    padding: 0 40px;
-    gap: 40px;
+    display: flex; align-items: center;
+    padding: 0 32px;
+    gap: 28px;
   }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; letter-spacing: -0.01em; }
-  .brand-mark {
-    width: 26px; height: 26px; border-radius: 7px; background: var(--ink);
-    display: grid; place-items: center;
+  .logo { display: flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 600; font-size: 16px; }
+  .logo:hover { text-decoration: none; }
+  .logo .tag {
+    font-weight: 500; font-size: 12px; color: var(--ink-3);
+    border-left: 1px solid var(--line); padding-left: 10px; margin-left: 2px;
   }
-  .brand-tag {
-    font-size: 11px; font-weight: 500; color: var(--ink-3);
-    border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; margin-left: 2px;
-  }
-  nav.top { display: flex; gap: 26px; font-size: 14px; color: var(--ink-2); }
-  nav.top a:hover { color: var(--ink); }
-  .header-right { margin-left: auto; display: flex; align-items: center; gap: 16px; }
+  .topnav { display: flex; gap: 22px; font-size: 14px; }
+  .topnav a { color: var(--ink-2); }
+  .topnav a:hover { color: var(--ink); text-decoration: none; }
   .search-mini {
-    width: 260px; height: 34px; border: 1px solid var(--line); border-radius: 8px;
-    background: var(--bg); display: flex; align-items: center; gap: 8px; padding: 0 10px;
-    color: var(--ink-3); font-size: 13.5px;
+    margin-left: auto;
+    display: flex; align-items: center; gap: 8px;
+    width: 280px; height: 36px;
+    padding: 0 8px 0 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--bg-2);
+    color: var(--ink-3);
+    font-size: 14px;
   }
-  .kbd {
-    margin-left: auto; font-family: "JetBrains Mono", monospace; font-size: 11px;
-    border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px;
-    padding: 0 5px; color: var(--ink-3); background: var(--surface);
-  }
+  .search-mini span { flex: 1; }
   .version {
-    font-size: 13px; color: var(--ink-2); border: 1px solid var(--line); border-radius: 8px;
-    height: 34px; padding: 0 10px; display: flex; align-items: center; gap: 6px;
+    display: flex; align-items: center; gap: 6px;
+    height: 36px; padding: 0 10px;
+    border: 1px solid var(--line); border-radius: 8px;
+    font-size: 13px; color: var(--ink-2);
   }
+  .version b { font-family: "IBM Plex Mono", monospace; font-weight: 500; color: var(--ink); }
+  .top-btn {
+    height: 36px; padding: 0 14px;
+    display: inline-flex; align-items: center;
+    border-radius: 8px;
+    background: var(--ink); color: #fff;
+    font-size: 14px; font-weight: 500;
+  }
+  .top-btn:hover { text-decoration: none; background: #262c33; }
 
-  /* Main */
-  main {
-    flex: 1;
-    width: 100%;
-    max-width: 1200px;
+  /* ---------- Body ---------- */
+  .wrap {
+    max-width: 1152px;
     margin: 0 auto;
-    padding: 72px 40px 48px;
+    padding: 48px 32px 36px;
     display: grid;
-    grid-template-columns: 1fr 440px;
-    gap: 96px;
-    align-items: start;
+    grid-template-columns: minmax(0, 1fr) 420px;
+    gap: 72px;
   }
   .eyebrow {
     display: inline-flex; align-items: center; gap: 8px;
-    font-family: "JetBrains Mono", monospace; font-size: 12.5px; font-weight: 500;
-    color: var(--red); background: #fbeeee; border: 1px solid #f3d6d6;
-    border-radius: 6px; padding: 3px 9px;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12.5px;
+    color: var(--ink-2);
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3px 12px 3px 4px;
+    margin-bottom: 20px;
   }
-  .eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--red); }
+  .eyebrow .code {
+    background: var(--ink); color: #fff;
+    border-radius: 999px; padding: 0 8px;
+    font-weight: 500;
+  }
   h1 {
-    font-size: 44px; line-height: 1.12; letter-spacing: -0.025em; font-weight: 650;
-    margin: 20px 0 14px;
+    font-size: 40px; line-height: 1.12;
+    font-weight: 600; letter-spacing: -0.02em;
+    margin: 0 0 14px;
   }
-  .lede { font-size: 17px; color: var(--ink-2); max-width: 560px; margin: 0; }
+  .lede { margin: 0 0 24px; color: var(--ink-2); font-size: 16.5px; max-width: 580px; }
 
-  .request {
-    margin-top: 28px; max-width: 600px;
-    border: 1px solid var(--line); border-radius: 10px; background: var(--surface);
+  .requested {
+    border: 1px solid var(--line);
+    border-radius: 10px;
     overflow: hidden;
+    margin-bottom: 28px;
   }
-  .request-head {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 8px 14px; border-bottom: 1px solid var(--line-2);
-    font-size: 12px; color: var(--ink-3); background: #fcfcfb;
+  .requested-head {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 8px 14px;
+    background: var(--bg-2);
+    border-bottom: 1px solid var(--line);
+    font-size: 12.5px; color: var(--ink-3);
   }
-  .request-body {
-    padding: 14px 16px; font-family: "JetBrains Mono", monospace; font-size: 13.5px;
-    display: flex; flex-direction: column; gap: 6px;
+  .requested-head .status { font-family: "IBM Plex Mono", monospace; color: var(--del); }
+  .requested-body {
+    display: flex; align-items: center; gap: 10px;
+    padding: 12px 14px;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 14px;
+    color: var(--ink);
   }
-  .row { display: flex; gap: 12px; align-items: baseline; }
-  .row .k { color: var(--ink-3); width: 64px; flex: none; }
-  .row .v { color: var(--ink); word-break: break-all; }
-  .status-404 { color: var(--red); font-weight: 600; }
-  .muted-seg { color: var(--ink-3); }
-  .bad-seg { color: var(--red); background: #fbeeee; border-radius: 3px; padding: 0 2px; }
+  .requested-body .host { color: var(--ink-3); }
+  .requested-body .gone { text-decoration: line-through; text-decoration-color: rgba(180,35,24,.6); color: var(--ink-2); }
 
-  .search-box {
-    margin-top: 28px; max-width: 600px; height: 50px;
-    display: flex; align-items: center; gap: 10px; padding: 0 6px 0 16px;
-    border: 1px solid #cfd3db; border-radius: 10px; background: var(--surface);
-    box-shadow: 0 1px 2px rgba(16,24,40,.04), 0 0 0 4px var(--accent-soft);
+  .section-label {
+    font-size: 12px; font-weight: 600;
+    letter-spacing: .06em; text-transform: uppercase;
+    color: var(--ink-3);
+    margin: 0 0 10px;
   }
-  .search-box input {
-    flex: 1; border: 0; outline: 0; background: transparent;
-    font: inherit; font-size: 15px; color: var(--ink);
+  .suggest { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 10px; }
+  .suggest li + li { border-top: 1px solid var(--line-2); }
+  .suggest a {
+    display: flex; align-items: center; gap: 14px;
+    padding: 12px 16px;
+    color: var(--ink);
   }
-  .search-box input::placeholder { color: var(--ink-3); }
-  .btn {
-    height: 38px; padding: 0 16px; border-radius: 8px; border: 1px solid transparent;
-    font: inherit; font-size: 14px; font-weight: 550; cursor: pointer;
-    display: inline-flex; align-items: center; gap: 8px;
+  .suggest a:hover { background: var(--bg-2); text-decoration: none; }
+  .suggest .ico {
+    width: 32px; height: 32px; flex: none;
+    border-radius: 8px;
+    background: var(--accent-soft);
+    display: grid; place-items: center;
   }
-  .btn-primary { background: var(--ink); color: #fff; }
-  .btn-primary:hover { background: #2a2e37; }
-  .btn-ghost { background: var(--surface); color: var(--ink); border-color: var(--line); }
-  .btn-ghost:hover { border-color: #cfd3db; }
+  .suggest .t { font-weight: 500; }
+  .suggest .p { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; color: var(--ink-3); }
+  .suggest .arrow { margin-left: auto; color: var(--ink-3); }
+  .match {
+    font-size: 11.5px; font-weight: 500;
+    color: #1d6b3f; background: #e7f4ec;
+    border-radius: 999px; padding: 1px 8px;
+    margin-left: 8px;
+  }
 
-  .actions { margin-top: 20px; display: flex; gap: 10px; align-items: center; }
-  .actions .sep { color: var(--ink-3); font-size: 13.5px; margin-left: 6px; }
-  .actions .sep a { color: var(--accent); }
-  .actions .sep a:hover { color: var(--accent-ink); text-decoration: underline; }
+  .search {
+    display: flex; gap: 10px;
+    margin-bottom: 24px;
+  }
+  .search-field {
+    flex: 1;
+    display: flex; align-items: center; gap: 10px;
+    height: 46px; padding: 0 14px;
+    border: 1px solid #cfd4da;
+    border-radius: 10px;
+    background: #fff;
+  }
+  .search-field input {
+    flex: 1; border: 0; outline: 0;
+    font: inherit; color: var(--ink);
+    background: transparent;
+  }
+  .search-field:focus-within { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(10,102,194,.15); }
+  .btn-primary {
+    height: 46px; padding: 0 20px;
+    border: 0; border-radius: 10px;
+    background: var(--accent); color: var(--accent-ink);
+    font: inherit; font-weight: 500;
+    cursor: pointer;
+  }
+  .btn-primary:hover { background: #0857a6; }
 
   /* Right column */
-  aside .label {
-    font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
-    color: var(--ink-3); margin: 6px 0 12px;
+  .aside { padding-top: 4px; }
+  .panel {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--bg-2);
+    padding: 20px;
   }
-  .suggest {
-    display: flex; gap: 12px; align-items: flex-start;
-    padding: 14px 16px; border: 1px solid #cdd8fb; background: var(--accent-soft);
-    border-radius: 10px; margin-bottom: 28px;
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .tile {
+    display: block;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px;
+    color: var(--ink);
+    transition: border-color .15s, box-shadow .15s;
   }
-  .suggest .t { font-weight: 600; font-size: 14.5px; color: var(--accent-ink); }
-  .suggest .p { font-family: "JetBrains Mono", monospace; font-size: 12.5px; color: var(--ink-2); margin-top: 2px; }
-  .suggest .arrow { margin-left: auto; align-self: center; color: var(--accent-ink); }
+  .tile:hover { text-decoration: none; border-color: #c6ccd3; box-shadow: 0 2px 8px rgba(16,20,24,.06); }
+  .tile svg { display: block; margin-bottom: 10px; }
+  .tile .t { font-weight: 500; font-size: 14px; }
+  .tile .d { color: var(--ink-3); font-size: 12.5px; line-height: 1.4; margin-top: 2px; }
 
-  .links { border: 1px solid var(--line); border-radius: 10px; background: var(--surface); overflow: hidden; }
-  .link {
-    display: flex; align-items: center; gap: 14px; padding: 14px 16px;
-    border-bottom: 1px solid var(--line-2);
+  .notice {
+    margin-top: 16px;
+    display: flex; gap: 12px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: #fff;
+    border: 1px solid var(--line);
+    font-size: 13.5px;
+    color: var(--ink-2);
   }
-  .link:last-child { border-bottom: 0; }
-  .link:hover { background: #fafaf8; }
-  .link:hover .chev { transform: translateX(2px); color: var(--ink); }
-  .ico {
-    width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--line);
-    display: grid; place-items: center; flex: none; background: var(--bg); color: var(--ink-2);
-  }
-  .link .t { font-weight: 600; font-size: 14.5px; }
-  .link .d { font-size: 13px; color: var(--ink-3); }
-  .chev { margin-left: auto; color: var(--ink-3); transition: transform .15s; }
+  .notice svg { flex: none; margin-top: 2px; }
+  .notice b { color: var(--ink); font-weight: 600; }
 
-  /* Footer */
-  footer {
+  .help {
+    max-width: 1152px;
+    margin: 0 auto;
+    padding: 20px 32px 28px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 13.5px; color: var(--ink-3);
+  }
+  .help-inner {
+    width: 100%;
+    display: flex; justify-content: space-between; align-items: center;
     border-top: 1px solid var(--line);
-    padding: 18px 40px;
-    display: flex; align-items: center; gap: 24px;
-    font-size: 13px; color: var(--ink-3);
-    background: var(--surface);
+    padding-top: 20px;
   }
-  footer .status { display: inline-flex; align-items: center; gap: 7px; }
-  footer .status i { width: 7px; height: 7px; border-radius: 50%; background: var(--green); display: inline-block; }
-  footer .right { margin-left: auto; display: flex; gap: 22px; }
-  footer a:hover { color: var(--ink); }
-  footer code {
-    font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--ink-2);
-    background: var(--code-bg); padding: 1px 6px; border-radius: 4px;
-  }
+  .help-links { display: flex; gap: 22px; }
+  .help-links a { color: var(--ink-2); display: inline-flex; align-items: center; gap: 6px; }
 </style>
 </head>
 <body>
 
-<header>
-  <a class="brand" href="/">
-    <span class="brand-mark">
-      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-        <path d="M2 3.5 6 7l-4 3.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M7.5 11h4.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
-      </svg>
-    </span>
-    Northwind
-    <span class="brand-tag">Docs</span>
+<header class="top">
+  <a class="logo" href="#">
+    <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+      <rect width="26" height="26" rx="7" fill="#101418"/>
+      <path d="M7 17.5l4.5-4.5L7 8.5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M13.5 17.5H19" stroke="#5fa8f0" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    Relay <span class="tag">Docs</span>
   </a>
-  <nav class="top" aria-label="Primary">
-    <a href="/docs/getting-started">Get started</a>
-    <a href="/docs/guides">Guides</a>
-    <a href="/docs/api">API reference</a>
-    <a href="/docs/sdks">SDKs</a>
-    <a href="/changelog">Changelog</a>
+  <nav class="topnav" aria-label="Docs sections">
+    <a href="#">Guides</a>
+    <a href="#">API reference</a>
+    <a href="#">SDKs</a>
+    <a href="#">CLI</a>
+    <a href="#">Changelog</a>
   </nav>
-  <div class="header-right">
-    <div class="search-mini" role="search">
-      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-        <circle cx="7" cy="7" r="4.75" stroke="currentColor" stroke-width="1.5"/>
-        <path d="m10.5 10.5 3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-      </svg>
-      Search docs
-      <span class="kbd">⌘K</span>
-    </div>
-    <div class="version">
-      v3.2
-      <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
-        <path d="m2.5 4 2.5 2.5L7.5 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-    </div>
+  <div class="search-mini" role="search">
+    <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.7"/><path d="M13.2 13.2L17 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    <span>Search docs</span>
+    <kbd>⌘K</kbd>
   </div>
+  <div class="version">Version <b>v3.4</b>
+    <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+  <a class="top-btn" href="#">Dashboard</a>
 </header>
 
-<main>
+<main class="wrap">
   <section>
-    <span class="eyebrow"><span class="dot"></span>404 · Not found</span>
-    <h1>This page isn't here anymore</h1>
-    <p class="lede">The link you followed may be outdated, or the page moved during a docs update. Search for the topic, or pick a section below.</p>
+    <div class="eyebrow"><span class="code">404</span>Page not found</div>
+    <h1>We couldn’t find that page</h1>
+    <p class="lede">
+      The link you followed may be out of date. We reorganized the docs for v3, and some older URLs no longer resolve. The pages below are the closest matches.
+    </p>
 
-    <div class="request" aria-label="Request details">
-      <div class="request-head">
-        <span>Request</span>
-        <span class="mono">HTTP/2</span>
+    <div class="requested" aria-label="Requested URL">
+      <div class="requested-head">
+        <span>You requested</span>
+        <span class="status">GET 404 Not Found</span>
       </div>
-      <div class="request-body">
-        <div class="row"><span class="k">GET</span><span class="v"><span class="muted-seg">/docs/v2/</span><span class="bad-seg">authentication/oauth-tokens</span></span></div>
-        <div class="row"><span class="k">status</span><span class="v status-404">404 Not Found</span></div>
+      <div class="requested-body">
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M8.5 11.5a3.5 3.5 0 005 0l2.5-2.5a3.5 3.5 0 00-5-5l-1 1" stroke="#7b838d" stroke-width="1.6" stroke-linecap="round"/><path d="M11.5 8.5a3.5 3.5 0 00-5 0L4 11a3.5 3.5 0 005 5l1-1" stroke="#7b838d" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span><span class="host">docs.relay.dev</span><span class="gone">/v2/guides/webhooks/retry-policy</span></span>
       </div>
     </div>
 
-    <form class="search-box" action="/search" method="get" role="search">
-      <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="color:#7c828e">
-        <circle cx="7" cy="7" r="4.75" stroke="currentColor" stroke-width="1.5"/>
-        <path d="m10.5 10.5 3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-      </svg>
-      <input type="search" name="q" value="oauth tokens" aria-label="Search the documentation" placeholder="Search the documentation">
-      <button class="btn btn-primary" type="submit">Search</button>
-    </form>
+    <p class="section-label">Closest matches</p>
+    <ul class="suggest">
+      <li>
+        <a href="#">
+          <span class="ico" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M5 3.5h7l3 3v10H5z" stroke="#0a66c2" stroke-width="1.6" stroke-linejoin="round"/><path d="M7.5 10h5M7.5 13h5" stroke="#0a66c2" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </span>
+          <span>
+            <span class="t">Webhook retries and backoff</span><span class="match">Best match</span><br>
+            <span class="p">/guides/webhooks/retries</span>
+          </span>
+          <svg class="arrow" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </li>
+      <li>
+        <a href="#">
+          <span class="ico" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M7 6l-4 4 4 4M13 6l4 4-4 4" stroke="#0a66c2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span>
+            <span class="t">Webhook endpoints</span><br>
+            <span class="p">/api-reference/webhook-endpoints</span>
+          </span>
+          <svg class="arrow" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </li>
+      <li>
+        <a href="#">
+          <span class="ico" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M4 5.5h12v11H4z" stroke="#0a66c2" stroke-width="1.6" stroke-linejoin="round"/><path d="M3 3.5h14" stroke="#0a66c2" stroke-width="1.6" stroke-linecap="round"/><path d="M8 9.5h4" stroke="#0a66c2" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </span>
+          <span>
+            <span class="t">Retry policy (v2, archived)</span><br>
+            <span class="p">/v2-archive/guides/webhooks/retry-policy</span>
+          </span>
+          <svg class="arrow" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </li>
+    </ul>
 
-    <div class="actions">
-      <a class="btn btn-ghost" href="/docs">
-        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <path d="M10 3.5 5.5 8l4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        Back to docs home
-      </a>
-      <span class="sep">Think this link should work? <a href="https://github.com/northwind/docs/issues/new?template=broken-link.md">Report a broken link</a></span>
-    </div>
   </section>
 
-  <aside>
-    <div class="label">Did you mean</div>
-    <a class="suggest" href="/docs/v3/auth/access-tokens">
-      <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="color:#1d3fb3; margin-top:2px">
-        <path d="M8 1.5 9.6 6.4 14.5 8 9.6 9.6 8 14.5 6.4 9.6 1.5 8l4.9-1.6Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
-      </svg>
-      <div>
-        <div class="t">Access tokens</div>
-        <div class="p">/docs/v3/auth/access-tokens</div>
+  <aside class="aside">
+    <p class="section-label">Search the docs</p>
+    <form class="search" action="#" role="search">
+      <label class="search-field">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="5.5" stroke="#7b838d" stroke-width="1.7"/><path d="M13.2 13.2L17 17" stroke="#7b838d" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <input type="search" name="q" value="webhook retry policy" aria-label="Search the docs">
+      </label>
+      <button class="btn-primary" type="submit">Search</button>
+    </form>
+    <div class="panel">
+      <p class="section-label">Start from a section</p>
+      <div class="grid">
+        <a class="tile" href="#">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M11 2.5L4.5 11H10l-1 6.5L15.5 9H10z" stroke="#101418" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <div class="t">Quickstart</div>
+          <div class="d">Send your first event in 5 minutes</div>
+        </a>
+        <a class="tile" href="#">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7 6l-4 4 4 4M13 6l4 4-4 4" stroke="#101418" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="t">API reference</div>
+          <div class="d">Every endpoint, parameter and error</div>
+        </a>
+        <a class="tile" href="#">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1.5" stroke="#101418" stroke-width="1.6"/><rect x="11" y="3" width="6" height="6" rx="1.5" stroke="#101418" stroke-width="1.6"/><rect x="3" y="11" width="6" height="6" rx="1.5" stroke="#101418" stroke-width="1.6"/><rect x="11" y="11" width="6" height="6" rx="1.5" stroke="#101418" stroke-width="1.6"/></svg>
+          <div class="t">SDKs</div>
+          <div class="d">Node, Python, Go, Ruby and Java</div>
+        </a>
+        <a class="tile" href="#">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="4" y="9" width="12" height="8" rx="2" stroke="#101418" stroke-width="1.6"/><path d="M7 9V6.5a3 3 0 016 0V9" stroke="#101418" stroke-width="1.6"/></svg>
+          <div class="t">Authentication</div>
+          <div class="d">API keys, scopes and OAuth</div>
+        </a>
       </div>
-      <svg class="arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-        <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-    </a>
 
-    <div class="label">Popular pages</div>
-    <div class="links">
-      <a class="link" href="/docs/getting-started">
-        <span class="ico">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path d="M5 3.5v9l7-4.5-7-4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
-          </svg>
-        </span>
-        <span><div class="t">Quickstart</div><div class="d">Make your first API call in 5 minutes</div></span>
-        <svg class="chev" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-      <a class="link" href="/docs/api">
-        <span class="ico">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </span>
-        <span><div class="t">API reference</div><div class="d">Endpoints, parameters, and error codes</div></span>
-        <svg class="chev" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-      <a class="link" href="/docs/sdks">
-        <span class="ico">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <rect x="2.5" y="2.5" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.4"/>
-            <path d="M5.5 6.5 7.5 8l-2 1.5M8.5 10h2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </span>
-        <span><div class="t">SDKs and CLI</div><div class="d">Node, Python, Go, and the northwind CLI</div></span>
-        <svg class="chev" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-      <a class="link" href="/docs/migrate/v2-to-v3">
-        <span class="ico">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path d="M2.5 5.5h9l-2.5-2.5M13.5 10.5h-9l2.5 2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </span>
-        <span><div class="t">Migrating from v2</div><div class="d">Where v2 pages moved, and what changed</div></span>
-        <svg class="chev" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
+      <div class="notice">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10a6 6 0 0110.5-4M16 10a6 6 0 01-10.5 4" stroke="#0a66c2" stroke-width="1.6" stroke-linecap="round"/><path d="M14.8 2.8v3.4h-3.4M5.2 17.2v-3.4h3.4" stroke="#0a66c2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div>
+          <b>Coming from v2?</b> Most v2 pages now live under new paths. The <a href="#">v2 to v3 migration guide</a> maps each old URL to its new page.
+        </div>
+      </div>
     </div>
   </aside>
 </main>
 
-<footer>
-  <span class="status"><i></i>All systems operational</span>
-  <span>Request ID <code>req_8f2a41c9e07b</code></span>
-  <div class="right">
-    <a href="/support">Contact support</a>
-    <a href="https://community.northwind.dev">Community</a>
-    <a href="/changelog">Changelog</a>
+<footer class="help">
+  <div class="help-inner">
+    <span>Think this link should work? Tell us and we will fix or redirect it.</span>
+    <div class="help-links">
+      <a href="#">
+        <svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 17V3.5M4 4h10l-2 3.5 2 3.5H4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Report broken link
+      </a>
+      <a href="#">
+        <svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 5a1.5 1.5 0 011.5-1.5h10A1.5 1.5 0 0116.5 5v7a1.5 1.5 0 01-1.5 1.5H8L4.5 16.5v-3H5A1.5 1.5 0 013.5 12z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        Ask the community
+      </a>
+      <a href="#">
+        <svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="3" fill="#1d9a55"/><circle cx="10" cy="10" r="6.5" stroke="#1d9a55" stroke-width="1.4" opacity=".4"/></svg>
+        All systems normal
+      </a>
+    </div>
   </div>
 </footer>
 

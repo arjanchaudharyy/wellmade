@@ -168,7 +168,19 @@ if (pinned) track.style.setProperty("--rx", p * railMax);
 count.textContent = String(Math.round(p * (track.children.length - 1)) + 1).padStart(2, "0");
 ```
 
-## 8. Word fill
+## 8. Word fill (pinned: the scroll-stopper)
+
+On wide screens the section is 230svh tall and its text is sticky in the middle, so the page stops while the scroll fills the words. On phones and with reduced motion, the words fill as the paragraph passes.
+
+```css
+.pin .statement { height: 230svh; padding: 0; }
+.pin .statement-sticky { position: sticky; top: 0; height: 100svh; display: flex; align-items: center; }
+```
+
+```js
+// pinned: the last 15% of the pin holds the full sentence
+if (pinned) p = clamp(progress(statement) / 0.85);
+```
 
 ```js
 // split the text nodes into <span class="w"> words once
@@ -247,10 +259,18 @@ tabs.forEach((t, i) => t.addEventListener("click", () => { auto = false; show(i)
 
 ## 11. Footer wordmark: fit the width, rise in
 
+```html
+<div class="foot-mark" aria-hidden="true"><span class="fm" data-wordmark>well<span class="fm-made">made<span class="sel"><i></i><i></i><i></i><i></i></span></span></span></div>
+```
+
 ```css
-.foot-mark { overflow: hidden; line-height: 0.8; white-space: nowrap; text-align: center; }
-.foot-mark span { display: inline-block; font-weight: 600; letter-spacing: -0.06em; color: var(--accent);
+.foot-mark { overflow: hidden; line-height: 0.86; white-space: nowrap; text-align: center; }
+.fm { display: inline-block; font-weight: 500; letter-spacing: -0.06em; color: var(--ink);
   font-size: 21vw; transform: translateY(calc((1 - var(--fp, 1)) * 55%)); }
+.fm-made { position: relative; color: var(--accent); }
+/* the hero's selection box, sized in em so it scales with the word */
+.fm .sel { position: absolute; inset: 0.04em -0.03em 0.03em 0; border: max(1.5px, 0.008em) solid var(--accent); }
+.fm .sel i { position: absolute; width: 0.06em; height: 0.06em; background: #fff; border: inherit; }
 ```
 
 ```js

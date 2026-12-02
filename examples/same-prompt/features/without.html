@@ -6,501 +6,394 @@
 <title>Features</title>
 <style>
   :root {
-    --bg: #F7F7F5;
-    --surface: #FFFFFF;
-    --ink: #0E1116;
-    --ink-2: #3D434D;
-    --ink-3: #6B7280;
-    --line: #E6E6E1;
-    --line-2: #EFEFEA;
-    --accent: #E5483A;
-    --accent-soft: #FDECEA;
-    --ok: #16865A;
-    --ok-soft: #E6F4EC;
-    --warn: #B7791F;
-    --code-bg: #0F1217;
-    --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-    --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    --bg: #ffffff;
+    --tile: #f6f7f9;
+    --ink: #0f1419;
+    --body: #4b5563;
+    --muted: #8a93a0;
+    --line: #e4e7ec;
+    --red: #e5484d;
+    --red-soft: #fdecec;
+    --amber: #f2a93b;
+    --green: #2e9e6a;
+    --green-soft: #e6f5ee;
+    --blue: #3567e6;
+    --code: #121821;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
     background: var(--bg);
     color: var(--ink);
-    font-family: var(--sans);
+    font-family: "IBM Plex Sans", system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
-
-  .features {
-    padding: 128px 0 136px;
-  }
-  .wrap {
-    width: 1200px;
-    margin: 0 auto;
-  }
-
-  /* Header */
+  .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+  .features { padding: 120px 96px; }
+  .wrap { max-width: 1248px; margin: 0 auto; }
   .head {
     display: grid;
     grid-template-columns: 1fr 420px;
     gap: 64px;
     align-items: end;
-    margin-bottom: 56px;
   }
-  .eyebrow {
+  .kicker {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    font-family: var(--mono);
+    gap: 8px;
     font-size: 13px;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--ink-3);
-    margin-bottom: 20px;
-  }
-  .eyebrow .dot {
-    width: 8px; height: 8px; border-radius: 50%;
-    background: var(--accent);
-    box-shadow: 0 0 0 4px var(--accent-soft);
-  }
-  h2 {
-    margin: 0;
-    font-size: 56px;
-    line-height: 1.04;
-    letter-spacing: -0.035em;
     font-weight: 600;
-    max-width: 660px;
+    color: var(--red);
+    letter-spacing: .04em;
+    text-transform: uppercase;
   }
-  h2 span { color: var(--ink-3); }
-  .lede {
+  .kicker i { width: 8px; height: 8px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 4px var(--red-soft); display: block; }
+  h2 {
+    margin: 18px 0 0;
+    font-size: 52px;
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+    font-weight: 600;
+    max-width: 700px;
+  }
+  .head p {
     margin: 0;
     font-size: 18px;
     line-height: 1.6;
-    color: var(--ink-2);
+    color: var(--body);
   }
-
-  /* Grid */
   .grid {
+    margin-top: 64px;
     display: grid;
-    grid-template-columns: repeat(12, 1fr);
+    grid-template-columns: 7fr 5fr;
     gap: 20px;
   }
-  .card {
-    background: var(--surface);
+  .grid .tile:nth-child(3) { grid-column: auto; }
+  .row2 { grid-template-columns: 5fr 7fr; margin-top: 20px; }
+  .tile {
+    background: var(--tile);
     border: 1px solid var(--line);
-    border-radius: 20px;
-    overflow: hidden;
+    border-radius: 18px;
+    padding: 36px 36px 0;
     display: flex;
     flex-direction: column;
+    overflow: hidden;
+    min-height: 460px;
   }
-  .span-7 { grid-column: span 7; }
-  .span-5 { grid-column: span 5; }
-
-  .copy {
-    padding: 32px 36px 28px;
+  .tile-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    background: #fff;
+    border: 1px solid var(--line);
+    display: grid; place-items: center;
   }
-  .label {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--ink-3);
-    margin-bottom: 14px;
-  }
-  .label svg { flex: none; }
-  .card h3 {
-    margin: 0 0 10px;
-    font-size: 24px;
-    line-height: 1.25;
-    letter-spacing: -0.02em;
+  h3 {
+    margin: 20px 0 0;
+    font-size: 22px;
     font-weight: 600;
+    letter-spacing: -0.015em;
   }
-  .card p {
-    margin: 0;
-    font-size: 15.5px;
+  .tile p {
+    margin: 10px 0 0;
+    font-size: 16px;
     line-height: 1.6;
-    color: var(--ink-2);
-    max-width: 520px;
+    color: var(--body);
+    max-width: 480px;
   }
-  .stage {
+  .visual {
     margin-top: auto;
-    padding: 0 36px 36px;
+    padding-top: 32px;
   }
   .panel {
+    background: #fff;
     border: 1px solid var(--line);
-    border-radius: 14px;
-    background: #FBFBFA;
+    border-bottom: 0;
+    border-radius: 12px 12px 0 0;
+    box-shadow: 0 -1px 0 rgba(0,0,0,.02), 0 12px 32px -12px rgba(15,20,25,.12);
   }
 
-  /* 1. Alerts */
-  .alerts { padding: 8px; display: grid; gap: 8px; }
+  /* Alerts */
   .alert {
     display: grid;
-    grid-template-columns: 36px 1fr auto;
+    grid-template-columns: auto 1fr auto;
     gap: 14px;
     align-items: center;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 14px 16px;
+    padding: 16px 20px;
   }
-  .alert.hot {
-    border-color: #F3C3BE;
-    box-shadow: 0 1px 0 rgba(229,72,58,0.06), 0 8px 24px -12px rgba(229,72,58,0.35);
-  }
-  .alert .ic {
-    width: 36px; height: 36px; border-radius: 9px;
-    display: grid; place-items: center;
-    background: var(--line-2);
-  }
-  .alert.hot .ic { background: var(--accent-soft); }
-  .alert .t {
-    font-size: 14px; font-weight: 600; color: var(--ink);
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  }
-  .alert .m {
-    font-family: var(--mono); font-size: 12px; color: var(--ink-3); margin-top: 3px;
-  }
-  .alert .when {
-    font-family: var(--mono); font-size: 12px; color: var(--ink-3); text-align: right;
-  }
+  .alert + .alert { border-top: 1px solid var(--line); }
+  .sev { width: 10px; height: 10px; border-radius: 50%; }
+  .alert .t { font-size: 14px; font-weight: 600; }
+  .alert .m { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
   .pill {
-    display: inline-block;
-    font-family: var(--mono);
-    font-size: 11px;
-    font-weight: 500;
-    padding: 3px 8px;
-    border-radius: 999px;
-    background: var(--accent-soft);
-    color: var(--accent);
-    margin-bottom: 4px;
+    font-size: 12px; font-weight: 600;
+    padding: 4px 10px; border-radius: 999px;
   }
-  .pill.ok { background: var(--ok-soft); color: var(--ok); }
-  .pill.mute { background: var(--line-2); color: var(--ink-3); }
-  .routes {
-    display: flex; gap: 8px; padding: 12px 16px 14px; border-top: 1px solid var(--line);
-    font-size: 12.5px; color: var(--ink-3); align-items: center;
-  }
-  .route {
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 5px 10px; border-radius: 7px; background: var(--surface);
-    border: 1px solid var(--line); color: var(--ink-2); font-weight: 500;
-  }
+  .pill.red { background: var(--red-soft); color: #c0353a; }
+  .pill.gray { background: #eef0f3; color: #5d6672; }
+  .alert.hot { background: linear-gradient(90deg, #fff7f7, #fff); border-radius: 12px 12px 0 0; }
+  .spark { display: flex; align-items: end; gap: 3px; height: 26px; }
+  .spark b { width: 5px; background: #f3b5b7; border-radius: 1px; display: block; }
+  .spark b.h { background: var(--red); }
 
-  /* 2. Stack trace */
+  /* Stack trace */
   .code {
-    background: var(--code-bg);
-    border-radius: 14px;
-    font-family: var(--mono);
-    font-size: 12.5px;
+    background: var(--code);
+    border-color: var(--code);
+    color: #c6cfdb;
+    font-size: 13px;
     line-height: 1.75;
-    color: #A9B1BD;
     overflow: hidden;
   }
-  .code .bar {
+  .code-top {
     display: flex; justify-content: space-between; align-items: center;
-    padding: 12px 16px;
-    border-bottom: 1px solid #1F242C;
-    color: #7C8594;
-    font-size: 12px;
+    padding: 12px 18px;
+    border-bottom: 1px solid #222b37;
+    font-size: 12.5px;
   }
-  .code .err { color: #FF8A7E; }
-  .code .frames { padding: 10px 0 14px; }
-  .code .row { display: grid; grid-template-columns: 44px 1fr; padding: 0 16px 0 0; }
-  .code .ln { text-align: right; padding-right: 14px; color: #4B5361; }
-  .code .row.hl { background: rgba(229,72,58,0.14); box-shadow: inset 2px 0 0 var(--accent); }
-  .code .row.hl .ln { color: #FF8A7E; }
-  .k { color: #C9A2FF; }
-  .s { color: #9BD8A4; }
-  .f { color: #7EC4FF; }
-  .c { color: #5C6573; }
-  .code .meta {
-    display: flex; gap: 16px; padding: 10px 16px; border-top: 1px solid #1F242C;
-    font-size: 11.5px; color: #7C8594;
-  }
-  .code .meta b { color: #D5DAE1; font-weight: 500; }
+  .code-top .err { color: #ff8a8d; font-weight: 500; }
+  .code-top .src { color: #7d8898; }
+  .frame { padding: 10px 18px 4px; color: #7d8898; font-size: 12.5px; }
+  .frame span { color: #d7dee8; }
+  .lines { padding: 2px 0 18px; }
+  .ln { display: grid; grid-template-columns: 44px 1fr; padding: 0 18px 0 0; }
+  .ln .n { text-align: right; padding-right: 16px; color: #4e5968; }
+  .ln.bad { background: rgba(229,72,77,.16); box-shadow: inset 2px 0 0 var(--red); }
+  .ln.bad .n { color: #ff8a8d; }
+  .k { color: #c792ea; } .s { color: #a5d6a7; } .f { color: #82aaff; }
 
-  /* 3. Session replay */
+  /* Replay */
   .replay { padding: 14px; }
-  .browser {
-    background: var(--surface);
+  .screen {
+    position: relative;
+    background: var(--tile);
     border: 1px solid var(--line);
-    border-radius: 10px;
+    border-radius: 8px;
+    height: 168px;
+    padding: 16px;
     overflow: hidden;
   }
-  .chrome {
-    display: flex; align-items: center; gap: 6px; padding: 9px 12px;
-    border-bottom: 1px solid var(--line);
-  }
-  .chrome i { width: 8px; height: 8px; border-radius: 50%; background: #DADAD4; display: block; }
-  .chrome .url {
-    margin-left: 10px; flex: 1; height: 20px; border-radius: 5px; background: var(--line-2);
-    font-family: var(--mono); font-size: 11px; color: var(--ink-3); display: flex; align-items: center; padding: 0 8px;
-  }
-  .screen { position: relative; height: 156px; padding: 16px; }
-  .sk { background: var(--line-2); border-radius: 5px; height: 10px; }
-  .btn-mock {
+  .sk { background: #e3e6eb; border-radius: 4px; height: 10px; }
+  .btnmock {
     position: absolute; left: 16px; bottom: 18px;
-    width: 128px; height: 32px; border-radius: 8px; background: var(--ink);
-    color: #fff; font-size: 12px; font-weight: 500; display: grid; place-items: center;
+    width: 116px; height: 30px; border-radius: 6px;
+    background: var(--blue);
   }
-  .click-ring {
-    position: absolute; left: 112px; bottom: 22px; width: 26px; height: 26px; border-radius: 50%;
-    border: 2px solid var(--accent); background: rgba(229,72,58,0.12);
+  .click {
+    position: absolute; left: 96px; bottom: 22px;
   }
-  .cursor { position: absolute; left: 124px; bottom: 6px; }
+  .ring {
+    position: absolute; left: 82px; bottom: 9px;
+    width: 40px; height: 40px; border-radius: 50%;
+    border: 2px solid rgba(229,72,77,.7);
+  }
   .toast {
     position: absolute; right: 14px; top: 14px;
-    background: var(--surface); border: 1px solid #F3C3BE; border-radius: 8px;
-    padding: 8px 10px; font-size: 11.5px; color: var(--accent); font-family: var(--mono);
-    box-shadow: 0 6px 18px -10px rgba(0,0,0,0.25);
+    background: #fff; border: 1px solid #f4c5c7; border-radius: 6px;
+    padding: 7px 10px; font-size: 11.5px; color: #c0353a; font-weight: 600;
+    display: flex; align-items: center; gap: 6px;
   }
-  .scrub { margin-top: 14px; }
-  .track {
-    position: relative; height: 6px; border-radius: 3px; background: var(--line);
+  .controls {
+    display: flex; align-items: center; gap: 12px;
+    margin-top: 14px;
   }
-  .track .done { position: absolute; left: 0; top: 0; bottom: 0; width: 71%; background: var(--ink); border-radius: 3px; }
-  .track .mark { position: absolute; top: -4px; width: 2px; height: 14px; border-radius: 1px; background: var(--ink-3); }
-  .track .mark.e { background: var(--accent); width: 3px; }
-  .track .knob {
-    position: absolute; left: 71%; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px;
-    border-radius: 50%; background: var(--surface); border: 2px solid var(--ink);
+  .play {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: var(--ink); display: grid; place-items: center; flex: none;
   }
-  .times { display: flex; justify-content: space-between; margin-top: 10px; font-family: var(--mono); font-size: 11.5px; color: var(--ink-3); }
-  .times .e { color: var(--accent); }
+  .track { position: relative; flex: 1; height: 6px; border-radius: 3px; background: #e7eaee; }
+  .track .done { position: absolute; left: 0; top: 0; bottom: 0; width: 72%; background: var(--ink); border-radius: 3px; }
+  .track .ev { position: absolute; top: -3px; width: 3px; height: 12px; border-radius: 2px; background: #9aa3af; }
+  .track .ev.r { background: var(--red); }
+  .time { font-size: 12px; color: var(--muted); }
 
-  /* 4. Releases */
-  .rel { padding: 20px 22px 18px; }
-  .rel-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 18px; }
-  .rel-head .t { font-size: 13px; font-weight: 600; }
-  .rel-head .legend { display: flex; gap: 16px; font-size: 12px; color: var(--ink-3); }
-  .rel-head .legend span { display: inline-flex; align-items: center; gap: 6px; }
-  .sw { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
-  .chart { position: relative; }
-  .rel-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
-  .rel-item {
-    background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px;
+  /* Releases */
+  .rel-head {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 20px; border-bottom: 1px solid var(--line);
+    font-size: 13px; color: var(--muted);
   }
-  .rel-item .v { font-family: var(--mono); font-size: 13px; font-weight: 500; display: flex; justify-content: space-between; align-items: center; }
-  .rel-item .d { font-size: 12px; color: var(--ink-3); margin-top: 6px; }
-  .rel-item.bad { border-color: #F3C3BE; }
-  .rel-item .n { font-family: var(--mono); font-size: 18px; font-weight: 500; margin-top: 8px; letter-spacing: -0.01em; }
-  .rel-item.bad .n { color: var(--accent); }
-  .rel-item.good .n { color: var(--ok); }
-
-  /* Footer row */
-  .foot {
-    margin-top: 48px;
-    display: flex;
-    justify-content: space-between;
+  .rel-head b { color: var(--ink); font-weight: 600; }
+  .legend { display: flex; gap: 16px; font-size: 12px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend i { width: 8px; height: 8px; border-radius: 2px; display: block; }
+  .rel-chart { padding: 14px 20px 0; }
+  .rel-rows { border-top: 1px solid var(--line); }
+  .rel {
+    display: grid;
+    grid-template-columns: 110px 1fr 110px 90px;
     align-items: center;
-    padding-top: 32px;
-    border-top: 1px solid var(--line);
+    padding: 12px 20px;
+    font-size: 13px;
   }
-  .stats { display: flex; gap: 56px; }
-  .stat .n { font-size: 28px; font-weight: 600; letter-spacing: -0.03em; }
-  .stat .l { font-size: 14px; color: var(--ink-3); margin-top: 4px; }
-  .ctas { display: flex; gap: 12px; }
-  .cta {
-    display: inline-flex; align-items: center; gap: 8px;
-    height: 46px; padding: 0 20px; border-radius: 10px;
-    font-size: 15px; font-weight: 500; text-decoration: none;
+  .rel + .rel { border-top: 1px solid var(--line); }
+  .tag {
+    display: inline-block; padding: 3px 8px; border-radius: 6px;
+    background: #eef0f3; font-size: 12px; color: var(--ink);
   }
-  .cta.primary { background: var(--ink); color: #fff; }
-  .cta.primary:hover { background: #262B33; }
-  .cta.ghost { color: var(--ink); border: 1px solid var(--line); background: var(--surface); }
-  .cta.ghost:hover { border-color: #CFCFC8; }
-  .cta:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .rel .who { color: var(--muted); }
+  .delta { font-weight: 600; text-align: right; }
+  .delta.up { color: #c0353a; }
+  .delta.down { color: var(--green); }
+  .status { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--body); }
+  .status i { width: 7px; height: 7px; border-radius: 50%; display: block; }
 </style>
 </head>
 <body>
-<section class="features" id="features" aria-labelledby="features-title">
+<section class="features" aria-labelledby="features-title">
   <div class="wrap">
-
-    <header class="head">
+    <div class="head">
       <div>
-        <div class="eyebrow"><span class="dot"></span>Features</div>
-        <h2 id="features-title">Find the bug before your users report it. <span>Then fix it in one pass.</span></h2>
+        <span class="kicker"><i></i>Features</span>
+        <h2 id="features-title">Know what broke, why it broke, and which deploy broke it.</h2>
       </div>
-      <p class="lede">One SDK gives your team the alert, the exact line of code, what the user did, and the deploy that caused it. Setup takes five minutes.</p>
-    </header>
+      <p>Your team gets one view of every error in production. Fix bugs in minutes, not after a customer complains.</p>
+    </div>
 
+    <!-- Row 1 -->
     <div class="grid">
-
-      <!-- 1. Real-time alerts -->
-      <article class="card span-7">
-        <div class="copy">
-          <div class="label">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E5483A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
-            Real-time alerts
-          </div>
-          <h3>Know within seconds, not after the support ticket.</h3>
-          <p>New issues, regressions and error spikes reach the right channel in under 10 seconds. Smart grouping and rate thresholds mean your on-call engineer gets one alert, not 4,000.</p>
+      <article class="tile">
+        <div class="tile-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.5a5 5 0 0 0-5 5v3.2L3.5 13.5h13L15 10.7V7.5a5 5 0 0 0-5-5Z" stroke="#0f1419" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 16a2 2 0 0 0 4 0" stroke="#0f1419" stroke-width="1.6" stroke-linecap="round"/><circle cx="15" cy="4.5" r="2.5" fill="#e5484d"/></svg>
         </div>
-        <div class="stage">
+        <h3>Real-time alerts</h3>
+        <p>Get pinged in Slack, PagerDuty, or email seconds after an error spikes. Alerts group duplicate errors, so your on-call engineer gets one message, not five hundred.</p>
+        <div class="visual">
           <div class="panel">
-            <div class="alerts">
-              <div class="alert hot">
-                <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E5483A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div>
-                <div>
-                  <div class="t">TypeError: Cannot read properties of undefined (reading 'id')</div>
-                  <div class="m">checkout/PaymentForm.tsx &middot; 1,284 events &middot; 312 users</div>
-                </div>
-                <div class="when"><span class="pill">Spike +840%</span><br>8s ago</div>
+            <div class="alert hot">
+              <span class="sev" style="background:#e5484d;box-shadow:0 0 0 4px #fdecec"></span>
+              <div>
+                <div class="t mono">TypeError: Cannot read properties of undefined</div>
+                <div class="m">checkout-web &middot; 1,284 events in 5 min &middot; 312 users</div>
               </div>
-              <div class="alert">
-                <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></div>
-                <div>
-                  <div class="t">ChunkLoadError: Loading chunk 412 failed</div>
-                  <div class="m">app/routes/dashboard &middot; regressed in v2.14.0</div>
-                </div>
-                <div class="when"><span class="pill mute">Regression</span><br>4m ago</div>
-              </div>
+              <div class="spark" aria-hidden="true"><b style="height:4px"></b><b style="height:5px"></b><b style="height:4px"></b><b style="height:6px"></b><b style="height:5px"></b><b class="h" style="height:14px"></b><b class="h" style="height:22px"></b><b class="h" style="height:26px"></b></div>
             </div>
-            <div class="routes">
-              Routed to
-              <span class="route"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#3D434D" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></svg>payments-oncall</span>
-              <span class="route"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#3D434D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>PagerDuty</span>
-              <span class="route"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#3D434D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>Linear issue</span>
+            <div class="alert">
+              <span class="sev" style="background:#f2a93b"></span>
+              <div>
+                <div class="t mono">ChunkLoadError: Loading chunk 42 failed</div>
+                <div class="m">dashboard &middot; 86 events in 1 h &middot; 41 users</div>
+              </div>
+              <span class="pill gray">Assigned</span>
+            </div>
+            <div class="alert">
+              <span class="sev" style="background:#2e9e6a"></span>
+              <div>
+                <div class="t mono">NetworkError: 504 on /api/session</div>
+                <div class="m">api-gateway &middot; resolved 12 min ago</div>
+              </div>
+              <span class="pill gray">Resolved</span>
             </div>
           </div>
         </div>
       </article>
 
-      <!-- 2. Stack traces with source maps -->
-      <article class="card span-5">
-        <div class="copy">
-          <div class="label">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E5483A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg>
-            Stack traces with source maps
-          </div>
-          <h3>Your code, not minified noise.</h3>
-          <p>Upload source maps from CI and every frame resolves to the original file, line and function, with the surrounding code and the commit author.</p>
+      <article class="tile">
+        <div class="tile-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7 5 2.5 10 7 15M13 5l4.5 5L13 15" stroke="#0f1419" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </div>
-        <div class="stage">
-          <div class="code" role="img" aria-label="A stack trace resolved to line 42 of PaymentForm.tsx">
-            <div class="bar"><span class="err">TypeError</span><span>PaymentForm.tsx:42</span></div>
-            <div class="frames">
-              <div class="row"><span class="ln">40</span><span><span class="k">const</span> <span class="f">submit</span> = <span class="k">async</span> () =&gt; {</span></div>
-              <div class="row"><span class="ln">41</span><span>&nbsp;&nbsp;<span class="k">const</span> cart = <span class="f">useCart</span>()</span></div>
-              <div class="row hl"><span class="ln">42</span><span>&nbsp;&nbsp;<span class="k">await</span> <span class="f">charge</span>(cart.customer.id)</span></div>
-              <div class="row"><span class="ln">43</span><span>&nbsp;&nbsp;<span class="f">track</span>(<span class="s">'checkout_done'</span>)</span></div>
-              <div class="row"><span class="ln">44</span><span>}</span></div>
+        <h3>Stack traces with source maps</h3>
+        <p>See the exact line in your original source, not minified bundle code. Upload source maps from CI and every frame points to real files.</p>
+        <div class="visual">
+          <div class="panel code mono">
+            <div class="code-top"><span class="err">TypeError</span><span class="src">src/cart/total.ts:18</span></div>
+            <div class="frame">at <span>computeTotal</span> (src/cart/total.ts:18:24)</div>
+            <div class="lines">
+              <div class="ln"><span class="n">16</span><span><span class="k">export function</span> <span class="f">computeTotal</span>(cart) {</span></div>
+              <div class="ln"><span class="n">17</span><span>&nbsp;&nbsp;<span class="k">const</span> items = cart.items;</span></div>
+              <div class="ln bad"><span class="n">18</span><span>&nbsp;&nbsp;<span class="k">return</span> items.<span class="f">reduce</span>((s, i) =&gt; s + i.price.amount, 0);</span></div>
+              <div class="ln"><span class="n">19</span><span>}</span></div>
             </div>
-            <div class="meta"><span>Commit <b>a3f9e12</b></span><span>Author <b>maya</b></span><span>2 days ago</span></div>
           </div>
         </div>
       </article>
+    </div>
 
-      <!-- 3. Session replay -->
-      <article class="card span-5">
-        <div class="copy">
-          <div class="label">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E5483A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m10 9 5 3-5 3z"/></svg>
-            Session replay
-          </div>
-          <h3>See exactly what the user did.</h3>
-          <p>Watch the clicks, network calls and console output that led to the crash. Inputs and text are masked by default, so no personal data leaves the browser.</p>
+    <!-- Row 2 -->
+    <div class="grid row2">
+      <article class="tile">
+        <div class="tile-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2.5" y="4" width="15" height="12" rx="2" stroke="#0f1419" stroke-width="1.6"/><path d="M8.5 7.8v4.4l3.8-2.2-3.8-2.2Z" fill="#0f1419"/></svg>
         </div>
-        <div class="stage">
-          <div class="panel replay" role="img" aria-label="A replay of a user session paused at the moment of an error">
-            <div class="browser">
-              <div class="chrome"><i></i><i></i><i></i><span class="url">app.acme.io/checkout</span></div>
-              <div class="screen">
-                <div class="sk" style="width:46%;height:12px;background:#E3E3DE"></div>
-                <div class="sk" style="width:72%;margin-top:14px"></div>
-                <div class="sk" style="width:60%;margin-top:8px"></div>
-                <div class="sk" style="width:38%;margin-top:8px"></div>
-                <div class="btn-mock">Pay $249.00</div>
-                <div class="click-ring"></div>
-                <svg class="cursor" width="18" height="22" viewBox="0 0 18 22" aria-hidden="true"><path d="M2 2v15l4-3.6 2.7 6 2.8-1.2-2.7-6H14z" fill="#0E1116" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
-                <div class="toast">Uncaught TypeError</div>
-              </div>
+        <h3>Session replay</h3>
+        <p>Watch what the user did right before the error. Clicks, page views, and network calls appear on one timeline, with private fields masked by default.</p>
+        <div class="visual">
+          <div class="panel replay">
+            <div class="screen" aria-hidden="true">
+              <div class="sk" style="width:46%"></div>
+              <div class="sk" style="width:70%;margin-top:12px;background:#eceef2"></div>
+              <div class="sk" style="width:58%;margin-top:8px;background:#eceef2"></div>
+              <div class="toast"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="6" fill="#e5484d"/><path d="M6 3v3.5M6 8.6v.1" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg>Error captured</div>
+              <div class="btnmock"></div>
+              <div class="ring"></div>
+              <svg class="click" width="18" height="22" viewBox="0 0 18 22" aria-hidden="true"><path d="M2 2v15l4-3.5 3 6.5 3-1.4-3-6.4h6Z" fill="#0f1419" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
             </div>
-            <div class="scrub">
+            <div class="controls">
+              <span class="play"><svg width="10" height="12" viewBox="0 0 10 12" aria-hidden="true"><path d="M1 1v10l8-5Z" fill="#fff"/></svg></span>
               <div class="track">
                 <div class="done"></div>
-                <span class="mark" style="left:14%"></span>
-                <span class="mark" style="left:33%"></span>
-                <span class="mark" style="left:52%"></span>
-                <span class="mark e" style="left:71%"></span>
-                <span class="knob"></span>
+                <span class="ev" style="left:14%"></span>
+                <span class="ev" style="left:33%"></span>
+                <span class="ev" style="left:51%"></span>
+                <span class="ev r" style="left:72%"></span>
               </div>
-              <div class="times"><span>00:00</span><span class="e">Error at 01:42</span><span>02:24</span></div>
+              <span class="time mono">0:42 / 0:58</span>
             </div>
           </div>
         </div>
       </article>
 
-      <!-- 4. Release tracking -->
-      <article class="card span-7">
-        <div class="copy">
-          <div class="label">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E5483A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="12" r="3"/><path d="M6 9v6"/><path d="M9 6h3a3 3 0 0 1 3 3v0"/></svg>
-            Release tracking
-          </div>
-          <h3>Tie every error to the deploy that shipped it.</h3>
-          <p>Compare error rates release by release. Spot the bad deploy in the first minutes, see the suspect commits, and decide to roll back with data, not guesses.</p>
+      <article class="tile">
+        <div class="tile-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="5" cy="5" r="2" stroke="#0f1419" stroke-width="1.6"/><circle cx="5" cy="15" r="2" stroke="#0f1419" stroke-width="1.6"/><circle cx="15" cy="9" r="2" stroke="#0f1419" stroke-width="1.6"/><path d="M5 7v6M5 11c0-2 2-2 4-2h4" stroke="#0f1419" stroke-width="1.6" stroke-linecap="round"/></svg>
         </div>
-        <div class="stage">
-          <div class="panel rel">
+        <h3>Release tracking</h3>
+        <p>Tie every error to the commit and deploy that introduced it. Compare error rates release by release, and roll back with evidence, not guesses.</p>
+        <div class="visual">
+          <div class="panel">
             <div class="rel-head">
-              <span class="t">Errors per 1,000 sessions</span>
-              <span class="legend">
-                <span><i class="sw" style="background:#0E1116"></i>Error rate</span>
-                <span><i class="sw" style="background:#E5483A"></i>Deploy</span>
-              </span>
+              <span><b>Errors per release</b> &middot; last 7 days</span>
+              <span class="legend"><span><i style="background:#c3c9d2"></i>Baseline</span><span><i style="background:#e5484d"></i>Regression</span></span>
             </div>
-            <div class="chart">
-              <svg width="100%" height="120" viewBox="0 0 640 120" preserveAspectRatio="none" role="img" aria-label="Error rate rises sharply after release 2.14.0 and falls after 2.14.1">
-                <line x1="0" y1="30" x2="640" y2="30" stroke="#EFEFEA"/>
-                <line x1="0" y1="70" x2="640" y2="70" stroke="#EFEFEA"/>
-                <line x1="0" y1="110" x2="640" y2="110" stroke="#E6E6E1"/>
-                <path d="M0 96 L40 94 L80 97 L120 95 L160 96 L200 93 L240 95 L280 92 L300 60 L330 34 L360 28 L390 31 L420 30 L440 62 L470 90 L510 93 L550 92 L590 94 L640 93 L640 110 L0 110 Z" fill="#E5483A" fill-opacity="0.07"/>
-                <path d="M0 96 L40 94 L80 97 L120 95 L160 96 L200 93 L240 95 L280 92 L300 60 L330 34 L360 28 L390 31 L420 30 L440 62 L470 90 L510 93 L550 92 L590 94 L640 93" fill="none" stroke="#0E1116" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>
-                <line x1="120" y1="6" x2="120" y2="110" stroke="#C9C9C2" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"/>
-                <line x1="282" y1="6" x2="282" y2="110" stroke="#E5483A" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"/>
-                <line x1="432" y1="6" x2="432" y2="110" stroke="#16865A" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"/>
+            <div class="rel-chart">
+              <svg width="100%" height="96" viewBox="0 0 640 96" preserveAspectRatio="none" aria-hidden="true">
+                <line x1="0" y1="95" x2="640" y2="95" stroke="#e4e7ec"/>
+                <g fill="#c3c9d2">
+                  <rect x="8" y="64" width="34" height="31" rx="3"/>
+                  <rect x="60" y="58" width="34" height="37" rx="3"/>
+                  <rect x="112" y="66" width="34" height="29" rx="3"/>
+                  <rect x="164" y="60" width="34" height="35" rx="3"/>
+                  <rect x="216" y="62" width="34" height="33" rx="3"/>
+                  <rect x="268" y="56" width="34" height="39" rx="3"/>
+                </g>
+                <rect x="320" y="12" width="34" height="83" rx="3" fill="#e5484d"/>
+                <line x1="337" y1="0" x2="337" y2="8" stroke="#e5484d" stroke-width="2"/>
+                <g fill="#9fd8bd">
+                  <rect x="372" y="62" width="34" height="33" rx="3"/>
+                  <rect x="424" y="66" width="34" height="29" rx="3"/>
+                  <rect x="476" y="64" width="34" height="31" rx="3"/>
+                  <rect x="528" y="68" width="34" height="27" rx="3"/>
+                  <rect x="580" y="66" width="34" height="29" rx="3"/>
+                </g>
               </svg>
             </div>
-            <div class="rel-list">
-              <div class="rel-item">
-                <div class="v">v2.13.4 <span class="pill mute">Stable</span></div>
-                <div class="n">0.8</div>
-                <div class="d">errors / 1k sessions</div>
+            <div class="rel-rows">
+              <div class="rel">
+                <span><span class="tag mono">v2.14.1</span></span>
+                <span class="who mono">a3f9c2e &middot; fix null cart</span>
+                <span class="status"><i style="background:#2e9e6a"></i>Healthy</span>
+                <span class="delta down">&minus;94%</span>
               </div>
-              <div class="rel-item bad">
-                <div class="v">v2.14.0 <span class="pill">Rolled back</span></div>
-                <div class="n">6.1</div>
-                <div class="d">3 suspect commits</div>
-              </div>
-              <div class="rel-item good">
-                <div class="v">v2.14.1 <span class="pill ok">Healthy</span></div>
-                <div class="n">0.7</div>
-                <div class="d">99.93% crash-free</div>
+              <div class="rel">
+                <span><span class="tag mono">v2.14.0</span></span>
+                <span class="who mono">7be01d4 &middot; new checkout</span>
+                <span class="status"><i style="background:#e5484d"></i>Regressed</span>
+                <span class="delta up">+412%</span>
               </div>
             </div>
           </div>
         </div>
       </article>
-
     </div>
-
-    <div class="foot">
-      <div class="stats">
-        <div class="stat"><div class="n">&lt;10s</div><div class="l">From exception to alert</div></div>
-        <div class="stat"><div class="n">5 min</div><div class="l">To install the SDK</div></div>
-        <div class="stat"><div class="n">30+</div><div class="l">Frameworks supported</div></div>
-      </div>
-      <div class="ctas">
-        <a class="cta ghost" href="#docs">Read the docs</a>
-        <a class="cta primary" href="#signup">Start free
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-        </a>
-      </div>
-    </div>
-
   </div>
 </section>
 </body>

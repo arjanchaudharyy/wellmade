@@ -5,406 +5,420 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Today</title>
 <style>
-  /* System: Geist only, weights 400/500/600, scale 12/14/16/20/26/34.
-     Warm neutral base, one green accent, 4px spacing, radius 12 (cards) and 8 (small). */
-  :root {
-    --font: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+/*
+  System
+  Type: Inter only. Weights 400, 500, 600. Steps 12, 14, 16, 20, 34.
+  Color: warm neutral base, one forest green accent for done and for the main action.
+  Space: 4px base, steps 4 to 48. Shape: one 12px radius, 8px on check boxes, circles only for day marks.
+  Surface: 1px borders, no shadows. Motion: short color fades only, off for reduced motion.
+*/
+:root {
+  color-scheme: light;
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
-    --bg: #F6F6F3;
-    --surface: #FFFFFF;
-    --line: #E4E3DE;
-    --ink: #1B1B19;
-    --ink-2: #5B5A55;
-    --ink-3: #9A9993;
-    --accent: #2D6A4F;
-    --accent-ink: #FFFFFF;
-    --accent-soft: #E3EEE7;
+  --bg: #F6F5F1;
+  --surface: #FFFFFF;
+  --ink: #1B1A17;
+  --ink-2: #5C5950;
+  --line: #E3E1DA;
+  --line-strong: #C9C6BC;
+  --accent: #2D6A4B;
+  --accent-ink: #FFFFFF;
+  --accent-soft: #E3EDE7;
 
-    --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;
-    --r-sm: 8px; --r: 12px;
+  --t-12: 12px;
+  --t-14: 14px;
+  --t-16: 16px;
+  --t-20: 20px;
+  --t-34: 34px;
 
-    --t12: 12px; --t14: 14px; --t16: 16px; --t20: 20px; --t26: 26px; --t34: 34px;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #121211;
-      --surface: #1C1C1A;
-      --line: #2C2C29;
-      --ink: #F2F2EE;
-      --ink-2: #A8A7A1;
-      --ink-3: #6E6D68;
-      --accent: #5DB58A;
-      --accent-ink: #0E1F16;
-      --accent-soft: #1E3328;
-    }
-  }
+  --s-4: 4px;
+  --s-8: 8px;
+  --s-12: 12px;
+  --s-16: 16px;
+  --s-24: 24px;
+  --s-32: 32px;
+  --s-48: 48px;
 
-  * { box-sizing: border-box; }
-  html, body { margin: 0; }
-  body {
-    min-height: 100vh;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: var(--font);
-    font-size: var(--t16);
-    line-height: 1.5;
-    -webkit-font-smoothing: antialiased;
-    font-feature-settings: "tnum" 1;
-  }
-  h1, h2, p, ul { margin: 0; padding: 0; }
-  ul { list-style: none; }
-  button { font: inherit; color: inherit; }
+  --r: 12px;
+  --r-sm: 8px;
+  --hit: 44px;
+  --ease: 160ms ease-out;
+}
 
-  .screen {
-    max-width: 430px;
-    margin: 0 auto;
-    padding: var(--s6) var(--s4) calc(96px + env(safe-area-inset-bottom));
-  }
+* { box-sizing: border-box; }
 
-  /* Header */
-  .top {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: var(--s3);
-    margin-bottom: var(--s5);
-  }
-  .day {
-    font-size: var(--t14);
-    font-weight: 500;
-    color: var(--ink-2);
-  }
-  h1 {
-    font-size: var(--t34);
-    line-height: 1.05;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    margin-top: var(--s1);
-  }
-  .icon-btn {
-    width: 44px; height: 44px;
-    display: grid; place-items: center;
-    border: 1px solid var(--line);
-    border-radius: var(--r);
-    background: var(--surface);
-    cursor: pointer;
-    flex: none;
-  }
-  .icon-btn svg { width: 20px; height: 20px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--t-16);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
 
-  /* Streak card */
-  .streak {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--r);
-    padding: var(--s4);
-    margin-bottom: var(--s6);
-  }
-  .streak-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: var(--s3);
-  }
-  .streak-count {
-    display: flex;
-    align-items: baseline;
-    gap: var(--s2);
-  }
-  .streak-count strong {
-    font-size: var(--t34);
-    line-height: 1;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-  }
-  .streak-count span { font-size: var(--t16); font-weight: 500; }
-  .best { font-size: var(--t14); color: var(--ink-2); }
+h1, h2, p, ul, ol { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+button, input { font: inherit; color: inherit; }
 
-  .week {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: var(--s2);
-    margin: var(--s4) 0 var(--s3);
-  }
-  .wd {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: var(--s1);
-  }
-  .wd-label { font-size: var(--t12); color: var(--ink-2); font-weight: 500; }
-  .wd-mark {
-    width: 32px; height: 32px;
-    border-radius: var(--r-sm);
-    display: grid; place-items: center;
-    font-size: var(--t12);
-    font-weight: 500;
-    color: var(--ink-3);
-    border: 1px dashed var(--line);
-  }
-  .wd.done .wd-mark {
-    background: var(--accent);
-    border: 1px solid var(--accent);
-    color: var(--accent-ink);
-  }
-  .wd.done .wd-mark svg { width: 14px; height: 14px; }
-  .wd.is-today .wd-label { color: var(--ink); font-weight: 600; }
-  .wd.is-today .wd-mark {
-    border: 1.5px solid var(--accent);
-    background: var(--accent-soft);
-    color: var(--ink);
-  }
-  .streak-note { font-size: var(--t14); color: var(--ink-2); }
-  .streak-note .when-done { display: none; }
+.screen {
+  min-height: 844px;
+  max-width: 390px;
+  margin: 0 auto;
+  padding: var(--s-32) var(--s-24) var(--s-24);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-24);
+}
 
-  /* Today list */
-  .today {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    grid-template-areas: "title count" "list list";
-    align-items: baseline;
-    row-gap: var(--s3);
-    counter-reset: done;
-  }
-  .today h2 {
-    grid-area: title;
-    font-size: var(--t20);
-    font-weight: 600;
-    letter-spacing: -0.01em;
-  }
-  .count {
-    grid-area: count;
-    font-size: var(--t14);
-    color: var(--ink-2);
-  }
-  .count::before { content: counter(done) " of 5 done"; }
-  .list {
-    grid-area: list;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--r);
-    overflow: hidden;
-  }
-  .list li + li { border-top: 1px solid var(--line); }
+/* Header */
+.date {
+  font-size: var(--t-14);
+  font-weight: 500;
+  color: var(--ink-2);
+}
+h1 {
+  font-size: var(--t-34);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-top: var(--s-4);
+}
 
-  .habit {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: var(--s3);
-    min-height: 64px;
-    padding: var(--s3) var(--s4);
-    cursor: pointer;
-  }
-  .habit input {
-    position: absolute;
-    inset: 0;
-    width: 100%; height: 100%;
-    margin: 0;
-    opacity: 0;
-    cursor: pointer;
-  }
-  .habit input:checked { counter-increment: done; }
-  .habit-text { flex: 1; min-width: 0; }
-  .habit-name {
-    display: block;
-    font-size: var(--t16);
-    font-weight: 500;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  .habit-meta {
-    display: block;
-    font-size: var(--t14);
-    color: var(--ink-2);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  .box {
-    flex: none;
-    width: 28px; height: 28px;
-    border-radius: var(--r-sm);
-    border: 1.5px solid var(--ink-3);
-    display: grid; place-items: center;
-    transition: background-color 150ms ease-out, border-color 150ms ease-out;
-  }
-  .box svg { width: 16px; height: 16px; opacity: 0; transition: opacity 150ms ease-out; }
-  .habit input:checked ~ .box {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--accent-ink);
-  }
-  .habit input:checked ~ .box svg { opacity: 1; }
-  .habit:has(input:checked) .habit-name {
-    color: var(--ink-2);
-    text-decoration: line-through;
-    text-decoration-thickness: 1px;
-  }
-  .habit:has(input:focus-visible) {
-    outline: 2px solid var(--accent);
-    outline-offset: -2px;
-  }
+/* Streak */
+.streak {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: var(--s-16);
+}
+.streak-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s-16);
+}
+.label {
+  font-size: var(--t-14);
+  font-weight: 500;
+  color: var(--ink-2);
+}
+.streak-num {
+  font-size: var(--t-20);
+  font-weight: 500;
+  line-height: 1.1;
+  margin-top: var(--s-4);
+}
+.streak-num .n {
+  font-size: var(--t-34);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.best {
+  font-size: var(--t-14);
+  color: var(--ink-2);
+  text-align: right;
+}
+.best strong { color: var(--ink); font-weight: 600; }
 
-  /* All done: swap the streak note and show a confirmation */
-  .all-done {
-    grid-column: 1 / -1;
-    display: none;
-    font-size: var(--t14);
-    color: var(--ink-2);
-  }
-  .screen:not(:has(.habit input:not(:checked))) .all-done { display: block; }
-  .screen:not(:has(.habit input:not(:checked))) .streak-note .when-open { display: none; }
-  .screen:not(:has(.habit input:not(:checked))) .streak-note .when-done { display: inline; }
-  .screen:not(:has(.habit input:not(:checked))) .wd.is-today .wd-mark {
-    background: var(--accent); color: var(--accent-ink); border-color: var(--accent);
-  }
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-top: var(--s-16);
+  padding-top: var(--s-16);
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+.day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-4);
+}
+.day .d {
+  font-size: var(--t-12);
+  font-weight: 500;
+  color: var(--ink-2);
+}
+.day .num {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: var(--t-14);
+  font-weight: 500;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.day.done .num {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.day.today .num {
+  box-shadow: inset 0 0 0 2px var(--accent);
+  color: var(--ink);
+  font-weight: 600;
+}
+.day.today .d { color: var(--ink); }
 
-  /* Add habit */
-  .dock {
-    position: fixed;
-    left: 0; right: 0; bottom: 0;
-    padding: var(--s3) var(--s4) calc(var(--s4) + env(safe-area-inset-bottom));
-    background: color-mix(in srgb, var(--bg) 88%, transparent);
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
-    border-top: 1px solid var(--line);
-  }
-  .add {
-    width: 100%;
-    max-width: 398px;
-    margin: 0 auto;
-    min-height: 52px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--s2);
-    border: 0;
-    border-radius: var(--r);
-    background: var(--ink);
-    color: var(--bg);
-    font-size: var(--t16);
-    font-weight: 500;
-    cursor: pointer;
-  }
-  .add svg { width: 18px; height: 18px; }
-  .add:focus-visible, .icon-btn:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
+.hint {
+  margin-top: var(--s-12);
+  font-size: var(--t-14);
+  color: var(--ink-2);
+}
 
-  @media (prefers-reduced-motion: reduce) {
-    * { transition: none !important; }
-  }
+/* Habits */
+.habits {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "title count"
+    "bar bar"
+    "list list";
+  align-items: baseline;
+  row-gap: var(--s-12);
+  counter-reset: done;
+}
+.habits h2 {
+  grid-area: title;
+  font-size: var(--t-20);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.count {
+  grid-area: count;
+  font-size: var(--t-14);
+  font-weight: 500;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.count::before { content: counter(done) " of 6 done"; }
+
+.bar {
+  grid-area: bar;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--s-4);
+}
+.bar span {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--line);
+  transition: background-color var(--ease);
+}
+.habits:has(#h1:checked) .bar span:nth-child(1),
+.habits:has(#h2:checked) .bar span:nth-child(2),
+.habits:has(#h3:checked) .bar span:nth-child(3),
+.habits:has(#h4:checked) .bar span:nth-child(4),
+.habits:has(#h5:checked) .bar span:nth-child(5),
+.habits:has(#h6:checked) .bar span:nth-child(6) {
+  background: var(--accent);
+}
+
+.list {
+  grid-area: list;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  overflow: hidden;
+}
+.list li + li { border-top: 1px solid var(--line); }
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--s-12);
+  min-height: 52px;
+  padding: var(--s-4) var(--s-16);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.row input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.box {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--r-sm);
+  border: 1.5px solid var(--line-strong);
+  display: grid;
+  place-items: center;
+  color: var(--accent-ink);
+  transition: background-color var(--ease), border-color var(--ease);
+}
+.box svg { opacity: 0; transition: opacity var(--ease); }
+.row input:checked + .box {
+  background: var(--accent);
+  border-color: var(--accent);
+  counter-increment: done;
+}
+.row input:checked + .box svg { opacity: 1; }
+.row input:focus-visible + .box {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.name {
+  font-size: var(--t-16);
+  font-weight: 500;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.meta {
+  font-size: var(--t-14);
+  color: var(--ink-2);
+  line-height: 1.4;
+}
+.row input:checked ~ .text .name { color: var(--ink-2); }
+
+/* Add */
+.add {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-8);
+  width: 100%;
+  min-height: 52px;
+  padding: var(--s-12) var(--s-16);
+  border: 0;
+  border-radius: var(--r);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: var(--t-16);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--ease);
+}
+.add:hover { background: color-mix(in srgb, var(--accent) 88%, var(--ink)); }
+.add:active { background: color-mix(in srgb, var(--accent) 80%, var(--ink)); }
+.add:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
 </style>
 </head>
 <body>
 <main class="screen">
 
-  <header class="top">
-    <div>
-      <p class="day">Wednesday</p>
-      <h1>2 December</h1>
-    </div>
-    <button class="icon-btn" type="button" aria-label="Settings">
-      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
-        <path d="M3 6h8M15 6h2M3 14h2M9 14h8"/>
-        <circle cx="13" cy="6" r="2"/>
-        <circle cx="7" cy="14" r="2"/>
-      </svg>
-    </button>
+  <header>
+    <p class="date"><time datetime="2026-12-02">Wednesday, December 2</time></p>
+    <h1>Today</h1>
   </header>
 
-  <section class="streak" aria-label="Streak">
+  <section class="streak" aria-labelledby="streak-label">
     <div class="streak-head">
-      <p class="streak-count"><strong>12</strong><span>day streak</span></p>
-      <p class="best">Best: 19</p>
+      <div>
+        <h2 class="label" id="streak-label">Current streak</h2>
+        <p class="streak-num"><span class="n">12</span> days</p>
+      </div>
+      <p class="best">Best <strong>21 days</strong></p>
     </div>
 
-    <ol class="week" style="list-style:none;padding:0" aria-label="This week">
-      <li class="wd done"><span class="wd-label">M</span><span class="wd-mark" aria-label="Monday, all done"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span></li>
-      <li class="wd done"><span class="wd-label">T</span><span class="wd-mark" aria-label="Tuesday, all done"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span></li>
-      <li class="wd is-today"><span class="wd-label">W</span><span class="wd-mark" aria-label="Today">2</span></li>
-      <li class="wd"><span class="wd-label">T</span><span class="wd-mark">3</span></li>
-      <li class="wd"><span class="wd-label">F</span><span class="wd-mark">4</span></li>
-      <li class="wd"><span class="wd-label">S</span><span class="wd-mark">5</span></li>
-      <li class="wd"><span class="wd-label">S</span><span class="wd-mark">6</span></li>
+    <ol class="week" aria-label="This week">
+      <li class="day done" aria-label="Monday, November 30: all done">
+        <span class="d" aria-hidden="true">M</span><span class="num" aria-hidden="true">30</span>
+      </li>
+      <li class="day done" aria-label="Tuesday, December 1: all done">
+        <span class="d" aria-hidden="true">T</span><span class="num" aria-hidden="true">1</span>
+      </li>
+      <li class="day today" aria-label="Wednesday, December 2: today, in progress" aria-current="date">
+        <span class="d" aria-hidden="true">W</span><span class="num" aria-hidden="true">2</span>
+      </li>
+      <li class="day" aria-label="Thursday, December 3">
+        <span class="d" aria-hidden="true">T</span><span class="num" aria-hidden="true">3</span>
+      </li>
+      <li class="day" aria-label="Friday, December 4">
+        <span class="d" aria-hidden="true">F</span><span class="num" aria-hidden="true">4</span>
+      </li>
+      <li class="day" aria-label="Saturday, December 5">
+        <span class="d" aria-hidden="true">S</span><span class="num" aria-hidden="true">5</span>
+      </li>
+      <li class="day" aria-label="Sunday, December 6">
+        <span class="d" aria-hidden="true">S</span><span class="num" aria-hidden="true">6</span>
+      </li>
     </ol>
 
-    <p class="streak-note">
-      <span class="when-open">Finish today's habits to make it 13.</span>
-      <span class="when-done">Today counts. That's 13 days.</span>
-    </p>
+    <p class="hint">Finish today's habits to make it 13.</p>
   </section>
 
-  <section class="today" aria-labelledby="today-title">
-    <h2 id="today-title">Today</h2>
+  <section class="habits" aria-labelledby="habits-title">
+    <h2 id="habits-title">Habits</h2>
 
     <ul class="list">
       <li>
-        <label class="habit">
-          <span class="habit-text">
-            <span class="habit-name">Meditate</span>
-            <span class="habit-meta">10 minutes, after waking up</span>
-          </span>
-          <input type="checkbox" checked>
-          <span class="box" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></span>
+        <label class="row" for="h1">
+          <input type="checkbox" id="h1" checked>
+          <span class="box" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7.4 5.8 10 11 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="text"><span class="name">Drink a glass of water</span><span class="meta">When you wake up</span></span>
         </label>
       </li>
       <li>
-        <label class="habit">
-          <span class="habit-text">
-            <span class="habit-name">Drink water</span>
-            <span class="habit-meta">8 glasses through the day</span>
-          </span>
-          <input type="checkbox" checked>
-          <span class="box" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></span>
+        <label class="row" for="h2">
+          <input type="checkbox" id="h2" checked>
+          <span class="box" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7.4 5.8 10 11 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="text"><span class="name">Stretch for 10 minutes</span><span class="meta">Before breakfast</span></span>
         </label>
       </li>
       <li>
-        <label class="habit">
-          <span class="habit-text">
-            <span class="habit-name">Read</span>
-            <span class="habit-meta">20 pages, at lunch</span>
-          </span>
-          <input type="checkbox" checked>
-          <span class="box" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></span>
+        <label class="row" for="h3">
+          <input type="checkbox" id="h3" checked>
+          <span class="box" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7.4 5.8 10 11 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="text"><span class="name">Read 20 pages</span><span class="meta">On the commute</span></span>
         </label>
       </li>
       <li>
-        <label class="habit">
-          <span class="habit-text">
-            <span class="habit-name">Walk</span>
-            <span class="habit-meta">6,000 steps, before dinner</span>
-          </span>
-          <input type="checkbox">
-          <span class="box" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></span>
+        <label class="row" for="h4">
+          <input type="checkbox" id="h4">
+          <span class="box" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7.4 5.8 10 11 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="text"><span class="name">Walk for 30 minutes</span><span class="meta">After lunch</span></span>
         </label>
       </li>
       <li>
-        <label class="habit">
-          <span class="habit-text">
-            <span class="habit-name">Journal</span>
-            <span class="habit-meta">3 lines, before bed</span>
-          </span>
-          <input type="checkbox">
-          <span class="box" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></span>
+        <label class="row" for="h5">
+          <input type="checkbox" id="h5">
+          <span class="box" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7.4 5.8 10 11 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="text"><span class="name">Meditate for 10 minutes</span><span class="meta">After work</span></span>
+        </label>
+      </li>
+      <li>
+        <label class="row" for="h6">
+          <input type="checkbox" id="h6">
+          <span class="box" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7.4 5.8 10 11 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="text"><span class="name">Phone in another room</span><span class="meta">By 10 pm</span></span>
         </label>
       </li>
     </ul>
 
     <p class="count" aria-live="polite"></p>
-    <p class="all-done">All five done. See you tomorrow.</p>
+    <div class="bar" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
   </section>
 
-</main>
-
-<div class="dock">
   <button class="add" type="button">
-    <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M9 3.5v11M3.5 9h11"/></svg>
-    New habit
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    Add a habit
   </button>
-</div>
+
+</main>
 </body>
 </html>
