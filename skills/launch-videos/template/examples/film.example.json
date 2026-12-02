@@ -1,0 +1,20 @@
+{
+ "name": "Acme",
+ "wordmark": false,
+ "scenes": [
+  {"type": "hook", "line1": "Your first line here", "line2": "the sharp part.", "highlight": "sharp part."},
+  {"type": "list", "title": "A heading from the site", "rows": [
+    {"label": "Row one", "icon": "user", "detail": "a short detail", "chip": "Tag"},
+    {"label": "Row two", "icon": "globe", "detail": "a short detail", "chip": "Tag"},
+    {"label": "Row three", "icon": "code", "detail": "a short detail", "chip": "Tag"}],
+   "caption": "One line that ties the rows together."},
+  {"type": "slate", "line": "The promise from the hero.", "select": "the hero."},
+  {"type": "scale", "title": "A heading for the steps.", "steps": ["Step one", "Step two", "Step three", "Step four"],
+   "marker": "Item {n}", "caption": "One plain sentence under the steps.", "tag": "Label"},
+  {"type": "verdicts", "title": "A heading for the outcome.", "rows": [
+    {"icon": "check", "label": "The good case", "detail": "why", "verdict": "Yes", "pass": true},
+    {"icon": "cross", "label": "The bad case", "detail": "why", "verdict": "No", "pass": false}]},
+  {"type": "statement", "line1": "A closing line", "line2": "in two parts."},
+  {"type": "end", "button": "The site's main button", "note": "The small reassurance line."}
+ ]
+}

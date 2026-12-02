@@ -1,11 +1,23 @@
 ---
 name: launch-videos
-description: Plan, script, build, score, and audit a product launch video that people actually watch, in one of two proven styles: archive cinematic (public-domain footage, narration, a ticking score) or clean motion graphics (kinetic type, product UI, no footage). Load when someone asks for a launch video, launch film, demo video, product trailer, teaser, or a video for X, LinkedIn, or a launch post, or when a draft video feels slow, noisy, generic, or "AI-made". Covers the proposal, the script, both visual styles, motion principles, sound design, the render pipeline, and a frame-by-frame quality audit.
+description: Plan, script, build, score, and audit a product launch video that people actually watch, in one of two proven styles: archive cinematic (public-domain footage, narration, a ticking score) or clean motion graphics (kinetic type, product UI, no footage). Includes a starter project that turns a website URL into a 20 to 25 s motion film in that site's own colors, font, logo, and words. Load when someone asks for a launch video, launch film, demo video, product trailer, teaser, or a video for X, LinkedIn, or a launch post, when they paste a website link and want a video for it, or when a draft video feels slow, noisy, generic, or "AI-made". Covers the proposal, the script, both visual styles, motion principles, sound design, the render pipeline, and a frame-by-frame quality audit.
 ---
 
 # Launch videos
 
 A launch video has one job: make a stranger stop scrolling, understand what you built, and want it, in about a minute. Most AI-made launch videos fail the same ways. The first three seconds are a slow logo. The sound is a stock loop with an effect on every cut. Text overlaps during motion. The product never appears, or appears as a fake mockup. This skill is the method that avoids all of that, learned from many iterations of real launch films.
+
+## Fast path: the user gives a website link
+
+If the user gives a URL and wants a launch video, use the motion-graphics style and the starter project:
+
+1. Read `references/from-a-website.md`. It explains how to take the brand (accent color, font, logo) and the copy from the site.
+2. Follow `template/README.md`. It runs from URL to MP4: extract the brand, write the scene file, make or measure the music, plan the beats, render, mix, and export.
+3. Audit with `references/quality-checklist.md` before anyone sees it.
+
+The film is one canvas with a camera that flies between boards, the brand's single font, the accent color on the slates, a music drop on the logo, and synthesized sound effects. The words come only from the site.
+
+## Two styles
 
 There are two styles. Pick one before you do anything else.
 
@@ -15,9 +27,9 @@ There are two styles. Pick one before you do anything else.
 | Pictures | Black and white public-domain archive footage, intercut with dark product diagrams | Kinetic type, big numbers, real product UI, flat brand-color slates |
 | Voice | Narration carries the story | Optional. Often none, or a few lines |
 | Sound | One cinematic score with a drop on the moment of change | A modern track or pure sound design, tight to the beat |
-| Length | 55 to 70 s | 30 to 40 s |
+| Length | 55 to 70 s | 20 to 40 s |
 | Use for | Company launches, a mission, "why this exists", a big category story | A feature, a tool, a free product, a demo |
-| Example | [`archive-cinematic-example.mp4`](../../assets/launch-videos/archive-cinematic-example.mp4) | [`motion-graphics-example.mp4`](../../assets/launch-videos/motion-graphics-example.mp4) |
+| Example | [`archive-cinematic-example.mp4`](../../assets/launch-videos/archive-cinematic-example.mp4) | [`motion-graphics-example.mp4`](../../assets/launch-videos/motion-graphics-example.mp4), [`motion-graphics-short-example.mp4`](../../assets/launch-videos/motion-graphics-short-example.mp4) |
 
 Read the style guide for the one you pick:
 - `references/style-archive-cinematic.md`
@@ -45,6 +57,7 @@ Read the style guide for the one you pick:
 - **Never show the same thing twice.** If a number is on screen as big type, do not also caption it. If a clip is used once, do not reuse it.
 - **No text overlaps during motion.** Old scene out, new scene in. Hide captions in the instant of a scene change.
 - **Ease every move.** No camera move starts or stops at full speed. Anticipate, move, settle.
+- **Port what the team approved.** If a reference film exists, copy its font, camera, and sound kit first, then change the content. Rebuilding from scratch loses what made it work.
 - **Match the ambition to the length.** A 35 s motion piece is simple and fast. A 66 s film can breathe. Do not shorten a film the team wants at one minute; do not pad a short one.
 - **Rights are real.** Use only music you have a license for, footage that is public domain or yours, and voices you are allowed to use. A commercial film score gets your post muted and your repo taken down.
 
@@ -52,7 +65,9 @@ Read the style guide for the one you pick:
 
 - `references/proposal-and-script.md`: the brief, the reference breakdown, the script, the beat sheet.
 - `references/style-archive-cinematic.md`: footage, narration, captions, the ticking score, the structure.
-- `references/style-motion-graphics.md`: kinetic type, product UI, slates, transitions, the neat look.
+- `references/style-motion-graphics.md`: kinetic type, product UI, slates, the canvas camera, the sound map.
+- `references/from-a-website.md`: brand and copy from a URL, scene choice, and the audit for a film made from a site.
+- `template/`: the starter Remotion project for the motion-graphics style, driven by `brand.json` and `film.json`.
 - `references/motion-principles.md`: easing, camera, reveals, numbers, transitions, safe area.
 - `references/sound-design.md`: voice, music, effects, the mix, loudness targets.
 - `references/pipeline.md`: code-driven rendering, timing from timestamps, muxing, export settings.

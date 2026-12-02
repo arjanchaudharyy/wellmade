@@ -1,0 +1,13 @@
+# generated per film: keep the template clean
+node_modules/
+out/
+brand.json
+film.json
+track.json
+src/plan.json
+public/logo.*
+public/fonts/
+music/
+sfx/
+*.mp4
+*.wav

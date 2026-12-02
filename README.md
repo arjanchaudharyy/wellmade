@@ -114,6 +114,8 @@ Every prompt, the generated source, the raw renders, and the render scripts are 
 
 The `launch-videos` skill covers two styles, each built from real launch films. Click a frame to watch.
 
+Give it a website link and it makes the short style in that site's colors, font, logo, and words, using the starter project in [`skills/launch-videos/template/`](skills/launch-videos/template/).
+
 <table>
 <tr>
 <td width="33%" valign="top">
@@ -128,8 +130,8 @@ The `launch-videos` skill covers two styles, each built from real launch films. 
 </td>
 <td width="33%" valign="top">
 <a href="assets/launch-videos/motion-graphics-short-example.mp4"><img src="assets/launch-videos/poster-motion-graphics-short.png" alt="Short motion graphics example: a score scale with Allow, Restrict, Challenge, Block"></a>
-<br><b>Motion graphics, short</b> · 23 s
-<br>Built with this skill end to end. One font, white and brand-blue scenes, UI sized for a phone, sound effects synced to an original track.
+<br><b>Motion graphics, short</b> · 24 s
+<br>One canvas, one camera, no cuts. The brand's font and color, a drop on the logo, sound synced to an original track. The skill's starter project makes this style from any website link.
 </td>
 </tr>
 </table>
