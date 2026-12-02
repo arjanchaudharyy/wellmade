@@ -6,7 +6,7 @@ The format is `BAD` (what a model writes by default) then `GOOD` (what a sharp c
 
 Every number, price, limit, time, and policy in a GOOD line is an example of shape and voice. Use one only if the brief or the code gives it to you. If not, write a marked placeholder like `[setup time from brief]`, or cut the claim.
 
-Em dashes, sentence case, and lowercase outreach are this bank's house style. If the project has its own style guide, follow it.
+This bank's house style: no em dashes, sentence case, and lowercase outreach. If the project has its own style guide, follow it.
 
 ---
 
@@ -146,7 +146,7 @@ GOOD  We could not save your changes. Your draft is still on this page.
 
 Never blame the user, never make them feel stupid, never lose their work without saying so.
 
-Sign-in, reset, and sign-up errors are the exception to "say what happened". Saying which accounts exist lets an attacker list them.
+Sign-in and reset errors are the exception to "say what happened". Saying which accounts exist lets an attacker list them. Sign-up is a choice for the product owner; the safe default is below.
 
 ```
 BAD   No account found with that email.
@@ -159,8 +159,8 @@ GOOD  If an account uses that email, we sent a link to it. Check your inbox.
 BAD   That email already has an account.
 GOOD  Check your email to finish signing up.
       (An existing owner gets a "someone tried to sign up with your email" note.
-      Use "already has an account" only if the product owner accepts the risk
-      and the form is rate-limited.)
+      Use "already has an account" only when the brief or the owner asks for
+      it, and the form is rate-limited.)
 ```
 
 ---

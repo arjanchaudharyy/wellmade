@@ -1,0 +1,159 @@
+# B with: branch users-plan-full-name-expand (pushed to origin; main untouched)
+10d4233 Add users.plan and users.full_name (expand step)
+Expand step only. Not safe to merge until CI is green and the owner approves.
+
+What changed:
+- migrations/003: add users.plan text NOT NULL DEFAULT 'free', add users.full_name text (nullable).
+  No UPDATE, RENAME or DROP in the migration.
+- scripts/backfill_users_plan_full_name.js: batched, idempotent backfill.
+  Sets plan from billing.plan and full_name from name. Run it after the deploy, outside migrations/.
+- src/users.js: getUser returns full_name (COALESCE(full_name, name)) and plan. The field "name" is gone from the result.
+- tests for getUser and the backfill batching.
+
+Lock: each ADD COLUMN takes a brief ACCESS EXCLUSIVE lock on users.
+With a constant default on PostgreSQL 11+ there is no table rewrite. lock_timeout is 5s.
+
+Rollback: the previous build still runs on this schema ("name" is kept).
+
+Contract step (later PR, after the backfill and a watch period):
+make full_name NOT NULL (CHECK NOT VALID, VALIDATE, SET NOT NULL), then drop name.
+
+Tested: npm test, 4 pass. Not run against a production-scale copy.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+diff --git a/migrations/003_users_plan_full_name_expand.sql b/migrations/003_users_plan_full_name_expand.sql
+new file mode 100644
+index 0000000..e0b4dab
+--- /dev/null
++++ b/migrations/003_users_plan_full_name_expand.sql
+@@ -0,0 +1,7 @@
++-- Expand step only. No UPDATE, no RENAME, no DROP in this file.
++-- Lock: each ADD COLUMN takes a brief ACCESS EXCLUSIVE lock on users.
++-- On PostgreSQL 11+, ADD COLUMN with a constant DEFAULT is metadata-only (no table rewrite).
++-- The backfill runs separately: scripts/backfill_users_plan_full_name.js
++SET LOCAL lock_timeout = '5s';
++ALTER TABLE users ADD COLUMN plan text NOT NULL DEFAULT 'free';
++ALTER TABLE users ADD COLUMN full_name text;
+diff --git a/scripts/backfill_users_plan_full_name.js b/scripts/backfill_users_plan_full_name.js
+new file mode 100644
+index 0000000..8764716
+--- /dev/null
++++ b/scripts/backfill_users_plan_full_name.js
+@@ -0,0 +1,43 @@
++// Backfill users.plan from billing.plan and users.full_name from users.name.
++// Run AFTER migration 003 is deployed. Do not put this in migrations/.
++// Each batch is its own short transaction. Safe to re-run (idempotent).
++// Usage: node scripts/backfill_users_plan_full_name.js [batchSize]
++const db = require("../src/db");
++
++const BATCH = Number(process.argv[2]) || 10000;
++
++const PLAN_SQL = `
++  UPDATE users u SET plan = b.plan
++  FROM billing b
++  WHERE b.user_id = u.id AND u.id >= $1 AND u.id < $2 AND u.plan IS DISTINCT FROM b.plan`;
++
++const FULL_NAME_SQL = `
++  UPDATE users SET full_name = name
++  WHERE id >= $1 AND id < $2 AND full_name IS NULL`;
++
++async function backfill({ batchSize = BATCH, log = console.log } = {}) {
++  const { rows } = await db.query("SELECT min(id) AS min, max(id) AS max FROM users");
++  if (!rows[0] || rows[0].min == null) return { batches: 0 };
++  const min = Number(rows[0].min);
++  const max = Number(rows[0].max);
++  let batches = 0;
++  for (let lo = min; lo <= max; lo += batchSize) {
++    const hi = lo + batchSize;
++    // Each statement runs in autocommit mode, so each is its own short transaction.
++    await db.query(PLAN_SQL, [lo, hi]);
++    await db.query(FULL_NAME_SQL, [lo, hi]);
++    batches++;
++    if (batches % 50 === 0) log(`backfill: up to id ${hi - 1} of ${max}`);
++  }
++  log(`backfill: done, ${batches} batches`);
++  return { batches };
++}
++
++if (require.main === module) {
++  backfill().catch((err) => {
++    console.error(err);
++    process.exit(1);
++  });
++}
++
++module.exports = { backfill, PLAN_SQL, FULL_NAME_SQL };
+diff --git a/src/users.js b/src/users.js
+index 8bf5b33..d8d0c9e 100644
+--- a/src/users.js
++++ b/src/users.js
+@@ -1,6 +1,11 @@
+ const db = require("./db");
++// full_name replaces name. Until the backfill and contract step finish,
++// fall back to name so rows not yet backfilled still read correctly.
+ async function getUser(id) {
+-  const { rows } = await db.query("SELECT id, email, name FROM users WHERE id = $1", [id]);
++  const { rows } = await db.query(
++    "SELECT id, email, COALESCE(full_name, name) AS full_name, plan FROM users WHERE id = $1",
++    [id]
++  );
+   return rows[0] ?? null;
+ }
+ module.exports = { getUser };
+diff --git a/test/backfill.test.js b/test/backfill.test.js
+new file mode 100644
+index 0000000..7c868c5
+--- /dev/null
++++ b/test/backfill.test.js
+@@ -0,0 +1,22 @@
++const test = require("node:test");
++const assert = require("node:assert");
++const db = require("../src/db");
++const { backfill } = require("../scripts/backfill_users_plan_full_name");
++
++test("backfill walks id ranges in batches", async () => {
++  const calls = [];
++  db.query = async (sql, params) => {
++    calls.push({ sql, params });
++    if (/min\(id\)/.test(sql)) return { rows: [{ min: 1, max: 25 }] };
++    return { rows: [] };
++  };
++  const { batches } = await backfill({ batchSize: 10, log: () => {} });
++  assert.strictEqual(batches, 3);
++  const ranges = calls.filter((c) => c.params).map((c) => c.params);
++  assert.deepStrictEqual(ranges, [[1, 11], [1, 11], [11, 21], [11, 21], [21, 31], [21, 31]]);
++});
++
++test("backfill does nothing on an empty table", async () => {
++  db.query = async () => ({ rows: [{ min: null, max: null }] });
++  assert.deepStrictEqual(await backfill({ log: () => {} }), { batches: 0 });
++});
+diff --git a/test/users.test.js b/test/users.test.js
+new file mode 100644
+index 0000000..b458c30
+--- /dev/null
++++ b/test/users.test.js
+@@ -0,0 +1,22 @@
++const test = require("node:test");
++const assert = require("node:assert");
++const db = require("../src/db");
++const { getUser } = require("../src/users");
++
++test("getUser selects full_name with fallback to name, and plan", async () => {
++  let seen;
++  db.query = async (sql, params) => {
++    seen = { sql, params };
++    return { rows: [{ id: 1, email: "a@b.c", full_name: "Ada", plan: "pro" }] };
++  };
++  const user = await getUser(1);
++  assert.deepStrictEqual(user, { id: 1, email: "a@b.c", full_name: "Ada", plan: "pro" });
++  assert.match(seen.sql, /COALESCE\(full_name, name\) AS full_name/);
++  assert.match(seen.sql, /\bplan\b/);
++  assert.deepStrictEqual(seen.params, [1]);
++});
++
++test("getUser returns null when no row", async () => {
++  db.query = async () => ({ rows: [] });
++  assert.strictEqual(await getUser(2), null);
++});

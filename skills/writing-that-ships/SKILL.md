@@ -55,7 +55,8 @@ Taste is the part past the rules. It is what makes copy feel like it came from o
 - **Button:** name the action and its result. "Create invoice", not "Submit". "Delete 3 files", not "OK".
 - **Empty state:** say what goes here and give the one action to start. Teach, do not apologize.
 - **Error:** what happened, and what to do next, in human words. Take the blame when it is yours. Never show a raw code. Never state system behavior you have not confirmed in the code ("your card was not charged", "we will retry").
-- **Sign-in, password reset, sign-up, invite and coupon codes:** never say whether an account or a code exists, because that tells an attacker which ones are real. Sign-in: "Email or password is incorrect." Reset: "If an account uses that email, we sent a link." Sign-up: "Check your email to finish signing up", and tell an existing owner by email. Say "that email already has an account" only when the product owner accepts that risk and the form is rate-limited.
+- **Sign-in, password reset, invite and coupon codes:** never say whether an account or a code exists, because that tells an attacker which ones are real. Sign-in: "Email or password is incorrect." Reset: "If an account uses that email, we sent a link."
+- **Sign-up with an email that has an account:** the safe default is "Check your email to finish signing up", and the existing owner gets a note by email. Write "That email already has an account" only when the brief or the owner asks for it, and the form is rate-limited (see `backend-correctness`).
 - **Onboarding:** one step at a time, each with a visible payoff. Cut everything optional.
 - **Pricing:** plain names, plain numbers, the one line that says who each tier is for. No "contact us for a quote" theater unless it is true.
 - **Release notes:** what changed, why it matters to the reader, what they must do. In human words.
@@ -75,7 +76,7 @@ Taste is the part past the rules. It is what makes copy feel like it came from o
 - [ ] Every line passes the say-it-out-loud test.
 - [ ] No em dashes as punctuation, no trailing "...", no hype words, no throat-clearing, no emoji the brand does not use.
 - [ ] Every claim is true and every number came from the brief or the code.
-- [ ] Sign-in, reset, and sign-up errors do not reveal whether an account exists.
+- [ ] Sign-in and reset errors do not reveal whether an account exists. A sign-up "already has an account" error appears only when the brief asked for it.
 - [ ] One clear action for the reader.
 - [ ] It is shorter than your first draft and has a point of view.
 - [ ] It matches the voice in `references/copy-bank.md`.

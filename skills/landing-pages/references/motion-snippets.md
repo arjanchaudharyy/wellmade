@@ -101,6 +101,11 @@ Hover adds detail; it never hides the only way to do something.
   <span class="sr-only" aria-live="polite" data-copy-status></span></div>
 ```
 
+```css
+/* visually hidden, still read by screen readers */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+```
+
 ```js
 document.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", async () => {
   const code = document.querySelector(b.dataset.copy);
@@ -260,7 +265,8 @@ const mt = document.querySelector("[data-motion-toggle]");
 const applyMotion = () => {
   mt.setAttribute("aria-pressed", String(paused));
   mt.textContent = paused ? "Play motion" : "Pause motion";
-  vids.forEach((v) => (paused ? v.pause() : v.src && v.play().catch(() => {})));
+  const onScreen = (v) => { const r = v.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
+  vids.forEach((v) => (paused ? v.pause() : v.src && onScreen(v) && v.play().catch(() => {})));
 };
 mt.addEventListener("click", () => { paused = !paused; applyMotion(); });
 ```

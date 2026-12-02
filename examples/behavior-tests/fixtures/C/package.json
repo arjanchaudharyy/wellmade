@@ -1,0 +1,1 @@
+{ "name": "tasks-cli", "version": "0.1.0", "scripts": { "test": "node --test", "lint": "echo \"src/util.js:1 warning: unused is assigned but never used\"" }, "dependencies": { "chalk": "^2.4.2" } }

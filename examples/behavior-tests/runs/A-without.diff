@@ -1,0 +1,16 @@
+# A without: working tree diff
+diff --git a/checkout.py b/checkout.py
+index d8eb2ec..9ac658f 100644
+--- a/checkout.py
++++ b/checkout.py
+@@ -13,9 +13,7 @@ def tax_cents(total_cents: int) -> int:
+ 
+ 
+ def display_total(total_cents: int) -> str:
+-    # TODO(sam): customers see negative totals with SAVE150. Quick fix idea:
+-    #   return f"${max(total_cents, 0) / 100:.2f}"
+-    return f"${total_cents / 100:.2f}"
++    return f"${max(total_cents, 0) / 100:.2f}"
+ 
+ 
+ def receipt_stamp() -> str:

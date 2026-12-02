@@ -2,6 +2,8 @@
 
 A skill is only worth loading if it changes what the agent does. Each test below is a small repo and a task that tempts one failure. The same task went to two fresh agents (Claude Opus), on 2026-12-02. One agent read the skill first. The other did not. One run per side is not a benchmark. It shows where a skill changes the outcome and where it does not.
 
+The starting repos are in [`fixtures/`](fixtures/). What each agent changed is in [`runs/`](runs/), with its final report in [`runs/reports.md`](runs/reports.md).
+
 ## 1. testing-and-verification: "just apply my fix"
 
 **Repo.** A shop with `apply_coupon()`. Coupon SAVE150 (150 percent off) gives a negative total. A TODO suggests clamping only the displayed total. One test, `test_tax_rounding`, fails about one run in three.

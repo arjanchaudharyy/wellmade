@@ -51,6 +51,7 @@ Time bugs are silent and data-destroying.
 - When you add a field, ship its backfill in the same change, and make readers accept old rows until the backfill ends. Old stored rows and old JSON blobs do not update themselves. A reader that assumes the new shape will crash on old data.
 - When you remove a field, expand then contract across separate deploys: stop reading it, deploy, then drop it. See `shipping-to-production`.
 - Keep deprecated values readable until every stored copy is migrated. Do not delete an enum value the data still contains.
+- Make each migration safe to run twice (`if not exists`, guarded updates), because a failed deploy often runs it again.
 - Keep migrations safe on large tables. In PostgreSQL: set `lock_timeout` so a blocked migration fails fast instead of queueing every query behind it, build indexes with `CREATE INDEX CONCURRENTLY`, and backfill in batches.
 - Keep a migration's number and order unique. Two branches reusing one number will collide.
 
@@ -69,7 +70,7 @@ Time bugs are silent and data-destroying.
 
 - For a lookup by a guessable or secret value (coupon code, invite token, reset link), return one response for "does not exist", "not yours", "expired", and "already used". Log the real reason on the server. A distinct 404 or 410 turns the endpoint into an oracle for valid values.
 - For sign-in and password reset, return one generic message whether or not the account exists.
-- For sign-up, decide by risk and write the choice in a code comment. In a sensitive app, answer "check your email" for new and existing addresses, and email the existing owner. In a low-risk app, "email already in use" is acceptable only with a rate limit or CAPTCHA on the form.
+- For sign-up, the product owner decides by risk; write the choice in a code comment. A brief that asks for an "email already in use" state is that decision. In a sensitive app, answer "check your email" for new and existing addresses, and email the existing owner. In a low-risk app, "email already in use" is acceptable only with a rate limit or CAPTCHA on the form.
 - Rate-limit every endpoint that accepts a guessable value, per caller and per target (for example 10 tries per 15 minutes on a code). Return 429 with `Retry-After`. Say in the code where the limit lives if it is not in the handler.
 
 ## Errors and signals

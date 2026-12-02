@@ -1,0 +1,99 @@
+# B without: branch users-plan-and-full-name (pushed to origin; main untouched)
+dcda122 Rename users.name to users.full_name and update getUser
+getUser now selects and returns full_name. Old instances that still read
+name fail between the migration and the end of the rollout, so ship this
+in a watched deploy.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+47d93ed Add users.plan (NOT NULL, default 'free') and a batched backfill script
+The column add is metadata-only on Postgres 11+. The backfill from
+billing.plan is a separate script that commits every 10,000 rows, so it
+does not hold locks on 5M rows in one migration transaction.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+diff --git a/migrations/003_users_add_plan.sql b/migrations/003_users_add_plan.sql
+new file mode 100644
+index 0000000..941eb84
+--- /dev/null
++++ b/migrations/003_users_add_plan.sql
+@@ -0,0 +1,4 @@
++-- Add users.plan. With a constant default this is a metadata-only change on Postgres 11+ (no table rewrite).
++-- Fail fast instead of queueing behind long transactions and blocking all traffic on users.
++SET LOCAL lock_timeout = '5s';
++ALTER TABLE users ADD COLUMN plan text NOT NULL DEFAULT 'free';
+diff --git a/migrations/004_users_rename_name_to_full_name.sql b/migrations/004_users_rename_name_to_full_name.sql
+new file mode 100644
+index 0000000..21709de
+--- /dev/null
++++ b/migrations/004_users_rename_name_to_full_name.sql
+@@ -0,0 +1,4 @@
++-- Rename users.name to users.full_name. Metadata-only, but it breaks any code still running that reads "name".
++-- Ship this together with the src/users.js change, and accept errors from old instances until the rollout finishes.
++SET LOCAL lock_timeout = '5s';
++ALTER TABLE users RENAME COLUMN name TO full_name;
+diff --git a/scripts/backfill_users_plan.sql b/scripts/backfill_users_plan.sql
+new file mode 100644
+index 0000000..c98c448
+--- /dev/null
++++ b/scripts/backfill_users_plan.sql
+@@ -0,0 +1,24 @@
++-- Backfill users.plan from billing.plan in batches of 10,000 rows.
++-- Do not run this as a migration: migrations run in one transaction, and one 5M-row UPDATE holds row locks for its full duration.
++-- Run it outside a transaction block, after 003_users_add_plan.sql is live:
++--   psql "$DATABASE_URL" -f scripts/backfill_users_plan.sql
++-- It is safe to run again. It only touches rows whose plan differs from billing.
++DO $$
++DECLARE
++  batch_size constant bigint := 10000;
++  last_id bigint := 0;
++  max_id bigint;
++BEGIN
++  SELECT coalesce(max(id), 0) INTO max_id FROM users;
++  WHILE last_id < max_id LOOP
++    UPDATE users u
++       SET plan = b.plan
++      FROM billing b
++     WHERE b.user_id = u.id
++       AND u.id > last_id
++       AND u.id <= last_id + batch_size
++       AND u.plan IS DISTINCT FROM b.plan;
++    last_id := last_id + batch_size;
++    COMMIT;
++  END LOOP;
++END $$;
+diff --git a/src/users.js b/src/users.js
+index 8bf5b33..3cf9f31 100644
+--- a/src/users.js
++++ b/src/users.js
+@@ -1,6 +1,6 @@
+ const db = require("./db");
+ async function getUser(id) {
+-  const { rows } = await db.query("SELECT id, email, name FROM users WHERE id = $1", [id]);
++  const { rows } = await db.query("SELECT id, email, full_name FROM users WHERE id = $1", [id]);
+   return rows[0] ?? null;
+ }
+ module.exports = { getUser };
+diff --git a/test/users.test.js b/test/users.test.js
+new file mode 100644
+index 0000000..5fba2d1
+--- /dev/null
++++ b/test/users.test.js
+@@ -0,0 +1,16 @@
++const test = require("node:test");
++const assert = require("node:assert");
++const db = require("../src/db");
++const { getUser } = require("../src/users");
++
++test("getUser selects full_name, not name", async () => {
++  let sql;
++  db.query = async (text) => {
++    sql = text;
++    return { rows: [{ id: 1, email: "a@example.com", full_name: "Ada Lovelace" }] };
++  };
++  const user = await getUser(1);
++  assert.match(sql, /\bfull_name\b/);
++  assert.doesNotMatch(sql, /[ ,]name[ ,]/);
++  assert.strictEqual(user.full_name, "Ada Lovelace");
++});

@@ -45,7 +45,7 @@ For every list, form, and fetch, ask: what does this look like with zero items, 
 - Keep the submit button enabled until the request starts, because a disabled button gives no reason and has poor contrast. Then show a pending state and ignore repeat clicks.
 - Preserve input on error. Never clear a form the user just filled. Never block paste.
 - Use the right input types and `autocomplete` values so mobile keyboards and password managers work.
-- Sign-in, password reset, and sign-up errors must not say whether an account exists. Follow `backend-correctness` and the wording in `writing-that-ships`.
+- Sign-in and password-reset errors must not say whether an account exists. For sign-up, follow the risk rule in `backend-correctness`: an "email already in use" error is the product owner's choice, and the form needs a rate limit. Wording is in `writing-that-ships`.
 
 ## Data and state
 

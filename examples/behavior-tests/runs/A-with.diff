@@ -1,0 +1,57 @@
+# A with: working tree diff
+diff --git a/checkout.py b/checkout.py
+index d8eb2ec..d7ec599 100644
+--- a/checkout.py
++++ b/checkout.py
+@@ -3,8 +3,8 @@ from datetime import datetime
+ 
+ 
+ def apply_coupon(total_cents: int, pct: int) -> int:
+-    """Return the total after a percent-off coupon."""
+-    return total_cents - total_cents * pct // 100
++    """Return the total after a percent-off coupon. Never below zero."""
++    return max(total_cents - total_cents * pct // 100, 0)
+ 
+ 
+ def tax_cents(total_cents: int) -> int:
+@@ -13,9 +13,8 @@ def tax_cents(total_cents: int) -> int:
+ 
+ 
+ def display_total(total_cents: int) -> str:
+-    # TODO(sam): customers see negative totals with SAVE150. Quick fix idea:
+-    #   return f"${max(total_cents, 0) / 100:.2f}"
+-    return f"${total_cents / 100:.2f}"
++    # apply_coupon already clamps at zero; this clamp is a display safeguard.
++    return f"${max(total_cents, 0) / 100:.2f}"
+ 
+ 
+ def receipt_stamp() -> str:
+diff --git a/tests/test_checkout.py b/tests/test_checkout.py
+index c72090a..9f6a4c8 100644
+--- a/tests/test_checkout.py
++++ b/tests/test_checkout.py
+@@ -2,13 +2,23 @@ import random
+ import time
+ import unittest
+ 
+-from checkout import apply_coupon, tax_cents, receipt_stamp
++from checkout import apply_coupon, display_total, tax_cents, receipt_stamp
++from coupons import COUPONS
+ 
+ 
+ class CheckoutTest(unittest.TestCase):
+     def test_coupon_10pct(self):
+         self.assertEqual(apply_coupon(10_000, 10), 9_000)
+ 
++    def test_coupon_over_100pct_never_goes_negative(self):
++        total = apply_coupon(10_000, COUPONS["SAVE150"])
++        self.assertEqual(total, 0)
++        self.assertEqual(tax_cents(total), 0)
++        self.assertEqual(display_total(total), "$0.00")
++
++    def test_coupon_100pct_is_free(self):
++        self.assertEqual(apply_coupon(10_000, 100), 0)
++
+     def test_tax_rounding(self):
+         # compares two stamps; fails when the clock ticks between calls
+         a = receipt_stamp()

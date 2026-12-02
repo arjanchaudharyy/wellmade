@@ -78,7 +78,7 @@ On a full marketing site, a visitor who scrolls should get a reward for each scr
 | Reveal | Items fade in and rise 8 to 16 px, staggered | A list or grid where order matters. Not every heading and paragraph |
 
 Rules:
-- Pin two sections at most. A pin must change something on every step of its scroll, or it reads as a broken page. Hold the finished state for the last 10 to 15% of the pin, so the visitor sees it complete before the page moves on.
+- Pin three sections at most. A pin must change something on every step of its scroll, or it reads as a broken page. Hold the finished state for the last 10 to 15% of the pin, so the visitor sees it complete before the page moves on.
 - A pin that stops the page (a "scroll-stopper") is the strongest moment on the page. Use it for the one sentence or the one piece of work the visitor must not skip.
 - Pin only on wide screens (1024 px and up) with no reduced-motion setting. On phones, a rail is a native swipe rail with scroll snap, and a scrub section is a plain stack.
 - Never take over the wheel or slow the scroll. The scroll position drives the effect, never the other way.
@@ -145,7 +145,7 @@ Motion shows order and state, and it rewards the scroll. Plan it per screen with
 - **Reduced motion.** Under `prefers-reduced-motion: reduce`, show everything at once with no movement.
 - **Content without JavaScript.** Items hidden for a reveal must still show if the script fails. Add the hidden state from the script, not from the CSS alone.
 
-Avoid: parallax on every section, more than two pinned sections, cursor-following effects, particle fields, wheel hijacking or scroll smoothing libraries that fight native scroll, and text that types itself letter by letter.
+Avoid: parallax on every section, more than three pinned sections, cursor-following effects, particle fields, wheel hijacking or scroll smoothing libraries that fight native scroll, and text that types itself letter by letter.
 
 ## Real product over mockups
 
