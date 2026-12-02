@@ -19,7 +19,7 @@ P = {
 }
 os.makedirs(OUT, exist_ok=True)
 css = """*{box-sizing:border-box;margin:0}body{font-family:'Geist',system-ui,sans-serif;background:#ecece8;color:#0b0b0a;padding:28px 32px 32px;width:1440px}
-.pr{background:#0b0b0a;color:#f3f3f1;padding:14px 20px;margin-bottom:20px}.k{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8a8a85;margin-bottom:6px}
+.pr{background:#0b0b0a;color:#f3f3f1;padding:14px 20px;margin-bottom:20px}.k{font-size:13px;font-weight:500;color:#a3a29c;margin-bottom:6px}
 .p{font-size:13.5px;line-height:1.5}.row{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
 .lbl{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:9px}.lbl b{font-size:15px;font-weight:600}.lbl span{font-size:12.5px;color:#8a8a85}
 .wrap{border:1px solid #d9d8d2;background:#fff;display:flex;justify-content:center;max-height:%(mh)spx;overflow:hidden}.wrap img{display:block;%(imgcss)s}
