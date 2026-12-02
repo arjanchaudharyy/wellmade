@@ -35,6 +35,8 @@ Read the style guide for the one you pick:
 - `references/style-archive-cinematic.md`
 - `references/style-motion-graphics.md`
 
+For a fast product film with no voice, where big cursors drive the real UI with scrambled type, a menu wheel, and stickers that slam in, use the `product-motion-films` skill.
+
 ## The method, in order
 
 1. **Proposal.** One idea, one audience, one feeling, one call to action. Pick the style. Collect two or three reference videos and say what you take from each. See `references/proposal-and-script.md`.

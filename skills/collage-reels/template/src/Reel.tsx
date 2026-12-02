@@ -1,7 +1,8 @@
 /* A 9:16 collage reel. Everything is a pure function of time t, read from src/plan.json (written by tools/plan.py).
    Scenes sit on paper backgrounds; items (stickers, cards, notes, words, doodles) land on the voice's word times. */
 import React from "react";
-import { AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, interpolate, spring, staticFile, useCurrentFrame, Easing } from "remotion";
+import { AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, interpolate, spring, staticFile, useCurrentFrame, Easing, delayRender, continueRender } from "remotion";
+import { makeUI } from "./ui";
 import P from "./plan.json";
 import { loadFont as BagelFatOne } from "@remotion/google-fonts/BagelFatOne";
 import { loadFont as LilitaOne } from "@remotion/google-fonts/LilitaOne";
@@ -24,7 +25,8 @@ import { loadFont as NotoSerif } from "@remotion/google-fonts/NotoSerif";
 
 type Any = Record<string, any>;
 const plan = P as unknown as Any;
-const W = 1080, H = 1920, FPS = 30;
+// "size": [1920, 1080] in reel.json makes a 16:9 film. The default is a 9:16 reel.
+const [W, H] = (plan.size ?? [1080, 1920]) as number[], FPS = 30;
 const C = plan.colors as Record<string, string>;
 const col = (c?: string, d = C.ink) => (c ? C[c] ?? c : d);
 
@@ -32,6 +34,16 @@ const col = (c?: string, d = C.ink) => (c ? C[c] ?? c : d);
 // Fonts a reel can name. Add a Google font here (import it above) to use it in reel.json.
 const LOADERS: Record<string, () => { fontFamily: string }> = { BagelFatOne, LilitaOne, Chewy, DynaPuff, InstrumentSerif, Caveat, CaveatBrush, Kalam, Gaegu, SpaceMono, Anton, BebasNeue, Oswald, ArchivoBlack, PermanentMarker, SpecialElite, Bangers, NotoSerif };
 const family = (name: string) => (LOADERS[name] ? LOADERS[name]().fontFamily : name);
+/** Font files in public/ ("fontFiles" in reel.json) for a family that is not in LOADERS, such as a brand font. */
+const useFontFiles = () => {
+  const files = (plan.fontFiles ?? []) as Any[];
+  const [handle] = React.useState(() => (files.length ? delayRender("font files") : null));
+  React.useEffect(() => {
+    if (handle == null) return;
+    Promise.all(files.map((f) => new FontFace(f.family, `url(${staticFile(f.file)})`, { weight: String(f.weight ?? "400") }).load().then((ff) => { (document.fonts as unknown as { add: (f: FontFace) => void }).add(ff); })))
+      .catch((e) => console.warn("font file failed to load", e)).finally(() => continueRender(handle));
+  }, [handle]);
+};
 const F = {
   display: family(plan.fonts.display),
   serif: family(plan.fonts.serif),
@@ -125,6 +137,8 @@ const keyed = (it: Any, lt: number) => {
   if (it.drift) { k.x += it.drift[0] * lt; k.y += (it.drift[1] ?? 0) * lt; }   // "drift": [px/s, px/s], a slow slide
   return k;
 };
+/** "keyEase" on an item: how its keys move. "in" speeds up into the next key (a drift before a hard cut), "out" lands soft. */
+const KEYEASE: Record<string, (x: number) => number> = { inOut: Easing.inOut(Easing.cubic), in: Easing.in(Easing.cubic), out: Easing.out(Easing.cubic), linear: (x) => x };
 const keyed0 = (it: Any, lt: number) => {
   const base: Any = { x: it.x ?? W / 2, y: it.y ?? H / 2, rot: it.rot ?? 0, scale: it.scale ?? 1, o: 1 };
   const keys = it.keys as [number, Any][] | undefined;
@@ -132,7 +146,7 @@ const keyed0 = (it: Any, lt: number) => {
   let prev: [number, Any] = [0, base], cur: Any = { ...base };
   for (const [at, v] of keys) {
     const next = { ...prev[1], ...v };
-    if (lt <= at) { const k = ease(lt, prev[0], at, Easing.inOut(Easing.cubic)); for (const f of ["x", "y", "rot", "scale", "o"]) (cur as Any)[f] = (prev[1] as Any)[f] + ((next as Any)[f] - (prev[1] as Any)[f]) * k; return cur; }
+    if (lt <= at) { const k = ease(lt, prev[0], at, KEYEASE[it.keyEase ?? "inOut"] ?? KEYEASE.inOut); for (const f of ["x", "y", "rot", "scale", "o"]) (cur as Any)[f] = (prev[1] as Any)[f] + ((next as Any)[f] - (prev[1] as Any)[f]) * k; return cur; }
     prev = [at, next]; cur = { ...next };
   }
   return cur;
@@ -571,7 +585,9 @@ const Flash: React.FC<IP> = ({ it, lt, idx }) => {
   return <AbsoluteFill style={{ zIndex: it.z ?? 950, background: col(fr[f].color, "#fff"), opacity: fr[f].opacity ?? 1, mixBlendMode: (it.blend ?? "screen") as any }} />;
 };
 
-const ITEM: Record<string, React.FC<IP>> = { display: Display, serif: Serif, hand: Hand, pill: Pill, sticker: Sticker, card: Card, note: Note, stamp: Stamp, doodle: Doodle, window: Window, layer: Layer, frames: Frames, caption: Caption, route: Route, particles: Particles, dateflip: DateFlip, title: Title, flash: Flash };
+// Product UI kinds (scramble, cursor, chip, wheel, prompt, button, progress, marquee, burst, screen) live in ui.tsx.
+const UI = makeUI({ Place, spr, ease, q, rnd, clamp01, col, C, F, FPS, W, H, outK });
+const ITEM: Record<string, React.FC<IP>> = { display: Display, serif: Serif, hand: Hand, pill: Pill, sticker: Sticker, card: Card, note: Note, stamp: Stamp, doodle: Doodle, window: Window, layer: Layer, frames: Frames, caption: Caption, route: Route, particles: Particles, dateflip: DateFlip, title: Title, flash: Flash, ...UI };
 
 /* ---------------- scenes and the whip between them ---------------- */
 const lerpC = (a: number, b: number, k: number) => a + (b - a) * k;
@@ -638,7 +654,9 @@ const Split: React.FC<{ dx: number; rot: number; seed: number; jag: number; gap?
   return <AbsoluteFill style={{ background: gap }}>{half(-1)}{half(1)}</AbsoluteFill>;
 };
 const dirOf = (s?: string) => ({ "whip-left": [-1, 0], "whip-right": [1, 0], "whip-up": [0, -1], "whip-down": [0, 1] } as Record<string, number[]>)[s ?? ""] ?? null;
-const Scene: React.FC<{ sc: Any; t: number; i: number }> = ({ sc, t, i }) => {
+const Scene: React.FC<{ sc: Any; t: number; i: number }> = ({ sc, t: t0, i }) => {
+  // "step" on a scene holds the whole picture for that many frames, camera included (2 = 15 drawings a second at 30 fps)
+  const t = sc.step ? sc.start + q(t0 - sc.start, sc.step) : t0;
   const next = plan.scenes[i + 1] as Any | undefined;
   let x = 0, y = 0, blur = 0, o = 1, s = 1;
   const inDir = dirOf(sc.in), outDir = next ? dirOf(next.in) : null;
@@ -699,6 +717,7 @@ const Scene: React.FC<{ sc: Any; t: number; i: number }> = ({ sc, t, i }) => {
 };
 
 export const Reel: React.FC = () => {
+  useFontFiles();
   const t = useCurrentFrame() / FPS;
   const scenes = plan.scenes as Any[];
   return (

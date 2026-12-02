@@ -1,6 +1,8 @@
 """src/plan.json + public/voice.wav (+ optional music) -> out/mix.wav.
 
-    uv run --with numpy --with scipy --with soundfile python tools/mix.py [--music music/track.mp3] [--fx-db 0] [--music-db -17]
+    uv run --with numpy --with scipy --with soundfile python tools/mix.py [--music music/track.mp3] [--fx-db 0] [--music-db -17] [--ring 19.6]
+
+--ring cuts the music at that second and rings its last chord out, for a generated track that stops dead before the end card.
 
 The voice leads. Music sits under it and ducks while words play. Effects land on the cues plan.py wrote:
 pop (a sticker, a note, a word landing), tick (a pill), paper (a card or window landing), thump (a stamp), whoosh (a whip),
@@ -50,6 +52,11 @@ def thump():
     n = int(0.25 * SR); t = np.arange(n) / SR
     body = np.sin(2 * np.pi * np.cumsum(110 * np.exp(-t / 0.05) + 48) / SR) * env(n, 0.002, 0.08)
     return body * 0.9 + bp(rng.standard_normal(n), 800, 4000) * env(n, 0.0005, 0.01) * 0.5
+def click():   # a mouse click: a hard tick and a short body
+    n = int(0.05 * SR); t = np.arange(n) / SR
+    return (bp(rng.standard_normal(n), 1500, 6500) * env(n, 0.0003, 0.004) + 0.4 * np.sin(2 * np.pi * 1900 * t) * env(n, 0.0005, 0.008)) * 0.8
+def key():     # one key of a laptop keyboard, a little different each time
+    n = int(0.035 * SR); return bp(rng.standard_normal(n), 1800, 8000) * env(n, 0.0003, 0.005) * (0.35 + 0.2 * rng.random())
 def whoosh(direction):
     n = int(0.42 * SR); t = np.arange(n) / SR
     sweep = np.exp(-((t - 0.26) / 0.1) ** 2)                      # swells into the cut
@@ -60,7 +67,7 @@ def whoosh(direction):
 
 # real samples from tools/sound.py, if there are any
 SAMPLES = json.load(open("sfx/index.json")) if os.path.exists("sfx/index.json") else {}
-GAIN = {"pop": -12, "tick": -15, "paper": -10, "thump": -7, "whoosh": -9, "flip": -9, "hit": -5, "tear": -7, "riser": -11, "tape": -11, "marker": -12, "flash": -10, "scribble": -12}
+GAIN = {"pop": -12, "tick": -15, "paper": -10, "thump": -7, "whoosh": -9, "flip": -9, "hit": -5, "tear": -7, "riser": -11, "tape": -11, "marker": -12, "flash": -10, "scribble": -12, "click": -12, "key": -19}
 _cache, _turn = {}, {}
 def sample(kind, step=0):
     """The next take of a kind, pitched a little differently each time, and where its sync point is."""
@@ -87,7 +94,7 @@ def pan(sig, direction):
     lr = np.linspace(a, b, len(sig))
     return sig * np.stack([1 - lr, 1 + lr], 1)
 SYNTH = {"pop": None, "tick": lambda c: tick(), "paper": lambda c: paper(), "flip": lambda c: paper(), "tear": lambda c: np.concatenate([paper(), paper()]),
-         "thump": lambda c: thump(), "hit": lambda c: thump() * 1.3, "whoosh": lambda c: whoosh(c.get("dir", ""))}
+         "thump": lambda c: thump(), "hit": lambda c: thump() * 1.3, "click": lambda c: click(), "key": lambda c: key(), "whoosh": lambda c: whoosh(c.get("dir", ""))}
 steps, missing, used = {}, set(), 0
 for c in P.get("sfx", []):
     k = c["kind"]
@@ -117,6 +124,16 @@ if music_path and os.path.exists(music_path):
     duck = 1 - 0.55 * np.clip(lvl / (lvl.max() + 1e-9) * 4, 0, 1)
     duck = sosfilt(butter(1, 3, "lowpass", fs=SR, output="sos"), duck)
     fade = np.ones(N); tail = int(1.2 * SR); fade[-tail:] = np.linspace(1, 0, tail)
+    ring = arg("--ring", 0.0)
+    if ring > 0:
+        # a generated track that stops dead: cut it at --ring seconds and let its last quarter second ring out for 2.5 s
+        i = int(ring * SR); seg = m[i - int(0.25 * SR): i].copy(); t = np.arange(int(2.5 * SR)) / SR
+        ir = rng.standard_normal(len(t)) * np.exp(-t / 0.6); ir = sosfilt(butter(2, 5000, "lowpass", fs=SR, output="sos"), ir)
+        from scipy.signal import fftconvolve
+        rg = np.stack([fftconvolve(seg[:, c], ir)[: len(t)] for c in range(2)], 1)
+        rg *= np.sqrt(np.mean(seg ** 2)) / (np.sqrt(np.mean(rg[: int(0.3 * SR)] ** 2)) + 1e-9) * 0.7
+        m[i:] = 0; m[i - int(0.02 * SR): i] *= np.linspace(1, 0, int(0.02 * SR))[:, None]
+        j = min(N, i + len(rg)); m[i:j] += rg[: j - i]; fade[:] = 1
     mix += m * (duck * fade)[:, None]
 else:
     print("no music: the voice and the effects carry it. Add a licensed or original track with --music.")

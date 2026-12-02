@@ -1,11 +1,12 @@
 # reel.json: every field
 
-`reel.json` is the only file you write by hand. `tools/plan.py` turns it into `src/plan.json`. The frame is 1080x1920, and every x, y, and w is in those pixels. All media paths are relative to `public/`.
+`reel.json` is the only file you write by hand. `tools/plan.py` turns it into `src/plan.json`. The frame is 1080x1920 unless `size` changes it, and every x, y, and w is in the frame's pixels. All media paths are relative to `public/`.
 
 One engine builds three styles:
 - `collage-reels`: stickers, notes, whips, word-timed type.
 - `paper-cutout-stories`: layered paper scenes, puppets, a caption track, tears, stamps, date flips. Tested example: `template/examples/paper-cutout.reel.json`.
 - `hand-drawn-animation`: drawn image sequences on threes, line boil, impact frames, a letterbox caption. Tested example: `template/examples/hand-drawn.reel.json`.
+- `product-motion-films`: a 16:9 product film driven by cursors, with scrambled type, a menu wheel, a prompt box, and dashed chips (the UI kinds in `src/ui.tsx`). Tested example: `template/examples/product-motion.reel.json`.
 
 **Times.** A time field takes a phrase from the voice ("the letter", or "and this#2" for the second time it is said) or a number. A number in an item's `at` is seconds after its scene starts. A number in `keys`, `values`, `swap`, `strike.at`, or `out` is seconds after the item lands. A number in a scene's `camera.keys`, `gradeKeys`, `shake`, or `tear.at` is seconds after the scene starts. A number in the top-level `sfx` is seconds from the start of the reel.
 
@@ -14,6 +15,8 @@ One engine builds three styles:
 | Field | Meaning |
 | --- | --- |
 | `scenes` | The scenes in order. Required. |
+| `size` | The frame in px. `[1080, 1920]` (9:16, the default) or `[1920, 1080]` (16:9). |
+| `fontFiles` | Font files in `public/` for a family that is not in the list below: `[{"family": "Funnel Sans", "file": "fonts/FunnelSans.ttf", "weight": "300 800"}]`. Then name the family in `fonts`. |
 | `look` | Fields every scene gets unless it sets its own, for example `{"in": "cut", "grade": {...}, "vignette": 0.6, "texture": 0.3, "letterbox": {...}}`. |
 | `captions` | The caption track: torn-paper cards above every scene. Each card stays until the next one starts, through cuts, tears, and rips. Each entry is a `caption` item with `at` and `text`. |
 | `captionStyle` | Fields every card in `captions` gets, for example the font, size, position, and colors. |
@@ -21,7 +24,7 @@ One engine builds three styles:
 | `duration` | The reel length in seconds. Use it when there is no voice. |
 | `tail` | Seconds held after the last spoken word. Default 1.6. |
 | `lead` | How early a scene starts before its first word. Default 0.06 s. A paper-cutout story uses 0.1. |
-| `colors` | Overrides of the named colors: `ink`, `pink`, `shadow`, `blue`, `yellow`, `red`, `green`, `white`, `cream`. |
+| `colors` | Overrides of the named colors: `ink`, `pink`, `shadow`, `blue`, `yellow`, `red`, `green`, `white`, `cream`. You can add your own names. The UI kinds also read `accent`, `line`, and `muted`. |
 | `fonts` | Overrides of the four roles: `display`, `serif`, `hand`, `mono`. |
 | `music` | A path to a music file. `tools/mix.py --music` overrides it. |
 | `boil` | The default line-boil amplitude in px. Default 2.2. |
@@ -35,6 +38,7 @@ Every color field takes a named color or any CSS color.
 | `from` | The phrase where the scene starts. The first scene starts at 0. |
 | `start` | Seconds. Use it instead of `from` for a scene with no voice. |
 | `bg` | A string or an object. See "Backgrounds" below. |
+| `step` | Frames the whole scene holds, camera included. `2` gives 15 pictures a second at 30 fps. `0` turns off a `step` from `look`. |
 | `in` | How the scene enters: `whip-left`, `whip-right`, `whip-up`, `whip-down`, `pop`, `cut`, `rip` (the old scene tears apart over the new one in 0.3 s), or `dark` (the old scene fades to near black in 0.25 s, then cuts). Default `whip-left`. |
 | `camera` | A slow push: `{"from": 1, "to": 1.06, "focus": [x, y]}`. Or moves on keys: `{"keys": [["the card", {"scale": 2.4, "x": 380, "y": 980, "dur": 0.5}], ...]}`. `x` and `y` are the point the camera looks at. `"dur": 0` is a hard cut to a closer framing, for a stepped zoom. Items follow the camera by their `depth`. |
 | `bgDepth` | How much the background follows the camera. Default 0.4. |
@@ -67,6 +71,7 @@ Any kind takes `color`. `dark` takes `film: true` for film-strip edges.
 | `fadeIn` | Seconds to fade in. |
 | `still`, `wobble`, `bob` | `still: true` turns off the idle wobble. Text kinds are still by default. |
 | `keys` | `[[time, {"x", "y", "rot", "scale", "o"}], ...]`. Eased moves after landing: puppet limbs, drifts. |
+| `keyEase` | How `keys` move: `inOut` (the default), `in` (speeds up, for a drift into a hard cut), `out`, or `linear`. |
 | `drift` | `[px per second, px per second]`. A steady slide (parallax on a side move, smoke). |
 | `breathe` | `{"scale": 0.06, "period": 4}`. A slow size pulse. |
 | `step` | Frames each pose holds. `2` moves the item on twos, `3` on threes. Its motion, keys, boil, and fade all step. |
@@ -101,6 +106,7 @@ Any kind takes `color`. `dark` takes `film: true` for film-strip edges.
 | `particles` | Embers, dust, confetti, or sparks | `style` (`embers`, `dust`, `confetti`, `sparks`), `count` (a number, or `[min, max]` for sparks), `area: [x, y, w, h]`, `size`, `speed`, `color`. Sparks also take `ring: {"cx", "cy", "r0", "r1"}`, `length: [12, 30]`, `hold` (3), `upper` (0.75) |
 | `dateflip` | A wall calendar whose page tears off on each value | `values: [[time, "1826"], ...]`, `header`, `w` (370), `h` (400), `size` (150), `font` (Oswald), `color` (header), `paper`, `ink` |
 | `title` | A title | `lines` or `text`, `colors`, `font` (ArchivoBlack), `size` (150), `mode` (`slam`: letters fly in one by one; `fade`; `wipe`), `dur`, `stagger` (1.5 frames), `land` (5 frames), `gap` (0.4 s between lines), `outline` (8 for slam), `confetti` (a count) |
+| `scramble`, `cursor`, `chip`, `wheel`, `prompt`, `button`, `progress`, `marquee`, `burst`, `screen` | Product UI kinds from `src/ui.tsx` | See `product-motion-films/references/kinds.md` |
 | `flash` | Impact frames | `frames: [{"color", "opacity"}, ...]` (one entry per frame), `blend` (`screen`), or `mode: "invert"` with `count` (3) for negative frames |
 
 `sync: true` on `display`, `serif`, or `caption` makes each word appear on its own spoken time. The words in `text` must be the words the voice says, in order. Write numbers as digits in both the script and the captions.

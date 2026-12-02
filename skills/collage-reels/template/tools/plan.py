@@ -70,7 +70,32 @@ out = max(end_voice + tail, starts[-1][0] + 2.0)
 if "duration" in reel: out = float(reel["duration"])   # a reel with no voice sets its own length
 
 SFX_OF = {"sticker": "pop", "note": "pop", "display": "pop", "pill": "tick", "counter": None, "stamp": "thump", "card": "paper", "window": "paper", "doodle": None, "hand": None, "serif": None,
-          "layer": None, "frames": None, "caption": "paper", "route": None, "particles": None, "dateflip": "flip", "title": "hit", "flash": None}
+          "layer": None, "frames": None, "caption": "paper", "route": None, "particles": None, "dateflip": "flip", "title": "hit", "flash": None,
+          # product UI kinds (src/ui.tsx). A cursor, a wheel, a prompt, and a button also write their own cues below.
+          "scramble": None, "cursor": None, "chip": "pop", "wheel": None, "prompt": None, "button": None, "progress": None, "marquee": None, "burst": "whoosh", "screen": None}
+
+def ui_cues(it):
+    """Cues inside one UI item, as seconds after it lands: cursor clicks, wheel ticks, typed keys, a button press."""
+    k, out = it.get("kind"), []
+    if k == "cursor":
+        for p in it.get("path", []):
+            if len(p) > 3 and p[3] in ("click", "grab", "drop"): out.append((p[0], "click"))
+    if k == "button" and "press" in it: out.append((it["press"], "click"))
+    if k == "prompt":
+        n, cps, gap, t0 = len(str(it.get("text", ""))), it.get("cps", 22), 0.0, it.get("typeAt", 0.3)
+        for c in range(1, n + 1):
+            if c / cps >= gap: out.append((round(t0 + c / cps, 3), "key")); gap = c / cps + 0.07   # one key sound every 70 ms at most
+        if "press" in it: out.append((it["press"], "click"))
+    if k == "wheel":   # one tick each time a row crosses the arrow, with the same curve as ui.tsx
+        n, land, spins, dur, start = len(it.get("items", [])), it.get("land", 0), it.get("spins", 1), it.get("dur", 2.4), it.get("start", 0)
+        total, last, prev, f = land + spins * n - start, -1.0, 0, 0
+        while f / 30 <= dur:
+            x = min(1, f / 30 / dur); e = 4 * x ** 3 if x < 0.5 else 1 - (-2 * x + 2) ** 3 / 2
+            pos = int(round(total * e))
+            if pos != prev and f / 30 - last >= 0.05: out.append((round(f / 30, 3), "tick")); last = f / 30
+            prev = pos; f += 1
+        out.append((dur, "click"))
+    return out
 
 def when(v, w0, s0, where):
     """A time given as seconds after s0, or as a phrase searched from word w0 -> absolute seconds."""
@@ -101,7 +126,7 @@ for i, sc in enumerate(scenes_in):
         wi_it = wi if wi is not None else word_index(t)
         rel = lambda v, name: round(when(v, wi_it, t, f"scene {i} item {j} {name}") - t, 3)   # seconds after the item lands
         if isinstance(it.get("values"), list) and it.get("kind") == "dateflip": it["values"] = [[rel(a, "values"), v] for a, v in it["values"]]
-        if isinstance(it.get("swap"), list): it["swap"] = [[rel(a, "swap"), v] for a, v in it["swap"]]
+        if isinstance(it.get("swap"), list): it["swap"] = [[rel(e[0], "swap")] + list(e[1:]) for e in it["swap"]]
         if isinstance(it.get("keys"), list): it["keys"] = [[rel(a, "keys"), v] for a, v in it["keys"]]
         if isinstance(it.get("strike"), dict) and "at" in it["strike"]: it["strike"] = {**it["strike"], "at": rel(it["strike"]["at"], "strike")}
         if isinstance(it.get("out"), str): it["out"] = rel(it["out"], "out")
@@ -112,8 +137,8 @@ for i, sc in enumerate(scenes_in):
             if key in it and not os.path.exists(os.path.join("public", it[key])): errors.append(f"scene {i} item {j}: public/{it[key]} is missing")
         for sub in ("follower", "along"):
             if isinstance(it.get(sub), dict) and not os.path.exists(os.path.join("public", it[sub].get("src", ""))): errors.append(f"scene {i} item {j}: public/{it[sub].get('src')} is missing")
-        for _, v in it.get("swap", []) if isinstance(it.get("swap"), list) else []:
-            if not os.path.exists(os.path.join("public", v)): errors.append(f"scene {i} item {j}: public/{v} is missing")
+        for e in it.get("swap", []) if isinstance(it.get("swap"), list) else []:
+            if not os.path.exists(os.path.join("public", e[1])): errors.append(f"scene {i} item {j}: public/{e[1]} is missing")
         if it.get("kind") == "frames":   # an image sequence: dir/0001.png ... dir/<count>.png
             first, n = it.get("first", 1), it.get("count", 1)
             gone = [k for k in range(first, first + n) if not os.path.exists(os.path.join("public", it.get("dir", ""), f"{k:0{it.get('pad', 4)}d}.{it.get('ext', 'png')}"))]
@@ -122,6 +147,8 @@ for i, sc in enumerate(scenes_in):
         items.append(it)
         kind = it.get("sfx", SFX_OF.get(it.get("kind")))
         if kind: sfx.append({"t": it["t"], "kind": kind, "scene": i})
+        if it.get("sfx", True) is not False:
+            for at, k2 in ui_cues(it): sfx.append({"t": round(it["t"] + at, 3), "kind": k2, "scene": i})
     bg = sc.get("bg", {"kind": "paper"})
     if isinstance(bg, str): bg = {"kind": bg}
     if bg.get("src") and not os.path.exists(os.path.join("public", bg["src"])): errors.append(f"scene {i}: public/{bg['src']} is missing")
@@ -166,7 +193,11 @@ if errors:
 COLORS = {"ink": "#1b1a17", "pink": "#ff4f8b", "shadow": "#5b1631", "blue": "#2747d8", "yellow": "#ffd23f", "red": "#e8452c", "green": "#2f9e5b", "white": "#ffffff", "cream": "#f6f1e6"}
 FONTS = {"display": "BagelFatOne", "serif": "InstrumentSerif", "hand": "CaveatBrush", "mono": "SpaceMono"}
 voice = "voice.wav" if os.path.exists("public/voice.wav") else None
-plan = {"out": round(out, 3), "voice": voice, "colors": {**COLORS, **reel.get("colors", {})}, "fonts": {**FONTS, **reel.get("fonts", {})},
+for f in reel.get("fontFiles", []):
+    if not os.path.exists(os.path.join("public", f.get("file", ""))): errors.append(f"font file public/{f.get('file')} is missing")
+if errors:
+    print("plan: fix these first:\n  " + "\n  ".join(errors)); sys.exit(1)
+plan = {"out": round(out, 3), "voice": voice, "size": reel.get("size", [1080, 1920]), "fontFiles": reel.get("fontFiles", []), "colors": {**COLORS, **reel.get("colors", {})}, "fonts": {**FONTS, **reel.get("fonts", {})},
         "scenes": scenes, "captions": captions, "sfx": sorted(sfx, key=lambda x: x["t"]), "music": reel.get("music"), "boil": reel.get("boil", 2.2)}
 json.dump(plan, open("src/plan.json", "w"), indent=1)
 

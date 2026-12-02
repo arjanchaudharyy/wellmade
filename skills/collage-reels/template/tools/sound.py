@@ -47,6 +47,14 @@ PALETTES = {
         "scribble": ["pencil scribbling fast on rough paper", 1.0],
         "whoosh": ["deep heavy whoosh passing close", 1.0],
     },
+    "ui": {
+        "click":  ["a single crisp computer mouse click, close and dry", 0.3],
+        "key":    ["one soft laptop keyboard key press, single keystroke, close", 0.25],
+        "tick":   ["tiny soft UI tick, a scroll wheel notch", 0.25],
+        "pop":    ["soft glassy UI pop, a label appearing", 0.4],
+        "whoosh": ["short airy swipe, a card flicked across a desk, quick", 0.6],
+        "hit":    ["short punchy sub drop with a clean snap, modern, tight", 1.2],
+    },
     "launch": {
         "tick":   ["clean modern UI click, soft and precise", 0.3],
         "whoosh": ["sleek digital whoosh transition, short", 0.7],

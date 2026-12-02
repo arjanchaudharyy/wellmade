@@ -8,6 +8,8 @@ Give it photos, clips, and a script, or a clip that already has a voice. It make
 
 Everything lands on the voice's words, and the sound effects land with it.
 
+The same engine makes a 16:9 product film with no voice: set `"size": [1920, 1080]` and use the UI kinds in `src/ui.tsx`. See `examples/product-motion.reel.json` and the `product-motion-films` skill.
+
 ## What you need
 
 - Node 18+ and `npm`
