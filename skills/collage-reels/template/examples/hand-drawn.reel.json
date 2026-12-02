@@ -1,0 +1,270 @@
+{
+ "duration": 10.0,
+ "look": {
+  "in": "cut",
+  "letterbox": {
+   "h": 876,
+   "y": 960,
+   "caption": "Animation of a mask\nmade by arjan.",
+   "font": "NotoSerif",
+   "weight": 500,
+   "size": 72,
+   "lh": 1.24,
+   "track": -0.02,
+   "gap": 63
+  }
+ },
+ "scenes": [
+  {
+   "start": 0,
+   "bg": {
+    "kind": "flat",
+    "color": "#14161e"
+   },
+   "items": [
+    {
+     "kind": "frames",
+     "at": 0,
+     "dir": "hd/look",
+     "count": 6,
+     "hold": 3,
+     "loop": true,
+     "w": 1080,
+     "boil": {
+      "amp": 4.5,
+      "cell": 48,
+      "hold": 3,
+      "loop": 4
+     }
+    }
+   ]
+  },
+  {
+   "start": 2.4,
+   "bg": {
+    "kind": "flat",
+    "color": "#000000"
+   },
+   "camera": {
+    "from": 1,
+    "keys": [
+     [
+      0.1,
+      {
+       "scale": 1.3,
+       "x": 540,
+       "y": 960,
+       "dur": 0
+      }
+     ],
+     [
+      0.2,
+      {
+       "scale": 1.7,
+       "dur": 0
+      }
+     ],
+     [
+      0.33,
+      {
+       "scale": 2.3,
+       "dur": 0
+      }
+     ],
+     [
+      0.43,
+      {
+       "scale": 3.1,
+       "dur": 0
+      }
+     ],
+     [
+      0.53,
+      {
+       "scale": 4.2,
+       "dur": 0
+      }
+     ],
+     [
+      0.66,
+      {
+       "scale": 6,
+       "dur": 0
+      }
+     ]
+    ]
+   },
+   "items": [
+    {
+     "kind": "layer",
+     "src": "hd/eye.png",
+     "at": 0,
+     "enter": "none",
+     "w": 1080,
+     "boil": {
+      "amp": 5,
+      "cell": 48,
+      "hold": 3,
+      "loop": 4
+     }
+    },
+    {
+     "kind": "flash",
+     "at": 0.8,
+     "z": 950
+    },
+    {
+     "kind": "flash",
+     "at": 1.1,
+     "mode": "invert",
+     "count": 3,
+     "z": 951
+    }
+   ]
+  },
+  {
+   "start": 3.8,
+   "bg": {
+    "kind": "flat",
+    "color": "#a62000"
+   },
+   "vignette": 0.34,
+   "vignetteRGB": [
+    0,
+    0,
+    0
+   ],
+   "vignetteClear": 45,
+   "items": [
+    {
+     "kind": "layer",
+     "src": "hd/haze.png",
+     "at": 0.3,
+     "y": 1180,
+     "enter": "none",
+     "blur": 20,
+     "opacity": 0.5,
+     "drift": [
+      6,
+      0
+     ],
+     "fadeIn": 0.6,
+     "step": 3
+    },
+    {
+     "kind": "frames",
+     "at": 0.3,
+     "dir": "frames",
+     "count": 12,
+     "hold": 3,
+     "loop": true,
+     "x": 540,
+     "y": 900,
+     "w": 450,
+     "fadeIn": 0.4,
+     "step": 3,
+     "breathe": {
+      "scale": 0.06,
+      "period": 4
+     },
+     "boil": {
+      "amp": 4.5,
+      "cell": 48,
+      "hold": 3,
+      "loop": 4
+     },
+     "glow": {
+      "color": "#ebc357",
+      "r": 10
+     },
+     "out": 2.6,
+     "outDur": 0.9
+    },
+    {
+     "kind": "particles",
+     "style": "sparks",
+     "at": 0.3,
+     "count": [
+      3,
+      9
+     ],
+     "ring": {
+      "cx": 540,
+      "cy": 900,
+      "r0": 260,
+      "r1": 390
+     },
+     "hold": 3,
+     "out": 2.6
+    },
+    {
+     "kind": "title",
+     "mode": "fade",
+     "dur": 0.7,
+     "at": 2.9,
+     "text": "Mask",
+     "font": "Caveat",
+     "size": 260,
+     "colors": [
+      "#e6c353"
+     ],
+     "x": 540,
+     "y": 920,
+     "boil": {
+      "amp": 4.5,
+      "cell": 48,
+      "hold": 3,
+      "loop": 4
+     },
+     "out": 1.0,
+     "outMode": "erode",
+     "outDur": 0.6,
+     "step": 3,
+     "dropShadow": false
+    },
+    {
+     "kind": "hand",
+     "at": 4.7,
+     "text": "Animation\nby: arjan",
+     "font": "Gaegu",
+     "size": 130,
+     "color": "#e4a83d",
+     "x": 540,
+     "y": 940,
+     "align": "center",
+     "textAlign": "center",
+     "lh": 0.95,
+     "write": false,
+     "fadeIn": 0.5,
+     "step": 3,
+     "boil": {
+      "amp": 3,
+      "cell": 48,
+      "hold": 3,
+      "loop": 4
+     }
+    }
+   ]
+  }
+ ],
+ "music": "music/track.mp3",
+ "sfx": [
+  {
+   "at": 3.2,
+   "kind": "riser",
+   "align": "end"
+  },
+  {
+   "at": 3.2,
+   "kind": "hit"
+  },
+  {
+   "at": 3.5,
+   "kind": "flash"
+  },
+  {
+   "at": 6.7,
+   "kind": "scribble"
+  }
+ ]
+}

@@ -1,9 +1,14 @@
-"""src/plan.json + public/voice.wav (+ optional music) -> out/mix.wav. Every effect is synthesized here: no samples to license.
+"""src/plan.json + public/voice.wav (+ optional music) -> out/mix.wav.
 
-    uv run --with numpy --with scipy --with soundfile python tools/mix.py [--music music/track.mp3] [--fx-db -6]
+    uv run --with numpy --with scipy --with soundfile python tools/mix.py [--music music/track.mp3] [--fx-db 0] [--music-db -17]
 
 The voice leads. Music sits under it and ducks while words play. Effects land on the cues plan.py wrote:
-pop (a sticker, a note, a word landing), tick (a pill), paper (a card or window landing), thump (a stamp), whoosh (a whip).
+pop (a sticker, a note, a word landing), tick (a pill), paper (a card or window landing), thump (a stamp), whoosh (a whip),
+flip (a date page), hit (a title), tear (a tear or a rip), and any kind you name in an item's "sfx" or in the reel's "sfx" list.
+
+Real samples win: if sfx/index.json (from tools/sound.py) has takes for a kind, mix.py uses them. It rotates the takes so
+two cues in a row never sound the same, and shifts the pitch a little on each. A whoosh or a riser lands with its peak on the
+cue. Every other sample lands with its first sound on the cue. With no samples, a simple synthesized version plays instead.
 """
 import json, os, subprocess, sys
 import numpy as np, soundfile as sf
@@ -53,21 +58,51 @@ def whoosh(direction):
     lr = np.linspace(pan[0], pan[1], n) * 0.6
     return np.stack([s * (1 - lr) / 2 * 2, s * (1 + lr) / 2 * 2], 1)
 
+# real samples from tools/sound.py, if there are any
+SAMPLES = json.load(open("sfx/index.json")) if os.path.exists("sfx/index.json") else {}
+GAIN = {"pop": -12, "tick": -15, "paper": -10, "thump": -7, "whoosh": -9, "flip": -9, "hit": -5, "tear": -7, "riser": -11, "tape": -11, "marker": -12, "flash": -10, "scribble": -12}
+_cache, _turn = {}, {}
+def sample(kind, step=0):
+    """The next take of a kind, pitched a little differently each time, and where its sync point is."""
+    takes = SAMPLES.get(kind)
+    if not takes: return None, 0.0
+    n = _turn.get(kind, -1) + 1; _turn[kind] = n; tk = takes[n % len(takes)]
+    if tk["file"] not in _cache: _cache[tk["file"]] = load(tk["file"])
+    x = _cache[tk["file"]]
+    # pops climb a little through a scene; everything else varies by up to +-3 percent
+    rate = 2 ** ((PENTA[step % 5] * 0.25) / 12) if kind == "pop" else 1 + 0.03 * (rng.random() * 2 - 1)
+    idx = np.arange(0, len(x) - 1, rate); i0 = idx.astype(int); fr = (idx - i0)[:, None]
+    y = x[i0] * (1 - fr) + x[i0 + 1] * fr
+    return y * db(GAIN.get(kind, -10)), (tk["peak"] / rate if tk.get("align") == "peak" else 0.0)
+
 fx = np.zeros((N, 2), np.float32)
 def place(sig, t):
     i = int(t * SR)
     if sig.ndim == 1: sig = np.stack([sig, sig], 1)
     j = min(N, i + len(sig))
     if 0 <= i < N: fx[i:j] += sig[: j - i]
-steps = {}
+def pan(sig, direction):
+    if sig.ndim == 1: sig = np.stack([sig, sig], 1)
+    a, b = {"whip-left": (-0.6, 0.6), "whip-right": (0.6, -0.6)}.get(direction, (0, 0))
+    lr = np.linspace(a, b, len(sig))
+    return sig * np.stack([1 - lr, 1 + lr], 1)
+SYNTH = {"pop": None, "tick": lambda c: tick(), "paper": lambda c: paper(), "flip": lambda c: paper(), "tear": lambda c: np.concatenate([paper(), paper()]),
+         "thump": lambda c: thump(), "hit": lambda c: thump() * 1.3, "whoosh": lambda c: whoosh(c.get("dir", ""))}
+steps, missing, used = {}, set(), 0
 for c in P.get("sfx", []):
     k = c["kind"]
-    if k == "pop": steps[c["scene"]] = steps.get(c["scene"], -1) + 1; place(pop(steps[c["scene"]]), c["t"])
-    elif k == "tick": place(tick(), c["t"])
-    elif k == "paper": place(paper(), c["t"])
-    elif k == "thump": place(thump(), c["t"])
-    elif k == "whoosh": place(whoosh(c.get("dir", "")), c["t"])
-fx *= db(arg("--fx-db", -6.0))
+    if k == "pop": steps[c.get("scene", 0)] = steps.get(c.get("scene", 0), -1) + 1
+    sig, sync = sample(k, steps.get(c.get("scene", 0), 0))
+    if sig is not None:
+        used += 1
+        if c.get("align") == "end": sync = len(sig) / SR   # a riser that ends on the cue
+        place(pan(sig, c.get("dir", "")) if k == "whoosh" else sig, c["t"] - sync); continue
+    if k == "pop": place(pop(steps[c.get("scene", 0)]) * db(-6), c["t"]); continue
+    if k in SYNTH: place(SYNTH[k](c) * db(-6), c["t"] - (0.26 if k == "whoosh" else 0)); continue
+    missing.add(k)
+fx *= db(arg("--fx-db", 0.0))
+if missing: print(f"no samples and no synth for: {', '.join(sorted(missing))}. Make them: python3 tools/sound.py one <kind> \"<prompt>\"")
+print(f"{used} cues used real samples" if used else "no sfx/index.json: using synthesized effects. Run tools/sound.py sfx for real ones.")
 
 voice = fit(load("public/voice.wav")) if P.get("voice") else np.zeros((N, 2), np.float32)
 mix = voice + fx
@@ -75,7 +110,7 @@ music_path = arg("--music", P.get("music") or "")
 if music_path and os.path.exists(music_path):
     m = load(music_path)
     if len(m) < N: m = np.concatenate([m] * (N // len(m) + 1))
-    m = fit(m) * db(-17)
+    m = fit(m) * db(arg("--music-db", -17.0))
     # duck the music while words play: 50 ms attack, 300 ms release
     lvl = np.abs(voice).mean(1); win = int(0.05 * SR)
     lvl = np.convolve(lvl, np.ones(win) / win, "same")

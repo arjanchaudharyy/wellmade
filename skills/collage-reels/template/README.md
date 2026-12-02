@@ -14,7 +14,7 @@ Everything lands on the voice's words, and the sound effects land with it.
 - Python 3.10+ with `uv`
 - `ffmpeg`
 - For word times from a recording: `whisper-cli` (whisper.cpp) and a `ggml-*.bin` model in `~/.cache/whisper/`, or set `WHISPER_MODEL`
-- For a generated voice: an ElevenLabs API key (optional)
+- For a generated voice, real sound effects, and music: an ElevenLabs API key in `ELEVENLABS_API_KEY` (optional). Keep it in your shell, never in a file in the repo.
 - For cutouts: `rembg`, which `uv` installs. The first run downloads its model (about 170 MB).
 
 ## Steps
@@ -58,7 +58,16 @@ python3 tools/plan.py
 
 This puts every scene and item on its word and writes `src/plan.json`. It stops on any phrase that is not in the voice, and on any missing file. It prints every landing time.
 
-**5. Render the picture, then the sound.**
+**5. Make the sound.** Real effects and a music bed (see the `sound-design` skill):
+
+```bash
+python3 tools/sound.py sfx --style collage --takes 3     # or paper, hand, launch
+python3 tools/sound.py music "bright indie pop, 115 bpm, no vocals" --len 24
+```
+
+Listen to every take. Delete the bad ones. With no `sfx/` folder, `mix.py` falls back to simple synthesized effects.
+
+**6. Render the picture, then mix.**
 
 ```bash
 npx remotion render src/index.ts Reel out/reel.mp4 --codec h264 --crf 16 --muted
@@ -67,7 +76,7 @@ uv run --with numpy --with scipy --with soundfile python tools/mix.py --music mu
 
 To preview with the voice, use `npx remotion studio src/index.ts`. If Remotion cannot download its browser, add `--browser-executable="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"`. A single frame renders with `npx remotion still src/index.ts Reel out/f.png --frame=300`.
 
-**6. Export and check.**
+**7. Export and check.**
 
 ```bash
 sh tools/export.sh ~/Desktop/reel.mp4
@@ -76,24 +85,28 @@ uv run --with pillow python tools/sheet.py ~/Desktop/reel.mp4 ~/Desktop/reel-she
 
 Read the contact sheet. Look at three full-size stills, then watch it with sound.
 
-## The example
+`export.sh` converts Remotion's full-range bt601 pixels to limited-range bt709 before it tags them. Do not skip it. A file that is only tagged bt709 changes color when WhatsApp or Instagram re-encodes it.
 
-`examples/wellmade.reel.json` is the reel we tested this template with: 20.3 s, 8 scenes, 44 items, 30 sound cues. Its voice script is `examples/wellmade.script.txt`.
+## The examples
 
-It uses these files:
+Three tested reels, one for each style the engine builds:
+
+| Example | Style | Length | Voice | Art |
+| --- | --- | --- | --- | --- |
+| `examples/wellmade.reel.json` | collage-reels | 20 s, 8 scenes | ElevenLabs, script in `wellmade.script.txt` | This repo's `assets/` and a NASA photo (below) |
+| `examples/paper-cutout.reel.json` | paper-cutout-stories | 21 s, 7 scenes, 13 caption cards | ElevenLabs, script in `paper-cutout.script.txt` | `examples/make_story_assets.py` |
+| `examples/hand-drawn.reel.json` | hand-drawn-animation | 10 s, 3 scenes | none (music only) | `examples/make_story_assets.py` |
+
+The wellmade reel uses these files:
 - Images from this repo's `assets/`: `gpu.png`, `pricing.png`, and the three `poster-*.png` files.
 - A public-domain NASA photo: "Aldrin Apollo 11 original.jpg" on Wikimedia Commons. It is cut into three files:
   - `astronaut.png`: the whole body, no crop
   - `astronaut-head.png`: `--crop 690,30,560,470` on the 1920 px version
   - `astronaut-body.png`: `--crop 0,500,1920,1432`
 
-The test exported at -14.1 LUFS, with a true peak of -1.6 dBTP. Picture plus sound took about 2 minutes on an M-series Mac.
+The two story examples use plain placeholder shapes. Run `uv run --with pillow python examples/make_story_assets.py` first. Replace the shapes with real art.
 
-`examples/engine-features.reel.json` tests the parts that the `paper-cutout-stories` and `hand-drawn-animation` styles use. It has two scenes:
-- A kraft scene with a camera push, a grade, a vignette, and grain on top. In it, a route draws itself, a stamp slams down, a puppet body sways from its feet, and a torn caption card shows words one by one with red highlights.
-- A letterboxed scene with a caption bar. In it, a 12 fps image sequence boils on twos with a glow, and embers rise around it.
-
-Run `examples/make_test_frames.py` first to make its frames.
+All three exported at -14 to -14.7 LUFS with a true peak near -1.4 dBTP. A 20 s reel renders in about 2 minutes on an M-series Mac.
 
 ## Files
 
@@ -106,10 +119,11 @@ template/
   tools/voice.py            recording, ElevenLabs, or macOS say -> public/voice.wav + voice/words.json
   tools/cutout.py           photo -> sticker PNG with a white edge (rembg)
   tools/plan.py             reel.json + words.json -> src/plan.json
-  tools/mix.py              voice + music + synthesized effects -> out/mix.wav
-  tools/export.sh           picture + mix -> final MP4 (H.264, bt709, AAC 48 kHz, -14 LUFS)
+  tools/sound.py            ElevenLabs sound effects palette + music bed -> sfx/, music/
+  tools/mix.py              voice + music + effects (real samples, or synthesized) -> out/mix.wav
+  tools/export.sh           picture + mix -> final MP4 (H.264, converted to bt709, AAC 48 kHz, -14 LUFS)
   tools/sheet.py            contact sheet, one frame every 0.5 s
-  examples/                 a tested reel.json and its script
+  examples/                 three tested reels, their scripts, and a placeholder-art generator
 ```
 
 ## Limits

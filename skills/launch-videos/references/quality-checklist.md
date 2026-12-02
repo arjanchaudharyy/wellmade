@@ -56,7 +56,7 @@ ffmpeg -i final.mp4 -af silencedetect=noise=-40dB:d=0.6 -f null - 2>&1 | grep si
 
 ### End card and export
 - [ ] Name, one-line promise, URL, and one call to action, held at least 2 to 3 seconds.
-- [ ] Correct size and frame rate for the platform; full bt709 color tags.
+- [ ] Correct size and frame rate for the platform; bt709 pixels and tags (export.sh converts them).
 - [ ] Plays correctly in a messaging app preview and on X.
 
 ### Rights

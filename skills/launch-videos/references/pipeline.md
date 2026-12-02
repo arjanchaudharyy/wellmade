@@ -58,13 +58,17 @@ ffmpeg -i video.mp4 -i mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -s
 
 - 1920x1080 (16:9) for X and LinkedIn; 1080x1920 (9:16) for Reels, Shorts, and TikTok if needed.
 - H.264 video, AAC 48 kHz audio, about -14 LUFS.
-- Tag the color space fully, or some messaging apps preview the video with a green tint:
+- Convert the pixels to bt709, then tag them. A Remotion render is full-range bt601. If you only add bt709 tags, apps that trust the tags (WhatsApp, Instagram) shift the colors, and reds shift most. Untagged video can show a green tint.
 
 ```bash
-ffmpeg -i in.mp4 -c:v libx264 -pix_fmt yuv420p \
+ffmpeg -i in.mp4 \
+  -vf "scale=in_color_matrix=bt601:in_range=full:out_color_matrix=bt709:out_range=tv,format=yuv420p" \
+  -c:v libx264 -pix_fmt yuv420p -x264-params colorprim=bt709:transfer=bt709:colormatrix=bt709:range=tv \
   -color_primaries bt709 -color_trc bt709 -colorspace bt709 \
   -c:a copy out.mp4
 ```
+
+- Check it: decode one frame with `-vf scale=in_color_matrix=bt709:in_range=tv,format=rgb24` and compare a flat color with the same frame from `npx remotion still`. They must match within about 5 levels.
 
 ## Versioning
 

@@ -11,3 +11,5 @@ music/
 *.wav
 *.mp3
 __pycache__/
+sfx/
+.env

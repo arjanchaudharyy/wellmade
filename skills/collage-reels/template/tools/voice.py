@@ -3,6 +3,7 @@
     python3 tools/voice.py file <audio-or-video>        # your own recording, or the audio of a clip you are editing
     python3 tools/voice.py elevenlabs script.txt [--voice <voice_id>]   # needs ELEVENLABS_API_KEY
     python3 tools/voice.py say script.txt [--voice Samantha]            # macOS draft voice, for timing only
+    add --pad 0.35 to put silence before the first word (the default for say and elevenlabs; 0 for file)
 
 `file` and `say` get word times from whisper.cpp (`whisper-cli`, model in WHISPER_MODEL or ~/.cache/whisper/).
 `elevenlabs` gets them from the API's character alignment, so no transcription is needed.
@@ -70,6 +71,12 @@ elif mode == "elevenlabs":
 else:
     sys.exit(__doc__)
 
+# a short silence before the first word, so frame 1 can already show the scene (a generated voice starts at 0.0 s)
+pad = float(arg("--pad", "0" if mode == "file" else "0.35"))
+if pad > 0:
+    tmp = os.path.join(tempfile.mkdtemp(), "p.wav"); os.replace("public/voice.wav", tmp)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmp, "-af", f"adelay={int(pad * 1000)}", "-ac", "1", "-ar", "48000", "public/voice.wav"], check=True)
+    words = [{**w, "s": round(w["s"] + pad, 3), "e": round(w["e"] + pad, 3)} for w in words]
 json.dump(words, open("voice/words.json", "w"), indent=0)
 print(f"{len(words)} words, {words[-1]['e']:.2f} s -> public/voice.wav, voice/words.json")
 print(" ".join(f"{w['w']}@{w['s']:.2f}" for w in words))

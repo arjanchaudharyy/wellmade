@@ -4,7 +4,9 @@
 
 **Skills that make coding agents build software that looks made, not generated.**
 
-Design, UI engineering, writing, testing, backend correctness, shipping, launch videos, and how to drive an agent. Eight in-depth skills for Claude Code and any agent that reads `SKILL.md` files.
+Design, landing pages, UI engineering, launch films, reels, animation, sound design, writing, testing, backend correctness, shipping, and how to drive an agent. Thirteen in-depth skills for Claude Code and any agent that reads `SKILL.md` files.
+
+[wellmade-two.vercel.app](https://wellmade-two.vercel.app) · built with the `landing-pages` skill
 
 </div>
 
@@ -148,7 +150,10 @@ Give it a website link and it makes the short style in that site's colors, font,
 | **[backend-correctness](skills/backend-correctness/SKILL.md)** | Backend and data code that holds under concurrency, time, and change. Races, locks, migrations, data lifetime, authorization. |
 | **[shipping-to-production](skills/shipping-to-production/SKILL.md)** | Branch and PR discipline, CI, the review gate, secrets and environments, safe migrations, rollbacks, and a launch checklist. |
 | **[launch-videos](skills/launch-videos/SKILL.md)** | Plan, script, build, score, and audit a launch video in two proven styles: archive cinematic and clean motion graphics. Proposal, motion, sound, pipeline, and a frame-by-frame checklist. |
-| **[collage-reels](skills/collage-reels/SKILL.md)** | Make or edit a 9:16 scrapbook collage reel: photo stickers with a white edge on paper, four type roles, notes, polaroids, whips, all landing on the voice's words. Includes a tested Remotion starter with cutout, voice, plan, mix, and export tools. |
+| **[collage-reels](skills/collage-reels/SKILL.md)** | Make or edit a 9:16 scrapbook collage reel: photo stickers with a white edge on paper, four type roles, notes, polaroids, whips, all landing on the voice's words. Includes a tested Remotion starter with cutout, voice, plan, sound, mix, and export tools. |
+| **[paper-cutout-stories](skills/paper-cutout-stories/SKILL.md)** | A narrated 60 to 90 s story in a paper-cutout, stop-motion look: the five-part story shape, layered scenes, puppets on twos, a torn caption card that fills word by word, tears, stamps, and date flips. Decoded from a reference frame by frame, with a tested example on the same engine. |
+| **[hand-drawn-animation](skills/hand-drawn-animation/SKILL.md)** | A short hand-drawn 2D animation: drawings on threes, line boil, impact frames, a stepped zoom, sparks, a title that breaks up, and a letterbox caption. Covers AI-assisted drawings, timing sheets, and a Remotion path and an ffmpeg-only path, both tested. |
+| **[sound-design](skills/sound-design/SKILL.md)** | The sound of a video: five layers, a palette per style, real effects and music from ElevenLabs, placement to the frame, variation, ducking, and a -14 LUFS master. |
 | **[driving-coding-agents](skills/driving-coding-agents/SKILL.md)** | Get more from an agent with less back-and-forth. Briefs with a finish line, scope control, review, and the habits that cause rework. |
 
 Each skill is one `SKILL.md` with principles, concrete rules, anti-patterns, and a before-you-ship checklist. Some carry a `references/` folder with starter files.

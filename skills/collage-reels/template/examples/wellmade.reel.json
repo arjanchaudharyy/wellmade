@@ -9,8 +9,9 @@
      "text": "this is",
      "at": "this",
      "x": 110,
-     "y": 330,
-     "size": 96
+     "y": 320,
+     "size": 120,
+     "sfx": "marker"
     },
     {
      "kind": "display",
@@ -18,16 +19,17 @@
      "at": "wellmade",
      "x": 90,
      "y": 470,
-     "size": 210
+     "size": 240
     },
     {
      "kind": "sticker",
      "src": "astronaut.png",
-     "at": "this",
+     "at": 0,
      "x": 560,
-     "y": 1260,
-     "w": 470,
-     "rot": -4
+     "y": 1240,
+     "w": 600,
+     "rot": -4,
+     "delay": -0.15
     },
     {
      "kind": "doodle",
@@ -35,10 +37,25 @@
      "at": "wellmade",
      "delay": 0.35,
      "x": 470,
-     "y": 590,
-     "w": 700
+     "y": 610,
+     "w": 760,
+     "sfx": "marker"
+    },
+    {
+     "kind": "doodle",
+     "shape": "sparkle",
+     "at": "wellmade",
+     "delay": 0.5,
+     "x": 930,
+     "y": 330,
+     "w": 90,
+     "color": "pink"
     }
-   ]
+   ],
+   "camera": {
+    "from": 1,
+    "to": 1.06
+   }
   },
   {
    "from": "it's a set",
@@ -52,15 +69,15 @@
      "sync": true,
      "x": 80,
      "y": 230,
-     "size": 104
+     "size": 130
     },
     {
      "kind": "display",
      "text": "for agents",
      "at": "coding",
      "x": 70,
-     "y": 360,
-     "size": 150
+     "y": 380,
+     "size": 200
     },
     {
      "kind": "sticker",
@@ -71,17 +88,17 @@
      },
      "at": "skills",
      "x": 880,
-     "y": 640,
-     "w": 230,
+     "y": 1000,
+     "w": 340,
      "rot": 6
     },
     {
      "kind": "card",
      "src": "gpu.png",
      "at": "coding",
-     "x": 400,
-     "y": 960,
-     "w": 640,
+     "x": 360,
+     "y": 1000,
+     "w": 620,
      "rot": -5
     },
     {
@@ -89,11 +106,15 @@
      "src": "pricing.png",
      "at": "agents",
      "x": 680,
-     "y": 1380,
-     "w": 620,
+     "y": 1450,
+     "w": 660,
      "rot": 4
     }
-   ]
+   ],
+   "camera": {
+    "from": 1,
+    "to": 1.06
+   }
   },
   {
    "from": "design",
@@ -105,8 +126,8 @@
      "src": "astronaut-head.png",
      "at": "design",
      "x": 540,
-     "y": 900,
-     "w": 440,
+     "y": 880,
+     "w": 560,
      "still": false
     },
     {
@@ -114,54 +135,60 @@
      "text": "design",
      "at": "design",
      "x": 230,
-     "y": 420,
+     "y": 400,
      "rot": -6,
-     "color": "yellow"
+     "color": "yellow",
+     "w": 300
     },
     {
      "kind": "note",
      "text": "interfaces",
      "at": "interfaces",
-     "x": 820,
-     "y": 400,
+     "x": 850,
+     "y": 380,
      "rot": 5,
-     "color": "pink"
+     "color": "pink",
+     "w": 300
     },
     {
      "kind": "note",
      "text": "writing",
      "at": "writing",
-     "x": 170,
-     "y": 760,
+     "x": 160,
+     "y": 780,
      "rot": 4,
-     "color": "blue"
+     "color": "blue",
+     "w": 300
     },
     {
      "kind": "note",
      "text": "testing",
      "at": "testing",
-     "x": 900,
-     "y": 760,
+     "x": 920,
+     "y": 780,
      "rot": -4,
-     "color": "green"
+     "color": "green",
+     "w": 300
     },
     {
      "kind": "note",
      "text": "backend",
      "at": "backend",
-     "x": 260,
-     "y": 1130,
+     "x": 250,
+     "y": 1170,
      "rot": -3,
-     "color": "orange"
+     "color": "orange",
+     "w": 300
     },
     {
      "kind": "note",
      "text": "shipping",
      "at": "shipping",
-     "x": 840,
-     "y": 1150,
+     "x": 850,
+     "y": 1190,
      "rot": 6,
-     "color": "yellow"
+     "color": "yellow",
+     "w": 300
     },
     {
      "kind": "display",
@@ -170,8 +197,8 @@
      "sync": true,
      "align": "center",
      "x": 540,
-     "y": 1330,
-     "size": 120
+     "y": 1390,
+     "size": 160
     },
     {
      "kind": "serif",
@@ -179,17 +206,22 @@
      "at": "at once",
      "align": "center",
      "x": 540,
-     "y": 1460,
-     "size": 100
+     "y": 1540,
+     "size": 120
     },
     {
      "kind": "counter",
      "label": "skills open",
      "at": "design",
      "x": 540,
-     "y": 1640
+     "y": 1700,
+     "size": 44
     }
-   ]
+   ],
+   "camera": {
+    "from": 1,
+    "to": 1.06
+   }
   },
   {
    "from": "it edits",
@@ -206,8 +238,8 @@
      "sync": true,
      "align": "center",
      "x": 540,
-     "y": 860,
-     "size": 110,
+     "y": 820,
+     "size": 150,
      "color": "cream",
      "italic": true
     },
@@ -218,9 +250,19 @@
      "align": "center",
      "x": 540,
      "y": 1010,
-     "size": 190,
+     "size": 280,
      "color": "yellow",
      "shadow": "#7a4b00"
+    },
+    {
+     "kind": "doodle",
+     "shape": "scribble",
+     "at": "videos",
+     "delay": 0.15,
+     "x": 540,
+     "y": 1160,
+     "w": 420,
+     "color": "yellow"
     }
    ]
   },
@@ -236,8 +278,8 @@
      "text": "like this",
      "at": "like this",
      "x": 120,
-     "y": 250,
-     "size": 90,
+     "y": 240,
+     "size": 120,
      "color": "yellow"
     },
     {
@@ -247,8 +289,8 @@
      "tracks": true,
      "at": "like",
      "x": 540,
-     "y": 720,
-     "w": 900,
+     "y": 730,
+     "w": 980,
      "rot": -2
     },
     {
@@ -259,7 +301,7 @@
      "at": "and this",
      "x": 330,
      "y": 1350,
-     "w": 500,
+     "w": 540,
      "rot": -7
     },
     {
@@ -270,7 +312,7 @@
      "at": "and this#2",
      "x": 760,
      "y": 1480,
-     "w": 500,
+     "w": 540,
      "rot": 6
     },
     {
@@ -297,16 +339,16 @@
      "at": "it works",
      "sync": true,
      "x": 90,
-     "y": 300,
-     "size": 104
+     "y": 280,
+     "size": 140
     },
     {
      "kind": "pill",
      "text": "Claude Code",
      "at": "claude",
-     "x": 380,
-     "y": 520,
-     "size": 64,
+     "x": 420,
+     "y": 500,
+     "size": 84,
      "color": "#ffb3c9",
      "rot": -3
     },
@@ -316,16 +358,16 @@
      "at": "and in any",
      "sync": true,
      "x": 90,
-     "y": 760,
-     "size": 78
+     "y": 720,
+     "size": 96
     },
     {
      "kind": "pill",
      "text": "SKILL.md",
      "at": "skill files",
-     "x": 600,
-     "y": 940,
-     "size": 64,
+     "x": 620,
+     "y": 900,
+     "size": 84,
      "color": "#9cc6ef",
      "rot": 3
     },
@@ -338,8 +380,8 @@
      },
      "at": "agent",
      "x": 560,
-     "y": 1450,
-     "w": 380,
+     "y": 1420,
+     "w": 520,
      "rot": -3
     },
     {
@@ -347,12 +389,27 @@
      "shape": "sparkle",
      "at": "skill files",
      "delay": 0.25,
-     "x": 880,
-     "y": 830,
-     "w": 90,
+     "x": 930,
+     "y": 790,
+     "w": 110,
      "color": "pink"
+    },
+    {
+     "kind": "doodle",
+     "shape": "arrow",
+     "at": "skill files",
+     "delay": 0.35,
+     "x": 300,
+     "y": 1020,
+     "w": 200,
+     "color": "blue",
+     "rot": 10
     }
-   ]
+   ],
+   "camera": {
+    "from": 1,
+    "to": 1.06
+   }
   },
   {
    "from": "anyway",
@@ -365,8 +422,8 @@
      "at": "anyway",
      "align": "center",
      "x": 540,
-     "y": 900,
-     "size": 120,
+     "y": 860,
+     "size": 190,
      "italic": true
     },
     {
@@ -376,7 +433,17 @@
      "delay": 0.25,
      "x": 540,
      "y": 1040,
-     "size": 30
+     "size": 48
+    },
+    {
+     "kind": "sticker",
+     "src": "astronaut-head.png",
+     "at": "anyway",
+     "delay": 0.1,
+     "x": 540,
+     "y": 1440,
+     "w": 420,
+     "rot": -6
     }
    ]
   },
@@ -391,8 +458,8 @@
      "at": "that's",
      "align": "center",
      "x": 540,
-     "y": 330,
-     "size": 120
+     "y": 320,
+     "size": 140
     },
     {
      "kind": "display",
@@ -401,7 +468,7 @@
      "align": "center",
      "x": 540,
      "y": 500,
-     "size": 220
+     "size": 250
     },
     {
      "kind": "doodle",
@@ -420,7 +487,7 @@
      "align": "center",
      "x": 540,
      "y": 740,
-     "size": 64
+     "size": 76
     },
     {
      "kind": "sticker",
@@ -428,8 +495,8 @@
      "at": "wellmade",
      "delay": 0.2,
      "x": 540,
-     "y": 1350,
-     "w": 400
+     "y": 1330,
+     "w": 520
     },
     {
      "kind": "sticker",
@@ -440,9 +507,9 @@
      },
      "at": "wellmade",
      "delay": 0.45,
-     "x": 220,
+     "x": 200,
      "y": 1500,
-     "w": 260,
+     "w": 320,
      "rot": -8
     },
     {
@@ -450,9 +517,9 @@
      "src": "astronaut-head.png",
      "at": "wellmade",
      "delay": 0.6,
-     "x": 880,
+     "x": 890,
      "y": 1450,
-     "w": 260,
+     "w": 320,
      "rot": 8
     },
     {
@@ -460,9 +527,9 @@
      "text": "say hi :)",
      "at": "wellmade",
      "delay": 0.9,
-     "x": 700,
-     "y": 1000,
-     "size": 80,
+     "x": 690,
+     "y": 990,
+     "size": 96,
      "rot": -6
     },
     {
@@ -484,7 +551,18 @@
      "w": 44,
      "color": "yellow"
     }
-   ]
+   ],
+   "camera": {
+    "from": 1,
+    "to": 1.06
+   }
+  }
+ ],
+ "sfx": [
+  {
+   "at": "that's",
+   "kind": "riser",
+   "align": "end"
   }
  ]
 }

@@ -71,4 +71,4 @@ Put the name reveal near the middle (around 40 percent in), not at the end. Peop
 
 ## Export
 
-1920x1080, 30 fps, H.264, AAC 48 kHz, about -14 LUFS integrated, full bt709 color tags (without them some messaging apps preview the video with a green tint).
+1920x1080, 30 fps, H.264, AAC 48 kHz, about -14 LUFS integrated, bt709 pixels and tags (convert, then tag: tags alone make WhatsApp shift the colors).

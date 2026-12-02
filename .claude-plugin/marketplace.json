@@ -10,8 +10,8 @@
     {
       "name": "wellmade",
       "source": "./",
-      "description": "Design systems, UI engineering, launch videos, writing, testing, backend correctness, shipping, and driving coding agents.",
-      "homepage": "https://github.com/arjanchaudharyy/wellmade",
+      "description": "Design systems, landing pages, UI engineering, launch films, reels, animation, sound design, writing, testing, backend correctness, shipping, and driving coding agents.",
+      "homepage": "https://wellmade-two.vercel.app",
       "repository": "https://github.com/arjanchaudharyy/wellmade",
       "license": "MIT"
     }

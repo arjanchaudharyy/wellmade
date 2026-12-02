@@ -1,0 +1,632 @@
+{
+ "lead": 0.1,
+ "tail": 1.4,
+ "look": {
+  "in": "cut",
+  "grade": {
+   "warm": 0.2,
+   "sat": 0.9,
+   "contrast": 1.05
+  },
+  "vignette": 0.6,
+  "texture": 0.3
+ },
+ "captionStyle": {
+  "sync": true,
+  "reveal": "pop",
+  "enter": "fade",
+  "jitter": 2.5,
+  "letterShadow": true,
+  "align": "left",
+  "font": "Oswald",
+  "weight": 700,
+  "size": 80,
+  "lh": 1.1,
+  "padX": 66,
+  "padY": 24,
+  "w": 730,
+  "x": 540,
+  "y": 1448,
+  "paper": "#f4e2c6",
+  "color": "#181c28",
+  "hlColor": "#c02810"
+ },
+ "captions": [
+  {
+   "at": "This recipe",
+   "text": "THIS RECIPE CARD",
+   "hl": [
+    "card"
+   ]
+  },
+  {
+   "at": "is on every",
+   "text": "IS ON EVERY PHONE IN THE CITY.",
+   "hl": [
+    "phone"
+   ]
+  },
+  {
+   "at": "But it began",
+   "text": "BUT IT BEGAN IN 1952.",
+   "hl": [
+    "1952"
+   ]
+  },
+  {
+   "at": "A cook",
+   "text": "A COOK NAMED ASHA",
+   "hl": [
+    "asha"
+   ]
+  },
+  {
+   "at": "walked",
+   "text": "WALKED 500 KILOMETERS",
+   "hl": [
+    "500"
+   ]
+  },
+  {
+   "at": "to sell",
+   "text": "TO SELL HER PICKLES."
+  },
+  {
+   "at": "Her letters",
+   "text": "HER LETTERS HOME",
+   "hl": [
+    "letters"
+   ]
+  },
+  {
+   "at": "took",
+   "text": "TOOK 10 DAYS.",
+   "hl": [
+    "days"
+   ]
+  },
+  {
+   "at": "So she",
+   "text": "SO SHE WROTE EVERY RECIPE",
+   "hl": [
+    "recipe"
+   ]
+  },
+  {
+   "at": "on one card",
+   "text": "ON ONE CARD.",
+   "hl": [
+    "card"
+   ]
+  },
+  {
+   "at": "10 days became",
+   "text": "10 DAYS BECAME 10 SECONDS.",
+   "hl": [
+    "seconds"
+   ]
+  },
+  {
+   "at": "Every card",
+   "text": "EVERY CARD YOU SCAN TODAY"
+  },
+  {
+   "at": "began with",
+   "text": "BEGAN WITH HER.",
+   "hl": [
+    "her"
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "bg": {
+    "kind": "flat",
+    "color": "#e2c8a0"
+   },
+   "camera": {
+    "keys": [
+     [
+      "card",
+      {
+       "scale": 2.4,
+       "x": 380,
+       "y": 980,
+       "dur": 0.5
+      }
+     ]
+    ]
+   },
+   "items": [
+    {
+     "kind": "layer",
+     "src": "pc/sky.png",
+     "depth": 0.35,
+     "enter": "none",
+     "at": 0
+    },
+    {
+     "kind": "layer",
+     "src": "pc/stall.png",
+     "y": 1150,
+     "depth": 0.7,
+     "enter": "none",
+     "at": 0,
+     "edge": 5
+    },
+    {
+     "kind": "layer",
+     "src": "pc/card.png",
+     "x": 380,
+     "y": 980,
+     "w": 200,
+     "enter": "drop",
+     "at": 0.1,
+     "edge": 5,
+     "rot": -3,
+     "sfx": "paper"
+    },
+    {
+     "kind": "layer",
+     "src": "pc/counter.png",
+     "y": 1720,
+     "depth": 1.4,
+     "enter": "none",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "from": "But it began",
+   "bg": {
+    "kind": "flat",
+    "color": "#4a3324"
+   },
+   "camera": {
+    "from": 1,
+    "to": 1.04
+   },
+   "items": [
+    {
+     "kind": "dateflip",
+     "at": "began",
+     "x": 540,
+     "y": 760,
+     "header": "YEAR",
+     "values": [
+      [
+       0,
+       "1946"
+      ],
+      [
+       0.3,
+       "1949"
+      ],
+      [
+       "1952",
+       "1952"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "from": "A cook",
+   "bg": {
+    "kind": "flat",
+    "color": "#c8d6c4"
+   },
+   "camera": {
+    "from": 1,
+    "to": 1.05,
+    "focus": [
+     600,
+     800
+    ]
+   },
+   "items": [
+    {
+     "kind": "layer",
+     "src": "pc/land.png",
+     "w": 1300,
+     "depth": 0.35,
+     "enter": "none",
+     "at": 0
+    },
+    {
+     "kind": "layer",
+     "src": "pc/tag-village.png",
+     "x": 300,
+     "y": 360,
+     "w": 260,
+     "enter": "drop",
+     "at": 0.05,
+     "edge": 5,
+     "sfx": "paper"
+    },
+    {
+     "kind": "layer",
+     "src": "pc/tag-city.png",
+     "x": 790,
+     "y": 1090,
+     "w": 240,
+     "enter": "drop",
+     "at": 0.25,
+     "edge": 5,
+     "sfx": "paper"
+    },
+    {
+     "kind": "route",
+     "at": "walked",
+     "points": [
+      [
+       300,
+       430
+      ],
+      [
+       460,
+       640
+      ],
+      [
+       620,
+       820
+      ],
+      [
+       790,
+       1020
+      ]
+     ],
+     "dur": 1.5,
+     "color": "#a25b42",
+     "stroke": 9,
+     "dash": "0 18",
+     "follower": {
+      "src": "pc/walker.png",
+      "w": 90
+     }
+    },
+    {
+     "kind": "stamp",
+     "at": "500",
+     "text": "500 KM",
+     "x": 760,
+     "y": 640,
+     "rot": -4,
+     "color": "#c25136",
+     "font": "Oswald",
+     "size": 96,
+     "distress": 0.25,
+     "shake": 6
+    }
+   ]
+  },
+  {
+   "from": "Her letters",
+   "bg": {
+    "kind": "flat",
+    "color": "#78543a"
+   },
+   "camera": {
+    "from": 1,
+    "to": 1.04,
+    "focus": [
+     540,
+     900
+    ]
+   },
+   "gradeKeys": [
+    [
+     "days",
+     {
+      "warm": 0,
+      "sat": 0.6,
+      "bright": 0.85,
+      "tint": "#3a5a8a",
+      "tintAmt": 0.35,
+      "dur": 1.0
+     }
+    ]
+   ],
+   "tear": {
+    "at": "days",
+    "dur": 0.7,
+    "gap": 0.35
+   },
+   "items": [
+    {
+     "kind": "layer",
+     "src": "pc/room.png",
+     "depth": 0.35,
+     "enter": "none",
+     "at": 0
+    },
+    {
+     "kind": "layer",
+     "src": "pc/body.png",
+     "x": 540,
+     "y": 1050,
+     "w": 600,
+     "enter": "none",
+     "at": 0,
+     "step": 2,
+     "origin": "50% 100%",
+     "edge": 5,
+     "keys": [
+      [
+       0.6,
+       {
+        "rot": 2
+       }
+      ],
+      [
+       1.2,
+       {
+        "rot": -2
+       }
+      ],
+      [
+       1.8,
+       {
+        "rot": 1
+       }
+      ]
+     ]
+    },
+    {
+     "kind": "layer",
+     "src": "pc/arm.png",
+     "x": 540,
+     "y": 1050,
+     "w": 600,
+     "enter": "none",
+     "at": 0,
+     "step": 2,
+     "origin": "68% 38%",
+     "edge": 5,
+     "z": 3,
+     "keys": [
+      [
+       "took",
+       {
+        "rot": -35
+       }
+      ],
+      [
+       "days",
+       {
+        "rot": 0
+       }
+      ]
+     ]
+    },
+    {
+     "kind": "layer",
+     "src": "pc/head-happy.png",
+     "x": 540,
+     "y": 1050,
+     "w": 600,
+     "enter": "none",
+     "at": 0,
+     "step": 2,
+     "origin": "50% 30%",
+     "edge": 5,
+     "z": 4,
+     "swap": [
+      [
+       "days",
+       "pc/head-sad.png"
+      ]
+     ],
+     "keys": [
+      [
+       "days",
+       {
+        "rot": -5
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "from": "So she",
+   "in": "rip",
+   "bg": {
+    "kind": "flat",
+    "color": "#e2c8a0"
+   },
+   "camera": {
+    "from": 1.04,
+    "to": 1
+   },
+   "items": [
+    {
+     "kind": "layer",
+     "src": "pc/body.png",
+     "x": 360,
+     "y": 1050,
+     "w": 600,
+     "enter": "none",
+     "at": 0,
+     "edge": 5,
+     "step": 2
+    },
+    {
+     "kind": "layer",
+     "src": "pc/head-happy.png",
+     "x": 360,
+     "y": 1050,
+     "w": 600,
+     "enter": "none",
+     "at": 0,
+     "edge": 5,
+     "step": 2
+    },
+    {
+     "kind": "layer",
+     "src": "pc/card.png",
+     "x": 760,
+     "y": 820,
+     "w": 300,
+     "enter": "drop",
+     "at": "card",
+     "edge": 5,
+     "rot": 4,
+     "sfx": "paper"
+    }
+   ]
+  },
+  {
+   "from": "10 days became",
+   "bg": {
+    "kind": "flat",
+    "color": "#c8d6c4"
+   },
+   "items": [
+    {
+     "kind": "layer",
+     "src": "pc/land.png",
+     "w": 1300,
+     "depth": 0.35,
+     "enter": "none",
+     "at": 0
+    },
+    {
+     "kind": "route",
+     "at": 0,
+     "points": [
+      [
+       300,
+       430
+      ],
+      [
+       460,
+       640
+      ],
+      [
+       620,
+       820
+      ],
+      [
+       790,
+       1020
+      ]
+     ],
+     "dur": 1.2,
+     "color": "#a25b42",
+     "stroke": 4,
+     "dash": "1 0",
+     "along": {
+      "src": "pc/pole.png",
+      "every": 90,
+      "w": 34
+     }
+    },
+    {
+     "kind": "stamp",
+     "at": 0,
+     "text": "10 DAYS",
+     "x": 700,
+     "y": 560,
+     "rot": -4,
+     "color": "#c25136",
+     "font": "Oswald",
+     "size": 90,
+     "distress": 0.25,
+     "strike": {
+      "at": "seconds",
+      "angle": -18,
+      "color": "#c02810"
+     }
+    },
+    {
+     "kind": "stamp",
+     "at": "seconds",
+     "delay": 0.25,
+     "text": "10 SEC",
+     "x": 640,
+     "y": 800,
+     "rot": 3,
+     "color": "#2e7878",
+     "font": "Oswald",
+     "size": 90,
+     "distress": 0.2,
+     "shake": 6
+    }
+   ]
+  },
+  {
+   "from": "Every card",
+   "in": "dark",
+   "bg": {
+    "kind": "flat",
+    "color": "#e2c8a0"
+   },
+   "grade": {
+    "warm": 0.1,
+    "sat": 0.7,
+    "bright": 0.85
+   },
+   "gradeKeys": [
+    [
+     "began",
+     {
+      "warm": 0.35,
+      "sat": 1.05,
+      "bright": 1.05,
+      "dur": 2.0
+     }
+    ]
+   ],
+   "items": [
+    {
+     "kind": "title",
+     "at": 0.15,
+     "lines": [
+      "ASHA",
+      "1952"
+     ],
+     "colors": [
+      "#d46241",
+      "#181c28"
+     ],
+     "size": 190,
+     "x": 540,
+     "y": 760,
+     "confetti": 36
+    },
+    {
+     "kind": "layer",
+     "src": "pc/card.png",
+     "x": 540,
+     "y": 1130,
+     "w": 220,
+     "enter": "rise",
+     "at": "began",
+     "edge": 5,
+     "glow": {
+      "color": "#ffc56a",
+      "r": 18
+     },
+     "sfx": "paper"
+    }
+   ]
+  }
+ ],
+ "music": "music/track.mp3",
+ "sfx": [
+  {
+   "at": "began",
+   "delay": 0.3,
+   "kind": "flip"
+  },
+  {
+   "at": "1952",
+   "kind": "flip"
+  },
+  {
+   "at": "walked",
+   "kind": "whoosh"
+  }
+ ]
+}

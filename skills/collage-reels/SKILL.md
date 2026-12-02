@@ -27,7 +27,7 @@ Both use the starter project in `template/`. Follow `template/README.md` for the
 3. **Shot list.** One scene per one to three lines. Change the background every scene: paper, gingham, graph paper, kraft, blush, butter, dark, or a real photo. Decide which word each element lands on.
 4. **Assets.** Cut every person and object with `tools/cutout.py`. Make a separate head cutout when you want the big-head look. Use real screenshots, real posters, real photos. Get consent for every face.
 5. **Build.** Write `reel.json` (fields in `references/reel-json.md`). Run `tools/plan.py`. It fails on any phrase that is not in the voice and on any missing file.
-6. **Render, mix, export.** Picture with Remotion, sound with `tools/mix.py`, one file with `tools/export.sh`.
+6. **Render, mix, export.** Picture with Remotion, effects and music with `tools/sound.py`, the mix with `tools/mix.py`, one file with `tools/export.sh`.
 7. **Audit.** Contact sheet, three stills at phone size, then watch it with sound. Use the checklist below.
 
 ## The look
@@ -61,7 +61,8 @@ Never more than these four. The display word is one to three words, never a sent
 ## Sound
 
 - The voice leads. Warm, close, a little amused. Pace with pauses.
-- A small pitched pop on each landing, rising through a scene. A paper sound on cards. A whoosh into each whip. A thump on a stamp.
+- A small pitched pop on each landing, rising through a scene. A paper sound on cards. A whoosh that peaks on each whip. A thump on a stamp. A riser into the end card.
+- Use real effects: `tools/sound.py sfx --style collage` makes a palette with ElevenLabs. The `sound-design` skill has the rules for placement, levels, and variation.
 - Music sits under the voice and ducks while words play. Only licensed or original music.
 - Export at -14 LUFS, true peak under -1.5 dBTP.
 

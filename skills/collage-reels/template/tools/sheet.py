@@ -9,7 +9,10 @@ src, out = sys.argv[1], sys.argv[2]
 arg = lambda k, d: type(d)(sys.argv[sys.argv.index(k) + 1]) if k in sys.argv else d
 step, cols = arg("--step", 0.5), arg("--cols", 12)
 tmp = tempfile.mkdtemp()
-subprocess.run(["ffmpeg", "-v", "error", "-i", src, "-vf", f"fps={1 / step},scale=-1:400", os.path.join(tmp, "f%04d.png")], check=True)
+# take the exact frame at 0, step, 2*step ... (the fps filter would shift each pick by up to half a step)
+rate = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=r_frame_rate", "-of", "default=nw=1:nk=1", src], check=True, capture_output=True, text=True).stdout.strip().strip(",")
+num, den = (rate.split("/") + ["1"])[:2]; every = max(1, round(step * float(num) / float(den))); step = every * float(den) / float(num)
+subprocess.run(["ffmpeg", "-v", "error", "-i", src, "-vf", f"select='not(mod(n\\,{every}))',scale=-1:400", "-fps_mode", "vfr", os.path.join(tmp, "f%04d.png")], check=True)
 files = sorted(os.listdir(tmp)); w, h = Image.open(os.path.join(tmp, files[0])).size; pad = 4
 rows = -(-len(files) // cols)
 sheet = Image.new("RGB", (cols * (w + pad) + pad, rows * (h + pad) + pad), "white")
