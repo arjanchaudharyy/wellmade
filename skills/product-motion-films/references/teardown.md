@@ -13,31 +13,31 @@ Times are the start of each section, in seconds.
 
 | Time | Section | What happens |
 | --- | --- | --- |
-| 0.00 | Intro word | "Introducing" scrambles in on a pale field, then scrambles out. |
+| 0.00 | Intro word | One intro word scrambles in on a pale field, then scrambles out. |
 | 1.00 | Name | The logo, and the product name scrambles in beside it. |
 | 2.55 | Card | A screenshot card cuts in at 58% of the frame width and drifts larger. |
 | 3.40 | Hero | A hard cut to the hero image at full bleed. The title scrambles in over it. |
 | 7.14 | Menu wheel | A list of tools spins like a slot reel and lands on one item. |
 | 10.4 | Sticker | A dashed label slams in big and tilted, then settles small. |
 | 11.0 | Canvas | One node on the canvas. A cursor works it. |
-| 12.71 | Progress | A "creating 30%" chip counts up. |
+| 12.71 | Progress | A progress chip with a percentage counts up. |
 | 14.2 | Burst | The results fly out from the centre as a spread of cards. |
 | 15.52 | Product shot | A full-bleed result, with a sticker slam. |
 | 17.48 | Commands | Two portraits, each with a command pill typed over it. |
-| 20.0 | Call to try | "Test it yourself" scrambles in. |
+| 20.0 | Call to try | A short call-to-try line scrambles in. |
 | 21.04 | The app | The app UI sits in a frame on a colour field. The camera pushes into the sidebar. |
 | 27.51 | Edit | A marquee selects part of an image. A prompt types. A flash reveals the change (31.1 to 31.4). |
 | 32.6 | Multiplayer | Cards are dragged by several cursors, each with a coloured name tag. |
 | 34.73 | Publish | A cursor clicks the publish button. |
 | 35.94 | End | The logo and name scramble in, and hold. |
 
-The film has 17 sections in 38 s. That is one new idea about every 2.2 s. The product is on screen for about 75% of the runtime.
+The film has 17 sections in 38 s. That is one new idea about every 2.2 s.
 
 ## Cadence
 
 - **The UI sections step.** The whole picture changes about 15 to 16 times a second, together. In between, the frames only differ by codec noise (1 to 79 pixels at full size). That is the look of animation on fours at 60 fps. The build uses `step: 2` at 30 fps for the same 15 pictures a second.
 - **The card and the hero are smooth.** They move on every frame at 60 fps. The contrast between stepped UI and a smooth push is part of the style.
-- **Scramble ticks.** The random glyphs change on every stepped picture.
+- **Scramble ticks.** While a word scrambles, the glyphs change every 4 frames at 59.94 fps (a few gaps are 3 frames). That is 15 changes a second, the same rate as the stepped UI. The build changes them on every stepped picture.
 
 ## Scrambled type
 
@@ -89,7 +89,7 @@ The film has 17 sections in 38 s. That is one new idea about every 2.2 s. The pr
 
 ## What makes it work
 
-1. **The product is the star.** Every section shows the product doing something.
+1. **The product is the star.** Most sections show the product doing something.
 2. **A cursor is the actor.** It points, picks, drags, and clicks. The viewer follows the cursor, so the eye always knows where to look.
 3. **Two speeds.** Stepped UI at 15 pictures a second. Smooth camera moves on the hero.
 4. **Hard cuts.** There are no dissolves and no whips. The scramble is the transition for type.

@@ -1,6 +1,6 @@
 """src/plan.json + public/voice.wav (+ optional music) -> out/mix.wav.
 
-    uv run --with numpy --with scipy --with soundfile python tools/mix.py [--music music/track.mp3] [--fx-db 0] [--music-db -17] [--ring 19.6]
+    uv run --with numpy --with scipy --with soundfile python tools/mix.py [--music music/track.mp3] [--fx-db 0] [--music-db -17] [--ring 19.6] [--gain tick=+10,whoosh=+8]
 
 --ring cuts the music at that second and rings its last chord out, for a generated track that stops dead before the end card.
 
@@ -67,7 +67,10 @@ def whoosh(direction):
 
 # real samples from tools/sound.py, if there are any
 SAMPLES = json.load(open("sfx/index.json")) if os.path.exists("sfx/index.json") else {}
-GAIN = {"pop": -12, "tick": -15, "paper": -10, "thump": -7, "whoosh": -9, "flip": -9, "hit": -5, "tear": -7, "riser": -11, "tape": -11, "marker": -12, "flash": -10, "scribble": -12, "click": -12, "key": -19}
+GAIN = {"pop": -12, "tick": -15, "paper": -10, "thump": -7, "whoosh": -9, "flip": -9, "hit": -5, "tear": -7, "riser": -11, "tape": -11, "marker": -12, "flash": -10, "scribble": -12, "click": -8, "key": -6}
+# --gain key=+6,tick=+10 changes one kind's level for this mix (a film with no voice needs its UI sounds louder)
+for kv in filter(None, arg("--gain", "").split(",")):
+    k, v = kv.split("="); GAIN[k.strip()] = GAIN.get(k.strip(), -10) + float(v)
 _cache, _turn = {}, {}
 def sample(kind, step=0):
     """The next take of a kind, pitched a little differently each time, and where its sync point is."""

@@ -27,7 +27,7 @@ For your own product, put your screenshots in `public/media/` and your font file
   "fonts": { "display": "Funnel Sans", "serif": "Funnel Sans", "hand": "Funnel Sans", "mono": "Funnel Sans" },
   "fontFiles": [{ "family": "Funnel Sans", "file": "fonts/FunnelSans.ttf", "weight": "300 800" }],
   "look": { "in": "cut", "bg": { "kind": "flat", "color": "white" }, "step": 2 },
-  "sfx": [{ "at": 3.4, "kind": "hit" }, { "at": 11.75, "kind": "hit" }, { "at": 19.62, "kind": "hit" }],
+  "sfx": [{ "at": 2.5, "kind": "whoosh" }, { "at": 3.4, "kind": "hit" }, { "at": 11.75, "kind": "hit" }, { "at": 19.62, "kind": "hit" }],
   "scenes": [ ... ]
 }
 ```
@@ -47,8 +47,8 @@ For your own product, put your screenshots in `public/media/` and your font file
 | 5.0 | Pick | `wheel` of the 14 skill names, `dur` 2.3, lands on product-motion-films. `cursor` "you" clicks it. |
 | 8.0 | Do | `screen` gpu-without.jpg with `swap` to gpu-with.jpg at 3.75 s, `marquee` over the made-up trust line, `prompt` "same prompt, with wellmade", `cursor` clicks send, `progress` to 100%, white `flash`, `chip` "only the real offer" |
 | 13.0 | Results | `scramble` "seven films. made in code.", `burst` of the 7 posters |
-| 15.6 | Together | 5 posters as `screen`, `cursor` "you" and `cursor` "agent" each `carry` a poster in, then a `marquee` over all |
-| 18.6 | Ship | `prompt` "/plugin install wellmade", `cursor` clicks at 0.9 s, a 2-frame blue `flash` |
+| 15.6 | Together | 5 posters as `screen`. `cursor` "you" and `cursor` "agent" each `grab` a poster at 0.05 s, `carry` it in, and `drop` it at 0.9 s. Then a `marquee` over all. |
+| 18.6 | Ship | `prompt` types "/plugin install wellmade". A `button` "Copy", the site's own copy button, is pressed at 0.9 s and becomes "Copied". The `cursor` clicks it. A 2-frame blue `flash`. |
 | 20.0 | End | mark, `scramble` "wellmade", `scramble` of the repo URL |
 
 Every word is real. The with and without screenshots are the site's own comparison. "Only the real offer" is what the site says about that pair. "14 skills" and "seven films" are true on the day of the build.
@@ -102,22 +102,26 @@ Two problems came back:
 
 ```bash
 python3 tools/plan.py
-uv run --with numpy --with scipy --with soundfile python tools/mix.py --music music/track.mp3 --music-db -8 --ring 19.62
+uv run --with numpy --with scipy --with soundfile python tools/mix.py --music music/track.mp3 --music-db -8 --ring 19.62 --gain tick=+9,whoosh=+10
 sh tools/export.sh out/final.mp4
 ```
 
-- With no voice, the music is the lead. `--music-db -8` keeps it above the effects. The default of -17 is for a film with a voice.
-- `plan.py` wrote 56 cues: clicks, keys, wheel ticks, pops, whooshes, and hits. The prompt writes one key sound every 70 ms at most. One per letter sounds like rain.
+- With no voice, the music is the lead. `--music-db -8` keeps it loud. The default of -17 is for a film with a voice.
+- `plan.py` wrote 58 cues: clicks, keys, wheel ticks, pops, whooshes, and hits. The prompt writes one key sound every 70 ms at most. One per letter sounds like rain.
+- **Check that the effects are not buried.** A loudness number cannot tell you. Mix twice, once with `--fx-db -200` (music only) and once with `--music-db -200` (effects only). Then compare the two in a 50 ms window at each cue time. In the first mix, the keys sat 19 dB under the music and the wheel ticks 14 dB under. Nobody would hear them. The new defaults (`key` -6, `click` -8) and `--gain tick=+9,whoosh=+10` brought the medians to: keys -6 dB, ticks -5 dB, clicks +5 dB, hits +9 dB, pops +14 dB. A 50 ms window understates a short click, so these are heard.
+- **Watch the true peak.** The louder clicks pushed the true peak to -0.8 dBTP after AAC. `export.sh` now runs a limiter after `loudnorm`, which holds it at -1.7 dBTP.
 
 ## Audit
 
 | Check | Result |
 | --- | --- |
 | Length and frame | 22.00 s, 1920x1080, 30 fps, H.264 bt709, AAC 48 kHz |
-| Loudness | -14.1 LUFS integrated, -1.4 dBTP true peak |
+| Loudness | -14.3 LUFS integrated, -1.7 dBTP true peak |
+| Effects | medians from -6 dB (keys) to +14 dB (pops) against the music, in 50 ms windows at each cue |
+| Listening | measured only. A person must still listen on a phone and on headphones. |
 | Stepped scenes | 0 picture changes on odd frames in every `step: 2` scene |
-| Smooth scenes | the card drift and the hero push change on most frames (19 and 24 a second) |
-| End card | the ring-out decays from -25 to -49 dB over 2 s, so it is not silent |
+| Smooth scenes | the card drift and the hero push change on most frames (19 and 25 a second) |
+| End card | the ring-out decays from -26 to -46 dB over 2 s, so it is not silent |
 | Layout | no text overlap or clipping on the 20-frame sheet |
 | Engine regression | the old and new engines render the 9:16 paper-cutout example with 0 pixel difference at frames 40, 200, and 420 |
 

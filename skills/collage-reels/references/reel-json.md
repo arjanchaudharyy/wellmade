@@ -2,7 +2,7 @@
 
 `reel.json` is the only file you write by hand. `tools/plan.py` turns it into `src/plan.json`. The frame is 1080x1920 unless `size` changes it, and every x, y, and w is in the frame's pixels. All media paths are relative to `public/`.
 
-One engine builds three styles:
+One engine builds four styles:
 - `collage-reels`: stickers, notes, whips, word-timed type.
 - `paper-cutout-stories`: layered paper scenes, puppets, a caption track, tears, stamps, date flips. Tested example: `template/examples/paper-cutout.reel.json`.
 - `hand-drawn-animation`: drawn image sequences on threes, line boil, impact frames, a letterbox caption. Tested example: `template/examples/hand-drawn.reel.json`.
