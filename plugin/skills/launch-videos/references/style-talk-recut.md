@@ -31,7 +31,8 @@ curves=all='0/0 0.14/0.02 0.45/0.29 0.8/0.70 1/0.93',vignette=angle=PI/3.0
 
 - Title in the top band from frame 0: Geist 800, 60 px, all caps, two lines.
 - Captions on the chest: Geist 700, 44 px, all caps, 1 to 3 words, 0.4 s or more. Key words go to 64 px. Use a dark shadow, not a glow.
-- Credit under the square: the speaker, the event, the host. Cropping can remove the source's watermark, so the credit must be on screen.
+- Time captions from a transcript of the edited voice, not of the full talk. A full-talk transcript ran 0.3 to 0.6 s early, and 16 words showed in silence. Check that no caption word appears while the voice is silent.
+- Credit under the square: the speaker, the event, the host. Keep every crop clear of the source's watermark, and put the credit on screen.
 
 ## Sound
 

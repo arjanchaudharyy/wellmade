@@ -37,6 +37,7 @@ Read the style guide for the one you pick:
 - `references/style-archive-cinematic.md`
 - `references/style-editorial-manifesto.md`
 - `references/style-motion-graphics.md`
+- `references/style-talk-recut.md` (a vertical cut of a filmed talk)
 
 For a fast product film with no voice, where big cursors drive the real UI with scrambled type, a menu wheel, and stickers that slam in, use the `product-motion-films` skill. For a narrated film where the voice never stops and every spoken word types on in time, with highlight bars and a pixel wipe, use the `kinetic-type-films` skill.
 
