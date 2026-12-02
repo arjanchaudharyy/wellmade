@@ -1,0 +1,43 @@
+{
+  "size": [1920, 1080],
+  "duration": 19.9,
+  "lead": 0.1,
+  "colors": {"accent": "#2A3FFF", "ink": "#0b0b0a", "line": "#e4e3dd", "muted": "#5c5b56", "white": "#ffffff", "surface": "#f7f7f5"},
+  "fonts": {"display": "Funnel Sans", "serif": "Funnel Sans", "hand": "Funnel Sans", "mono": "Funnel Sans"},
+  "fontFiles": [{"family": "Funnel Sans", "file": "fonts/FunnelSans.ttf", "weight": "300 800"}],
+  "look": {"in": "cut", "bg": {"kind": "flat", "color": "white"}, "camera": {"from": 1, "to": 1.05, "ease": "linear"}},
+  "scenes": [
+    {"from": "Introducing", "bg": {"kind": "flat", "color": "accent"}, "items": [
+      {"kind": "phrase", "text": "Introducing", "at": "Introducing", "lead": 0.12, "size": 120, "color": "white", "x": 960, "y": 540}
+    ]},
+    {"from": "wellmade", "bg": {"kind": "flat", "color": "accent"}, "items": [
+      {"kind": "phrase", "text": "wellmade", "at": "wellmade", "size": 230, "weight": 600, "color": "white", "x": 960, "y": 530}
+    ]},
+    {"from": "Your coding", "in": "pixels", "items": [
+      {"kind": "phrase", "text": "Your coding agent reads", "at": "Your", "size": 100, "x": 960, "y": 440},
+      {"kind": "phrase", "text": "[the right skill] {SKILL.md} before it builds.", "at": "the right", "size": 100, "x": 960, "y": 585},
+      {"kind": "cursor", "tag": "agent", "at": "skill", "path": [[0, 1980, 1120], [0.45, 935, 595], [0.62, 935, 595, "click"], [1.2, 985, 660]]}
+    ]},
+    {"from": "Same prompt", "items": [
+      {"kind": "phrase", "text": "Same prompt,", "at": "Same", "size": 110, "x": 960, "y": 440},
+      {"kind": "phrase", "text": "[eleven] page and copy *briefs*.", "at": "eleven", "size": 110, "x": 960, "y": 600}
+    ]},
+    {"from": "Without the skills", "bg": {"kind": "flat", "color": "surface"}, "items": [
+      {"kind": "screen", "src": "media/gpu-without.jpg", "url": "same prompt, no skills", "w": 1240, "x": 960, "y": 430, "at": 0, "swap": [["With wellmade", "media/gpu-with.jpg", "same prompt, with wellmade"]]},
+      {"kind": "marquee", "from": [405, 600], "to": [930, 708], "at": "made up", "out": "With wellmade", "outDur": 0},
+      {"kind": "phrase", "text": "Without the skills, it made up a claim in [nine].", "at": "Without", "size": 72, "x": 960, "y": 965, "out": "With wellmade", "outBefore": 0.4, "outStagger": 0.015, "outDur": 0.15},
+      {"kind": "flash", "at": "With wellmade", "frames": [{"color": "white", "opacity": 0.95}, {"color": "white", "opacity": 0.6}], "blend": "normal"},
+      {"kind": "phrase", "text": "With wellmade, in [none].", "at": "With wellmade", "size": 72, "x": 960, "y": 965}
+    ]},
+    {"from": "Install", "in": "pixels", "pixColor": "accent", "items": [
+      {"kind": "phrase", "text": "Install it in [two lines].", "at": "Install", "size": 96, "x": 960, "y": 300},
+      {"kind": "prompt", "text": "/plugin marketplace add arjanchaudharyy/wellmade", "w": 1300, "x": 960, "y": 520, "size": 40, "at": 1.2, "typeAt": 0.1, "cps": 60},
+      {"kind": "prompt", "text": "/plugin install wellmade", "w": 1300, "x": 960, "y": 660, "size": 40, "at": 2.0, "typeAt": 0.15, "cps": 60, "press": 1.2},
+      {"kind": "cursor", "tag": "you", "at": 2.3, "path": [[0, 1900, 1100], [0.6, 1575, 662], [0.9, 1575, 662, "click"]]}
+    ]},
+    {"start": 17.9, "items": [
+      {"kind": "layer", "src": "media/mark.svg", "w": 150, "x": 480, "y": 545, "enter": "none", "at": 0},
+      {"kind": "phrase", "text": "wellmade", "at": 0.05, "per": 0.12, "size": 210, "weight": 600, "anchor": "left", "x": 590, "y": 540}
+    ]}
+  ]
+}

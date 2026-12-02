@@ -2,11 +2,12 @@
 
 `reel.json` is the only file you write by hand. `tools/plan.py` turns it into `src/plan.json`. The frame is 1080x1920 unless `size` changes it, and every x, y, and w is in the frame's pixels. All media paths are relative to `public/`.
 
-One engine builds four styles:
+One engine builds five styles:
 - `collage-reels`: stickers, notes, whips, word-timed type.
 - `paper-cutout-stories`: layered paper scenes, puppets, a caption track, tears, stamps, date flips. Tested example: `template/examples/paper-cutout.reel.json`.
 - `hand-drawn-animation`: drawn image sequences on threes, line boil, impact frames, a letterbox caption. Tested example: `template/examples/hand-drawn.reel.json`.
 - `product-motion-films`: a 16:9 product film driven by cursors, with scrambled type, a menu wheel, a prompt box, and dashed chips (the UI kinds in `src/ui.tsx`). Tested example: `template/examples/product-motion.reel.json`.
+- `kinetic-type-films`: a voice-led film where every spoken word types on in time, with highlight bars, inline chips, and a pixel-block wipe (the `phrase` kind). Tested example: `template/examples/kinetic-type.reel.json`.
 
 **Times.** A time field takes a phrase from the voice ("the letter", or "and this#2" for the second time it is said) or a number. A number in an item's `at` is seconds after its scene starts. A number in `keys`, `values`, `swap`, `strike.at`, or `out` is seconds after the item lands. A number in a scene's `camera.keys`, `gradeKeys`, `shake`, or `tear.at` is seconds after the scene starts. A number in the top-level `sfx` is seconds from the start of the reel.
 
@@ -23,7 +24,7 @@ One engine builds four styles:
 | `sfx` | Extra sound cues: `[{"at": "phrase or seconds", "kind": "riser", "align": "end", "delay": 0}]`. `align: "end"` makes the sound end on the cue. |
 | `duration` | The reel length in seconds. Use it when there is no voice. |
 | `tail` | Seconds held after the last spoken word. Default 1.6. |
-| `lead` | How early a scene starts before its first word. Default 0.06 s. A paper-cutout story uses 0.1. |
+| `lead` | How early a scene starts before its first word. Default 0.06 s. A paper-cutout story and a kinetic type film use 0.1. |
 | `colors` | Overrides of the named colors: `ink`, `pink`, `shadow`, `blue`, `yellow`, `red`, `green`, `white`, `cream`. You can add your own names. The UI kinds also read `accent`, `line`, and `muted`. |
 | `fonts` | Overrides of the four roles: `display`, `serif`, `hand`, `mono`. |
 | `music` | A path to a music file. `tools/mix.py --music` overrides it. |
@@ -39,8 +40,8 @@ Every color field takes a named color or any CSS color.
 | `start` | Seconds. Use it instead of `from` for a scene with no voice. |
 | `bg` | A string or an object. See "Backgrounds" below. |
 | `step` | Frames the whole scene holds, camera included. `2` gives 15 pictures a second at 30 fps. `0` turns off a `step` from `look`. |
-| `in` | How the scene enters: `whip-left`, `whip-right`, `whip-up`, `whip-down`, `pop`, `cut`, `rip` (the old scene tears apart over the new one in 0.3 s), or `dark` (the old scene fades to near black in 0.25 s, then cuts). Default `whip-left`. |
-| `camera` | A slow push: `{"from": 1, "to": 1.06, "focus": [x, y]}`. Or moves on keys: `{"keys": [["the card", {"scale": 2.4, "x": 380, "y": 980, "dur": 0.5}], ...]}`. `x` and `y` are the point the camera looks at. `"dur": 0` is a hard cut to a closer framing, for a stepped zoom. Items follow the camera by their `depth`. |
+| `in` | How the scene enters: `whip-left`, `whip-right`, `whip-up`, `whip-down`, `pop`, `cut`, `rip` (the old scene tears apart over the new one in 0.3 s), `dark` (the old scene fades to near black in 0.25 s, then cuts), or `pixels` (the new scene opens cell by cell over the old one: `pixCell` 120, `pixDur` 0.35, `pixColor`). Default `whip-left`. |
+| `camera` | A slow push: `{"from": 1, "to": 1.06, "focus": [x, y]}`. Add `"ease": "linear"` for a steady drift that never stops, so no two frames are the same. Or moves on keys: `{"keys": [["the card", {"scale": 2.4, "x": 380, "y": 980, "dur": 0.5}], ...]}`. `x` and `y` are the point the camera looks at. `"dur": 0` is a hard cut to a closer framing, for a stepped zoom. Items follow the camera by their `depth`. |
 | `bgDepth` | How much the background follows the camera. Default 0.4. |
 | `grade` | `{"warm": 0.2, "sat": 0.9, "contrast": 1.05, "bright": 1, "hue": 0}` on the whole scene. |
 | `gradeKeys` | Light changes inside the scene: `[["days", {"warm": 0, "sat": 0.6, "bright": 0.85, "tint": "#3a5a8a", "tintAmt": 0.35, "dur": 1.0}], ...]`. |
@@ -68,6 +69,7 @@ Any kind takes `color`. `dark` takes `film: true` for film-strip edges.
 | `x`, `y` | The center, or the left edge for text with `align: "left"` (the text default). |
 | `rot`, `scale`, `z` | Tilt in degrees, size multiplier, stacking order. |
 | `out`, `outDur`, `outMode` | When it leaves (after landing), how long that takes (0.22 s), and how: a fade, or `"erode"` (the drawing breaks up into pieces). |
+| `outBefore` | Seconds to leave before `out`, for example to clear a line before the next one starts on the same phrase. |
 | `fadeIn` | Seconds to fade in. |
 | `still`, `wobble`, `bob` | `still: true` turns off the idle wobble. Text kinds are still by default. |
 | `keys` | `[[time, {"x", "y", "rot", "scale", "o"}], ...]`. Eased moves after landing: puppet limbs, drifts. |
@@ -107,6 +109,7 @@ Any kind takes `color`. `dark` takes `film: true` for film-strip edges.
 | `dateflip` | A wall calendar whose page tears off on each value | `values: [[time, "1826"], ...]`, `header`, `w` (370), `h` (400), `size` (150), `font` (Oswald), `color` (header), `paper`, `ink` |
 | `title` | A title | `lines` or `text`, `colors`, `font` (ArchivoBlack), `size` (150), `mode` (`slam`: letters fly in one by one; `fade`; `wipe`), `dur`, `stagger` (1.5 frames), `land` (5 frames), `gap` (0.4 s between lines), `outline` (8 for slam), `confetti` (a count) |
 | `scramble`, `cursor`, `chip`, `wheel`, `prompt`, `button`, `progress`, `marquee`, `burst`, `screen` | Product UI kinds from `src/ui.tsx` | See `product-motion-films/references/kinds.md` |
+| `phrase` | One spoken line, typed word by word on the voice. `*accent*`, `[bar]`, and `{chip}` markup | See `kinetic-type-films/references/kinds.md` |
 | `flash` | Impact frames | `frames: [{"color", "opacity"}, ...]` (one entry per frame), `blend` (`screen`), or `mode: "invert"` with `count` (3) for negative frames |
 
 `sync: true` on `display`, `serif`, or `caption` makes each word appear on its own spoken time. The words in `text` must be the words the voice says, in order. Write numbers as digits in both the script and the captions.

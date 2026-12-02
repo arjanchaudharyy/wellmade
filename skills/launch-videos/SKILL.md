@@ -1,6 +1,6 @@
 ---
 name: launch-videos
-description: 'Plan, script, build, score, and audit a product launch video that people actually watch, in one of two proven styles: archive cinematic (public-domain footage, narration, a ticking score) or clean motion graphics (kinetic type, product UI, no footage). Includes a starter project that turns a website URL into a 20 to 25 s motion film in that site''s own colors, font, logo, and words. Load when someone asks for a launch video, launch film, demo video, product trailer, teaser, or a video for X, LinkedIn, or a launch post, when they paste a website link and want a video for it, or when a draft video feels slow, noisy, generic, or "AI-made". A fast cursor-led product film with no voice belongs to product-motion-films. Covers the proposal, the script, both visual styles, motion principles, sound design, the render pipeline, and a frame-by-frame quality audit.'
+description: 'Plan, script, build, score, and audit a product launch video that people actually watch, in one of two proven styles: archive cinematic (public-domain footage, narration, a ticking score) or clean motion graphics (kinetic type, product UI, no footage). Includes a starter project that turns a website URL into a 20 to 25 s motion film in that site''s own colors, font, logo, and words. Load when someone asks for a launch video, launch film, demo video, product trailer, teaser, or a video for X, LinkedIn, or a launch post, when they paste a website link and want a video for it, or when a draft video feels slow, noisy, generic, or "AI-made". A fast cursor-led product film with no voice belongs to product-motion-films. A voice-led film where every spoken word is typeset on its time belongs to kinetic-type-films. Covers the proposal, the script, both visual styles, motion principles, sound design, the render pipeline, and a frame-by-frame quality audit.'
 ---
 
 # Launch videos
@@ -35,7 +35,7 @@ Read the style guide for the one you pick:
 - `references/style-archive-cinematic.md`
 - `references/style-motion-graphics.md`
 
-For a fast product film with no voice, where big cursors drive the real UI with scrambled type, a menu wheel, and stickers that slam in, use the `product-motion-films` skill.
+For a fast product film with no voice, where big cursors drive the real UI with scrambled type, a menu wheel, and stickers that slam in, use the `product-motion-films` skill. For a narrated film where the voice never stops and every spoken word types on in time, with highlight bars and a pixel wipe, use the `kinetic-type-films` skill.
 
 ## The method, in order
 

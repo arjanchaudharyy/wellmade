@@ -72,11 +72,30 @@ if "duration" in reel: out = float(reel["duration"])   # a reel with no voice se
 SFX_OF = {"sticker": "pop", "note": "pop", "display": "pop", "pill": "tick", "counter": None, "stamp": "thump", "card": "paper", "window": "paper", "doodle": None, "hand": None, "serif": None,
           "layer": None, "frames": None, "caption": "paper", "route": None, "particles": None, "dateflip": "flip", "title": "hit", "flash": None,
           # product UI kinds (src/ui.tsx). A cursor, a wheel, a prompt, and a button also write their own cues below.
-          "scramble": None, "cursor": None, "chip": "pop", "wheel": None, "prompt": None, "button": None, "progress": None, "marquee": None, "burst": "whoosh", "screen": None}
+          "scramble": None, "cursor": None, "chip": "pop", "wheel": None, "prompt": None, "button": None, "progress": None, "marquee": None, "burst": "whoosh", "screen": None, "phrase": None}
+
+PHRASE = re.compile(r"\[([^\]]+)\]|\{([^}]+)\}|\*([^*]+)\*|(\S+)")
+def phrase_tokens(text):
+    """'with your {Publish} *approval* [on its own]' -> tokens: plain words, *accent* words, [bar] groups, {chip}s (not spoken)."""
+    toks, bar = [], 0
+    for m in PHRASE.finditer(text):
+        if m.group(1):
+            bar += 1
+            toks += [{"w": w, "bar": bar} for w in m.group(1).split()]
+        elif m.group(2): toks.append({"w": m.group(2), "chip": True})
+        elif m.group(3): toks += [{"w": w, "accent": True} for w in m.group(3).split()]
+        elif toks and re.fullmatch(r"[.,;:!?)]+", m.group(4)) and text[m.start() - 1] in "]}*": toks.append({"w": m.group(4), "glue": True})   # "[none]." or "*none*." the dot sits outside the bar or the accent
+        else: toks.append({"w": m.group(4)})
+    return toks
 
 def ui_cues(it):
     """Cues inside one UI item, as seconds after it lands: cursor clicks, wheel ticks, typed keys, a button press."""
     k, out = it.get("kind"), []
+    if k == "phrase":   # a pop for each {chip}, a soft tick when each [bar] starts
+        seen = set()
+        for tk in it.get("tokens", []):
+            if tk.get("chip"): out.append((tk["t"], "pop"))
+            elif tk.get("bar") and tk["bar"] not in seen: seen.add(tk["bar"]); out.append((tk["t"], "tick"))
     if k == "cursor":
         for p in it.get("path", []):
             if len(p) > 3 and p[3] in ("click", "grab", "drop"): out.append((p[0], "click"))
@@ -119,7 +138,22 @@ for i, sc in enumerate(scenes_in):
             t = words[wi]["s"] if wi is not None else s0 + 0.15 * j
         else: t, wi = s0 + 0.12 + 0.08 * j, None
         t += float(it.get("delay", 0))
-        if it.get("sync") and "text" in it:
+        if it.get("kind") == "phrase":
+            # each spoken word lands on its own time, "lead" seconds early (0.07 = 2 frames); a {chip} lands just after the word before it
+            toks = phrase_tokens(str(it.get("text", "")))
+            spoken = [k for k in toks if not k.get("chip") and not k.get("glue")]
+            if words and spoken and not isinstance(it.get("at"), (int, float)): st = word_times(" ".join(k["w"] for k in spoken), wi if wi is not None else w0)
+            else: st = [t + it.get("per", 0.22) * k for k in range(len(spoken))]
+            lead, prev, n = float(it.get("lead", 0.07)), t, 0
+            for k in toks:
+                if k.get("chip"): k["t"] = prev + it.get("chipAfter", 0.12)
+                elif k.get("glue"): k["t"] = prev + 0.1
+                else: k["t"] = st[n] - lead; n += 1
+                prev = k["t"]
+            t0 = min(k["t"] for k in toks) if toks else t
+            for k in toks: k["t"] = round(k["t"] - t0, 3)
+            it["tokens"], t = toks, t0
+        if it.get("sync") and "text" in it and it.get("kind") != "phrase":
             base = wi if wi is not None else w0
             it["wt"] = [round(x - t, 3) for x in word_times(it["text"], base)] if words else [0.18 * k for k in range(len(it["text"].split()))]
         it["t"] = round(t, 3)
@@ -130,6 +164,7 @@ for i, sc in enumerate(scenes_in):
         if isinstance(it.get("keys"), list): it["keys"] = [[rel(a, "keys"), v] for a, v in it["keys"]]
         if isinstance(it.get("strike"), dict) and "at" in it["strike"]: it["strike"] = {**it["strike"], "at": rel(it["strike"]["at"], "strike")}
         if isinstance(it.get("out"), str): it["out"] = rel(it["out"], "out")
+        if it.get("outBefore") and it.get("out") is not None: it["out"] = round(it["out"] - float(it["outBefore"]), 3)   # leave this many seconds before "out"
         if it.get("kind") == "stamp" and it.get("shake"): sc.setdefault("shake", []); sc["shake"] = sc["shake"] + [[round(t - s0, 3), it["shake"], 4]]
         if it.get("kind") == "caption" and len(str(it.get("text", ""))) > it.get("maxChars", 40): warns.append(f"scene {i} item {j}: caption is {len(it['text'])} characters; split it so it stays on 2 lines")
         if t > s1 + 0.01: warns.append(f"scene {i} item {j} lands at {t:.2f}s, after its scene ends ({s1:.2f}s)")
@@ -162,6 +197,7 @@ for i, sc in enumerate(scenes_in):
     if isinstance(extra.get("tear"), dict): extra["tear"] = {**extra["tear"], "at": srel(extra["tear"].get("at", 0), "tear")}
     if extra.get("tear"): sfx.append({"t": round(s0 + extra["tear"]["at"], 3), "kind": "tear", "scene": i})
     if tr == "rip": sfx.append({"t": round(s0, 3), "kind": "tear", "scene": i})
+    if tr == "pixels" and i > 0: sfx.append({"t": round(s0 - float(sc.get("pixDur", 0.35)), 3), "kind": "pixels", "dur": float(sc.get("pixDur", 0.35)), "scene": i})
     scenes.append({**extra, "start": round(s0, 3), "end": round(s1, 3), "bg": bg, "in": tr, "items": items})
 
 # the caption track: cards above every scene. Each card stays until the next one comes in.

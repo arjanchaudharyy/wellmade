@@ -1,5 +1,5 @@
 /* Product UI kinds for a cursor-led launch film: scrambled type, cursors with name tags, a dashed chip, a menu wheel,
-   a prompt box that types, a button, a progress chip, a marquee, a burst of cards, and a framed screenshot.
+   a prompt box that types, a button, a progress chip, a marquee, a burst of cards, a framed screenshot, and a spoken phrase line.
    Reel.tsx passes its helpers in through makeUI, so this file never imports Reel.tsx back. See product-motion-films. */
 import React from "react";
 import { Img, staticFile, Easing } from "remotion";
@@ -251,7 +251,63 @@ export const makeUI = (K: Kit): Record<string, React.FC<IP>> => {
     );
   };
 
-  return { scramble: Scramble, cursor: Cursor, chip: Chip, wheel: Wheel, prompt: Prompt, button: Button, progress: Progress, marquee: Marquee, burst: Burst, screen: Screen };
+  /** "phrase": one spoken line, each word on its own time from the voice (tools/plan.py writes "tokens").
+      Markup in "text": *accent* words, [words in a bar], {chip} (a UI chip that is not spoken). Words type on with a scrambled head.
+      "out" scrambles the line away, left to right. */
+  const Phrase: React.FC<IP> = ({ it, lt, t, idx }) => {
+    const toks = (it.tokens ?? []) as Any[], out = it.out as number | undefined, od = it.outDur ?? 0.25, st = it.outStagger ?? 0.03;
+    const tk = Math.floor((lt * FPS) / 2 + 1e-6), glyphs = [...String(it.glyphs ?? GLYPHS)], head = it.head ?? 2;
+    if (out != null && lt > out + toks.length * st + od) return null;
+    const typed = (k: Any) => { const L = [...String(k.w)].length; return L * clamp01((lt - k.t) / Math.max(1e-3, Math.min(it.typeMax ?? 0.18, L * (it.perChar ?? 0.03)))); };
+    const outOf = (i: number) => (out == null || lt < out + i * st ? 0 : lt < out + i * st + od ? 1 : 2);   // 0 in, 1 scrambling out, 2 gone
+    const word = (i: number, k: Any, onBar: boolean) => {
+      const n = typed(k), os = outOf(i), chars = [...String(k.w)];
+      const ink = onBar ? col(it.barInk, PAPER) : k.accent ? ACC : col(it.color, INK);
+      return (
+        <span key={i}>
+          {chars.map((ch, j) => {
+            const g = glyphs[Math.floor(rnd(i * 13.1 + j * 7.3 + tk * 1.7 + idx) * glyphs.length)];
+            const shown = os === 0 && j < n, glyph = os === 1 || (os === 0 && lt >= k.t && j >= n && j < n + head);
+            return (
+              <span key={j} style={{ position: "relative", background: os === 1 ? col(it.outBg, LINE) : undefined }}>
+                <span style={{ visibility: shown ? "visible" : "hidden", color: ink }}>{ch}</span>
+                {glyph ? <span style={{ position: "absolute", left: "50%", top: 0, transform: "translateX(-50%)", color: os === 1 ? INK : onBar ? ink : ACC }}>{g}</span> : null}
+              </span>
+            );
+          })}
+        </span>
+      );
+    };
+    // runs of tokens: a [bar] group renders as one block, everything else word by word
+    const runs: { bar?: number; items: [number, Any][] }[] = [];
+    toks.forEach((k, i) => { const last = runs[runs.length - 1]; if (k.bar && last && last.bar === k.bar) last.items.push([i, k]); else runs.push({ bar: k.bar, items: [[i, k]] }); });
+    return (
+      <Place it={{ ...it, still: it.still ?? true }} t={t} idx={idx} anchor={it.anchor ?? "center"}>
+        <div style={{ fontFamily: font(it), fontWeight: it.weight ?? 500, fontSize: it.size ?? 96, letterSpacing: `${it.track ?? -0.03}em`, lineHeight: 1.15, whiteSpace: "pre", display: "flex", alignItems: "center", gap: "0.26em" }}>
+          {runs.map((r, m) => {
+            if (r.items[0][1].chip) {
+              const [i, k] = r.items[0], p = spr(lt - k.t, 12, 220), gone = outOf(i) === 2;
+              return (
+                <span key={m} style={{ display: "inline-flex", alignItems: "center", gap: "0.4em", fontSize: "0.4em", fontWeight: 600, letterSpacing: 0, padding: "0.5em 0.8em", background: col(it.chip, INK), color: PAPER,
+                  transform: `scale(${lt < k.t ? 0 : 0.6 + 0.4 * p})`, opacity: gone ? 0 : 1 }}>{String(k.w)}</span>
+              );
+            }
+            if (!r.bar) return <span key={m} style={{ display: "inline-flex", gap: "0.26em", marginLeft: r.items[0][1].glue ? "-0.26em" : undefined }}>{r.items.map(([i, k]) => word(i, k, false))}</span>;
+            const total = r.items.reduce((a, [, k]) => a + [...String(k.w)].length, 0), done = r.items.reduce((a, [, k]) => a + typed(k), 0);
+            const gone = r.items.filter(([i]) => outOf(i) > 0).length / r.items.length, w = lt < r.items[0][1].t ? 0 : Math.min(1, (done + 0.6) / total) * (1 - gone);
+            return (
+              <span key={m} style={{ position: "relative", display: "inline-flex", gap: "0.26em", padding: "0.04em 0.2em 0.1em" }}>
+                <span style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: `${w * 100}%`, background: col(it.bar, ACC) }} />
+                {r.items.map(([i, k]) => <span key={i} style={{ position: "relative" }}>{word(i, k, true)}</span>)}
+              </span>
+            );
+          })}
+        </div>
+      </Place>
+    );
+  };
+
+  return { phrase: Phrase, scramble: Scramble, cursor: Cursor, chip: Chip, wheel: Wheel, prompt: Prompt, button: Button, progress: Progress, marquee: Marquee, burst: Burst, screen: Screen };
 };
 
 /** Small drawn icons for chips and buttons. Add your own here; keep them line icons on a 24 grid. */

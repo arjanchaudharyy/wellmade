@@ -57,6 +57,11 @@ def click():   # a mouse click: a hard tick and a short body
     return (bp(rng.standard_normal(n), 1500, 6500) * env(n, 0.0003, 0.004) + 0.4 * np.sin(2 * np.pi * 1900 * t) * env(n, 0.0005, 0.008)) * 0.8
 def key():     # one key of a laptop keyboard, a little different each time
     n = int(0.035 * SR); return bp(rng.standard_normal(n), 1800, 8000) * env(n, 0.0003, 0.005) * (0.35 + 0.2 * rng.random())
+def pixels(dur):   # a pixel wipe: a fast run of tiny ticks that thins out
+    n = int((dur + 0.05) * SR); out = np.zeros(n); k = 0.0
+    while k < dur:
+        t = tick() * (0.5 + 0.5 * rng.random()); i = int(k * SR); out[i:i + len(t)] += t[: n - i]; k += 0.018 + 0.03 * (k / dur)
+    return out * 0.8
 def whoosh(direction):
     n = int(0.42 * SR); t = np.arange(n) / SR
     sweep = np.exp(-((t - 0.26) / 0.1) ** 2)                      # swells into the cut
@@ -97,7 +102,7 @@ def pan(sig, direction):
     lr = np.linspace(a, b, len(sig))
     return sig * np.stack([1 - lr, 1 + lr], 1)
 SYNTH = {"pop": None, "tick": lambda c: tick(), "paper": lambda c: paper(), "flip": lambda c: paper(), "tear": lambda c: np.concatenate([paper(), paper()]),
-         "thump": lambda c: thump(), "hit": lambda c: thump() * 1.3, "click": lambda c: click(), "key": lambda c: key(), "whoosh": lambda c: whoosh(c.get("dir", ""))}
+         "thump": lambda c: thump(), "hit": lambda c: thump() * 1.3, "click": lambda c: click(), "key": lambda c: key(), "pixels": lambda c: pixels(c.get("dur", 0.35)), "whoosh": lambda c: whoosh(c.get("dir", ""))}
 steps, missing, used = {}, set(), 0
 for c in P.get("sfx", []):
     k = c["kind"]

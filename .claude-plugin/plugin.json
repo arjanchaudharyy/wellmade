@@ -1,7 +1,7 @@
 {
   "name": "wellmade",
-  "version": "0.3.0",
-  "description": "Skills that make coding agents build software and videos that look made, not generated. Covers design systems, landing pages, UI engineering, launch films, collage reels, paper-cutout stories, hand-drawn animation, product motion films, sound design, writing, testing, backend correctness, shipping, and how to drive an agent.",
+  "version": "0.4.0",
+  "description": "Skills that make coding agents build software and videos that look made, not generated. Covers design systems, landing pages, UI engineering, launch films, collage reels, paper-cutout stories, hand-drawn animation, product motion films, kinetic type films, sound design, writing, testing, backend correctness, shipping, and how to drive an agent.",
   "author": {
     "name": "Arjan Chaudhary",
     "url": "https://github.com/arjanchaudharyy"

@@ -51,7 +51,7 @@ For your own product, put your screenshots in `public/media/` and your font file
 | 18.6 | Ship | `prompt` types "/plugin install wellmade". A `button` "Copy", the site's own copy button, is pressed at 0.9 s and becomes "Copied". The `cursor` clicks it. A 2-frame blue `flash`. |
 | 20.0 | End | mark, `scramble` "wellmade", `scramble` of the repo URL |
 
-Every word is real. The with and without screenshots are the site's own comparison. "Only the real offer" is what the site says about that pair. "14 skills" and "seven films" are true on the day of the build.
+Every word is real. The with and without screenshots are the site's own comparison. "Only the real offer" is what the site says about that pair. "14 skills" and "seven films" were true on the day of the build. When kinetic-type-films shipped, the example file changed to "15 skills" and the wheel gained a fifteenth row. It still lands on product-motion-films. Check every count before you render.
 
 ## Plan, render, look
 

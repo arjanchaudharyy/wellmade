@@ -1,6 +1,6 @@
 ---
 name: product-motion-films
-description: 'Plan, build, score, and audit a 15 to 40 s product launch film in the cursor-led motion-design style: the real product UI driven by big cursors with name tags, scrambled type that settles letter by letter, a slot-reel menu wheel, dashed stickers that slam in, a prompt box that types, a progress chip, a marquee select with a flash reveal, a burst of result cards, multiplayer drags, and a final click. Load when someone asks for a motion-design launch video, a SaaS or app promo, a product teaser with cursors, a UI animation video, scrambled or glitch text, multiplayer cursors in a video, or "make a video like this" about a fast motion-design product film. Covers the shot grammar, stepped cadence, the UI item kinds on the shared Remotion engine, sound, and an audit. A narrated film, an archive film, or a film from a website link belongs to launch-videos.'
+description: 'Plan, build, score, and audit a 15 to 40 s product launch film in the cursor-led motion-design style: the real product UI driven by big cursors with name tags, scrambled type that settles letter by letter, a slot-reel menu wheel, dashed stickers that slam in, a prompt box that types, a progress chip, a marquee select with a flash reveal, a burst of result cards, multiplayer drags, and a final click. Load when someone asks for a motion-design launch video, a SaaS or app promo, a product teaser with cursors, a UI animation video, scrambled or glitch text, multiplayer cursors in a video, or "make a video like this" about a fast motion-design product film. Covers the shot grammar, stepped cadence, the UI item kinds on the shared Remotion engine, sound, and an audit. A narrated film, an archive film, or a film from a website link belongs to launch-videos. A voice-led film with every spoken word typeset on its time belongs to kinetic-type-films.'
 ---
 
 # Product motion films
@@ -28,7 +28,7 @@ Do not use it for these. Use `launch-videos` instead:
 - A film made fast from one website link.
 - A filmed founder video.
 
-Use `collage-reels` for a 9:16 talking reel.
+Use `collage-reels` for a 9:16 talking reel. Use `kinetic-type-films` when a voice leads and every word types on in time.
 
 ## The shot grammar
 

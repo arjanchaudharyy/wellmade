@@ -608,13 +608,27 @@ const WHIP = 0.2;   // seconds on each side of a cut
 const POP = 0.22;   // a pop scales the new scene in over the old one
 const RIP = 0.3;    // a rip pulls the old scene apart in two torn halves over the new one
 const DARK = 0.25;  // "dark" fades the old scene to near black, then cuts
+/** "pixels": the new scene arrives cell by cell on a grid ("pixCell" px, 120 by default) in random order over "pixDur" s (0.35),
+    ending on the scene's start. "pixColor" flashes each cell in that colour for a moment before it opens. */
+const pixDur = (sc: Any) => (sc.pixDur ?? 0.35) as number;
+const pixCells = (sc: Any, i: number, t: number) => {
+  const cell = sc.pixCell ?? 120, cols = Math.ceil(W / cell), rows = Math.ceil(H / cell), d = pixDur(sc), k = clamp01((t - (sc.start - d)) / d), cw = sc.pixColor ? 0.3 : 0;
+  const open: string[] = [], lit: [number, number][] = [];
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const rank = rnd(i * 101.7 + c * 7.13 + r * 3.31 + 0.5);
+    if (rank < k * (1 + cw) - cw) open.push(`M${c * cell} ${r * cell}h${cell}v${cell}h${-cell}Z`);
+    else if (cw && rank < k * (1 + cw)) lit.push([c * cell, r * cell]);
+  }
+  return { path: open.join("") || "M0 0Z", lit, cell };
+};
 
 /** The camera at time t: a slow push ("from", "to"), toward "focus", or moves on "keys": [[seconds, {scale, x, y, dur}], ...].
+    "ease": "linear" makes the push a steady drift with no stop at either end, so no two frames are the same.
     A key with "dur": 0 is a hard cut to a closer framing (a stepped zoom). x and y are the point the camera looks at. */
 const camAt = (sc: Any, t: number): Cam => {
   const c = sc.camera as Any | undefined, f0 = (c?.focus ?? [W / 2, H / 2]) as number[];
   if (!c) return { s: 1, fx: W / 2, fy: H / 2 };
-  if (!c.keys?.length) return { s: lerpC(c.from ?? 1, c.to ?? 1.06, ease(t, sc.start, sc.end + 0.3, Easing.inOut(Easing.sin))), fx: f0[0], fy: f0[1] };
+  if (!c.keys?.length) return { s: lerpC(c.from ?? 1, c.to ?? 1.06, ease(t, sc.start, sc.end + 0.3, c.ease === "linear" ? Easing.linear : Easing.inOut(Easing.sin))), fx: f0[0], fy: f0[1] };
   const lt = t - sc.start;
   let cur = { s: c.from ?? 1, fx: f0[0], fy: f0[1] };
   for (const [at, v] of c.keys as [number, Any][]) {
@@ -725,8 +739,18 @@ export const Reel: React.FC = () => {
       <BoilDefs amp={plan.boil ?? 2.2} />
       {scenes.map((sc, i) => {
         // a whip overlaps the two scenes by WHIP on each side; a cut or a pop does not
-        const nx = scenes[i + 1], pre = dirOf(sc.in) ? WHIP : 0, post = nx && dirOf(nx.in) ? WHIP : nx && nx.in === "pop" ? POP : nx && nx.in === "rip" ? RIP : 0;
-        return t >= sc.start - pre && t < sc.end + post ? <Scene key={i} sc={sc} t={t} i={i} /> : null;
+        const nx = scenes[i + 1], pre = dirOf(sc.in) ? WHIP : sc.in === "pixels" ? pixDur(sc) : 0, post = nx && dirOf(nx.in) ? WHIP : nx && nx.in === "pop" ? POP : nx && nx.in === "rip" ? RIP : 0;
+        if (!(t >= sc.start - pre && t < sc.end + post)) return null;
+        if (sc.in === "pixels" && t < sc.start) {
+          const px = pixCells(sc, i, t);
+          return (
+            <React.Fragment key={i}>
+              <AbsoluteFill style={{ clipPath: `path('${px.path}')` }}><Scene sc={sc} t={t} i={i} /></AbsoluteFill>
+              {px.lit.map(([x, y], j) => <div key={j} style={{ position: "absolute", left: x, top: y, width: px.cell, height: px.cell, background: col(sc.pixColor) }} />)}
+            </React.Fragment>
+          );
+        }
+        return <Scene key={i} sc={sc} t={t} i={i} />;
       })}
       {/* the caption track: cards that sit above every scene and stay through cuts, tears, and rips */}
       {((plan.captions ?? []) as Any[]).map((c, j) => (t >= c.t && t < c.t + (c.out ?? 1e9) ? <Caption key={`c${j}`} it={{ ...c, z: 3000 + j }} lt={t - c.t} t={t} idx={500 + j} /> : null))}

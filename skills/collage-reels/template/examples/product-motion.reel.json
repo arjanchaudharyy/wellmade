@@ -19,10 +19,10 @@
     ]},
     {"start": 3.4, "step": 0, "camera": {"from": 1, "to": 1.07, "focus": [860, 300]}, "items": [
       {"kind": "screen", "src": "media/site-hero.png", "w": 1920, "x": 960, "y": 540, "frame": false, "shadow": false, "at": 0},
-      {"kind": "chip", "text": "14 skills", "icon": "box", "size": 52, "x": 1580, "y": 215, "at": 0.45, "depth": 1.2}
+      {"kind": "chip", "text": "15 skills", "icon": "box", "size": 52, "x": 1580, "y": 215, "at": 0.45, "depth": 1.2}
     ]},
     {"start": 5.0, "items": [
-      {"kind": "wheel", "x": 900, "y": 540, "w": 900, "size": 58, "rows": 3, "dur": 2.3, "spins": 1, "start": 0, "land": 13, "at": 0.1, "items": ["launch-videos", "collage-reels", "paper-cutout-stories", "hand-drawn-animation", "sound-design", "design-systems", "landing-pages", "interface-engineering", "writing-that-ships", "testing-and-verification", "backend-correctness", "shipping-to-production", "driving-coding-agents", "product-motion-films"]},
+      {"kind": "wheel", "x": 900, "y": 540, "w": 900, "size": 58, "rows": 3, "dur": 2.3, "spins": 1, "start": 0, "land": 13, "at": 0.1, "items": ["launch-videos", "collage-reels", "paper-cutout-stories", "hand-drawn-animation", "sound-design", "design-systems", "landing-pages", "interface-engineering", "writing-that-ships", "testing-and-verification", "backend-correctness", "shipping-to-production", "driving-coding-agents", "product-motion-films", "kinetic-type-films"]},
       {"kind": "cursor", "tag": "you", "at": 1.6, "path": [[0, 1700, 1000], [0.75, 1020, 575], [0.95, 1020, 575, "click"]]}
     ]},
     {"start": 8.0, "bg": {"kind": "flat", "color": "surface"}, "items": [
