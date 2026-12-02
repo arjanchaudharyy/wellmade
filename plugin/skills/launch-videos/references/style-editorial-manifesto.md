@@ -42,7 +42,7 @@ The visual grammar:
 | --- | --- | --- |
 | 0 to 2.6 s | Question | Three of the site's own posters land one by one. The question types under them, and "remember" is circled. |
 | 2.6 to 5.2 s | The turn | Two lines, no picture. "framework" is struck, "taste" is circled. |
-| 5.2 to 8.3 s | The old way | A 1751 compositors' plate, then a 1568 printshop woodcut. "hands" is circled. |
+| 5.2 to 8.3 s | The old way | An 18th-century plate of compositors at their cases, then a 1568 printshop woodcut. "hands" is circled. |
 | 8.3 to 11.8 s | The problem | The site's own "no skills" screenshot. The pen rings the trust line the agent made up. "guess" is in the accent colour. |
 | 11.8 to 13.4 s | The answer | An 1819 printing press. "wrote it down" sits in an accent bar. |
 | 13.4 to 18.75 s | Name | A pixel wipe in the accent colour, the mark and the name, then the line under it. |
@@ -95,7 +95,9 @@ python3 tools/mix.py --music music/bed_loop.wav --gain tick=+8
 sh tools/export.sh out/final.mp4
 ```
 
-`tools/mix.py` needs numpy, scipy, and soundfile. The bed is the looped bed from the `kinetic-type-films` build. The script is 48 words, and every word is true. The take was 17.15 s, about 2.8 words a second.
+`tools/mix.py` needs numpy, scipy, and soundfile. This film does not need `site-hero.png`, so ignore the assets script's last line.
+
+The bed is `music/bed_loop.wav` from the `kinetic-type-films` build. A fresh copy does not have it. Make it with `tools/sound.py music` and loop its steady part, as `kinetic-type-films/references/build.md` shows under "Sound". The script is 48 words, and every word is true. The take was 17.15 s, about 2.8 words a second.
 
 The first sheets found these problems. All were fixed:
 
@@ -104,6 +106,7 @@ The first sheets found these problems. All were fixed:
 | The strike landed under the line, in pieces. | The strike is now a plain line in the word's box, drawn left to right. |
 | The ring was in dashes. | The ring path is scaled to the word in code, so the pen keeps one width and draws as one line. |
 | The posters ran off the top of the frame. | 270 px wide portrait posters at y 400 to 430. |
+| The ring cut through the last letter, and the full stop after it sat inside the ring. | The ring swings wider on the right, and punctuation after a ring keeps a small space. |
 | The ring on the screenshot was round and missed the made-up line. | `doodle` now takes `h`. The ring is 640 by 200 px round the trust line. |
 | The tick under "wrote it down" was 7.7 dB under the voice. | `--gain tick=+8`. Now +0.2 dB. |
 

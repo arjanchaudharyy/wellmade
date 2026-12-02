@@ -314,9 +314,9 @@ export const makeUI = (K: Kit): Record<string, React.FC<IP>> => {
                     // a loose ring sized from the word, so the pen keeps one width all the way round
                     const W = ([...r.items.map(([, kk]) => String(kk.w)).join(" ")].length * 0.55 + 0.7) * (it.size ?? 96), H = (it.size ?? 96) * 1.5;
                     const P = (x: number, y: number) => `${(x / 300 * W).toFixed(1)} ${(y / 200 * H).toFixed(1)}`;
-                    const d = `M${P(150, 12)} C ${P(260, 10)}, ${P(296, 90)}, ${P(270, 140)} C ${P(240, 196)}, ${P(60, 200)}, ${P(26, 140)} C ${P(-2, 86)}, ${P(50, 18)}, ${P(170, 20)}`;
+                    const d = `M${P(150, 12)} C ${P(268, 10)}, ${P(306, 96)}, ${P(284, 148)} C ${P(256, 198)}, ${P(60, 200)}, ${P(26, 140)} C ${P(-2, 86)}, ${P(50, 18)}, ${P(170, 20)}`;
                     return (
-                      <span style={{ position: "absolute", left: "-0.3em", right: "-0.3em", top: "-0.28em", bottom: "-0.22em", opacity: 1 - gone }}>
+                      <span style={{ position: "absolute", left: "-0.3em", right: "-0.32em", top: "-0.28em", bottom: "-0.22em", opacity: 1 - gone }}>
                         <svg width="100%" height="100%" viewBox={`0 0 ${W.toFixed(1)} ${H.toFixed(1)}`} preserveAspectRatio="none" style={{ display: "block", overflow: "visible" }}>
                           <path d={d} pathLength={1} fill="none" stroke={mc} strokeWidth={sw} strokeLinecap="round" strokeDasharray="1 1" strokeDashoffset={1 - k} />
                         </svg>
@@ -330,7 +330,8 @@ export const makeUI = (K: Kit): Record<string, React.FC<IP>> => {
                 </span>
               );
             }
-            if (!r.bar) return <span key={m} style={{ display: "inline-flex", gap: "0.26em", marginLeft: r.items[0][1].glue ? "-0.26em" : undefined }}>{r.items.map(([i, k]) => word(i, k, false))}</span>;
+            // punctuation glued after a pen ring keeps clear of the ring
+            if (!r.bar) return <span key={m} style={{ display: "inline-flex", gap: "0.26em", marginLeft: r.items[0][1].glue ? (runs[m - 1]?.mk && runs[m - 1].items[0][1].mark === "circle" ? "-0.06em" : "-0.26em") : undefined }}>{r.items.map(([i, k]) => word(i, k, false))}</span>;
             const total = r.items.reduce((a, [, k]) => a + [...String(k.w)].length, 0), done = r.items.reduce((a, [, k]) => a + typed(k), 0);
             const gone = r.items.filter(([i]) => outOf(i) > 0).length / r.items.length, w = lt < r.items[0][1].t ? 0 : Math.min(1, (done + 0.6) / total) * (1 - gone);
             return (
