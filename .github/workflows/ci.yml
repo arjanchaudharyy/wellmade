@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Skill checks and tool tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test tools
+        run: pip install pytest==8.3.4 pyyaml==6.0.2
+      - name: Compile every Python tool
+        run: python -m py_compile templates/*/tools/*.py templates/*/examples/*.py
+      - name: Run tests
+        run: python -m pytest tests -v
+      - name: Check site script syntax
+        run: node --check site/main.js
+
+  typecheck:
+    name: Typecheck ${{ matrix.template }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        template: [launch-videos, collage-reels]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install template dependencies
+        working-directory: templates/${{ matrix.template }}
+        run: npm install --no-audit --no-fund --ignore-scripts
+      - name: tsc --noEmit
+        run: tests/typecheck_template.sh ${{ matrix.template }}

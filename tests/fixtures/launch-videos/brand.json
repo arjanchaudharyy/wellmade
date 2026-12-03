@@ -1,0 +1,12 @@
+{
+ "url": "https://acme.example/",
+ "domain": "acme.example",
+ "name": "Acme",
+ "colors": {"bg": "#ffffff", "ink": "#111111", "accent": "#2747d8", "onAccent": "#ffffff", "accentContrast": 7.1, "inkContrast": 18.9},
+ "fonts": {
+  "heading": {"family": "Inter", "weight": 600, "files": [], "source": "system", "letterSpacing": "-1.2px", "size": "48px"},
+  "body": {"family": "Inter", "weight": 400, "files": [], "source": "system"}
+ },
+ "logo": {"file": "logo.svg", "aspect": 1.0, "hasWordmark": false, "label": "Acme"},
+ "words": {"title": "Acme", "h1": "Your first line here, the sharp part.", "h2": ["A heading from the site"], "buttons": ["The site's main button"], "paragraphs": []}
+}

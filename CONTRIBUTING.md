@@ -49,6 +49,24 @@ git ls-files -z | xargs -0 ls -l | awk '$5 > 5242880 {print $5, $9}'
 
 The command must print nothing.
 
+## Checks
+
+CI runs these on every pull request. Run them locally first:
+
+```bash
+pip install pytest pyyaml
+python -m pytest tests
+```
+
+`tests/test_skills.py` checks the rules above: front matter, reference links, template paths, the `plugin/` file types and size budget, and the 5 MiB limit. The other tests cover the `plan.py` tools in `templates/`.
+
+To type-check a template, install its packages, then run the script. It writes a `src/plan.json` from tiny fixtures and removes it after:
+
+```bash
+(cd templates/launch-videos && npm install)
+tests/typecheck_template.sh launch-videos
+```
+
 ## License
 
 By contributing, you agree your contribution is licensed under the [MIT License](LICENSE).
