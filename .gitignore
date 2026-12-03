@@ -20,3 +20,7 @@ dist/
 build/
 .cache/
 .gstack/
+
+# Python test caches
+__pycache__/
+.pytest_cache/
